@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BentoGo｜大量訂單外送服務後台管理系統 案例研究</title>
+<meta name="description" content="BentoGo — 為便當業者打造的訂單整合與外送調度後台。內含可操作的 iPad 原型 Demo：訂單管理、智能排序、拖曳調整路線、餐點製作規劃。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F3F1;font-family:'Noto Sans TC',sans-serif;color:#6B6B6B;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+a{color:#FF8A3D}a:hover{color:#F1AB51}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.45);opacity:1}}
+@keyframes dashmove{to{stroke-dashoffset:-36}}
+
+.bg-back{position:fixed;top:20px;left:20px;z-index:50;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);color:#1F6E6E;font-size:13px;font-weight:500;padding:9px 16px 9px 12px;border-radius:20px;border:1px solid rgba(31,110,110,.15);text-decoration:none;}
+.bg-back:hover{background:#fff;color:#FF8A3D;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<a href="../../index.html#work" class="bg-back">← 作品集</a>
+
+<div>
+
+<!-- ============ HERO ============ -->
+<section style="background:linear-gradient(165deg,#FFF9F1 0%,#F5F3F1 70%);padding:92px 24px 76px;text-align:center">
+  <div style="width:96px;height:96px;margin:0 auto;border-radius:24px;background:linear-gradient(135deg,#F1AB51,#FF8A3D);display:grid;place-items:center;box-shadow:0 14px 34px rgba(255,138,61,.32)">
+    <div style="width:50px;height:50px;background:#fff;border-radius:11px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;padding:7px;box-sizing:border-box">
+      <div style="background:#F1AB51;border-radius:3px"></div>
+      <div style="background:#CABD97;border-radius:3px"></div>
+      <div style="background:#9B8673;border-radius:3px"></div>
+      <div style="background:#FF8A3D;border-radius:3px"></div>
+    </div>
+  </div>
+  <div style="margin-top:18px;font:600 28px 'Barlow Condensed';letter-spacing:2px;color:#1F6E6E">BentoGo</div>
+  <h1 style="margin:12px auto 0;max-width:780px;font:700 46px/1.35 'Noto Sans TC';color:#3B3B3B">大量訂單外送服務<br>後台管理系統</h1>
+  <p style="margin:16px 0 0;font-size:18px;letter-spacing:8px;color:#FF8A3D;font-weight:500">智慧整合訂單　提供最佳路徑</p>
+  <div style="display:flex;justify-content:center;gap:56px;margin-top:44px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="width:64px;height:64px;border-radius:50%;border:2px solid #FF8A3D;display:grid;place-items:center;font-size:24px;color:#FF8A3D;background:#fff">☰</div>
+      <div style="font:600 15px 'Barlow Condensed';letter-spacing:1.5px;color:#9B8673">ORDERS</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="width:64px;height:64px;border-radius:50%;border:2px solid #FF8A3D;display:grid;place-items:center;font-size:22px;color:#FF8A3D;background:#fff">➜</div>
+      <div style="font:600 15px 'Barlow Condensed';letter-spacing:1.5px;color:#9B8673">NAVIGATION</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="width:64px;height:64px;border-radius:50%;border:2px solid #FF8A3D;display:grid;place-items:center;font-size:22px;color:#FF8A3D;background:#fff">▣</div>
+      <div style="font:600 15px 'Barlow Condensed';letter-spacing:1.5px;color:#9B8673">DELIVER</div>
+    </div>
+  </div>
+  <div style="margin-top:44px;display:flex;justify-content:center;gap:14px">
+    <a href="https://www.behance.net" target="_blank" style="display:inline-block;padding:13px 30px;border-radius:999px;background:#1F6E6E;color:#fff;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:1px">View on Behance ↗</a>
+    <button class="bg-scrolldemo" style="padding:13px 30px;border-radius:999px;border:2px solid #FF8A3D;background:transparent;color:#FF8A3D;font:500 14px 'Noto Sans TC';letter-spacing:1px;cursor:pointer">直接體驗原型 ↓</button>
+  </div>
+  <div style="margin-top:34px;font-size:13px;color:#9B8673;letter-spacing:1px">Design by 洪胤哲 YinChe, Hung ｜ 設計研究 · 產品策略 · 交互設計 · 原型製作</div>
+</section>
+
+<!-- ============ 01 專案概要 ============ -->
+<section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
+  <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">01 · OVERVIEW</div>
+  <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">專案概要</h2>
+  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:26px;align-items:stretch">
+    <div style="background:#fff;border-radius:16px;padding:28px 30px;line-height:2">
+      <p style="margin:0">Covid-19 疫情期間，台灣便當業者的外送需求大幅增加。然而現有外送平台<strong style="color:#3B3B3B">不符合大量訂餐的作業模式</strong>：外送載具無法承載大訂單、平台服務費高昂，都降低了業者的使用意願。</p>
+      <p style="margin:14px 0 0">BentoGo 針對<strong style="color:#3B3B3B">大訂單、高峰時段</strong>的場景，為便當業者打造專屬的訂單整合與外送調度後台。</p>
+    </div>
+    <div style="background:#1F6E6E;border-radius:16px;padding:28px 30px;color:#fff">
+      <div style="font:600 13px 'Barlow Condensed';letter-spacing:3px;color:#CABD97">MY ROLE</div>
+      <ul style="margin:14px 0 0;padding:0 0 0 18px;line-height:2.1;font-size:14.5px">
+        <li>解決複雜的調度問題</li>
+        <li>以用戶為中心的設計思維</li>
+        <li>路徑最佳化與資訊整合，提高流程效率、減少勞動力</li>
+      </ul>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);font-size:12.5px;color:rgba(255,255,255,.75)">Design stages：Discover · Define · Develop · Deliver</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 設計流程 ============ -->
+<section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
+  <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">02 · PROCESS</div>
+  <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">設計流程</h2>
+  <div style="display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;gap:0;align-items:center;margin-top:26px">
+    <div style="background:#fff;border-radius:14px;padding:20px;border-top:4px solid #F1AB51">
+      <div style="font:700 17px 'Barlow Condensed';letter-spacing:1px;color:#3B3B3B">RESEARCH</div>
+      <div style="font-size:13px;margin-top:8px;line-height:1.9">背景研究<br>↓<br>使用者旅程地圖</div>
+    </div>
+    <div style="text-align:center;color:#CABD97;font-size:20px">→</div>
+    <div style="background:#fff;border-radius:14px;padding:20px;border-top:4px solid #FF8A3D">
+      <div style="font:700 17px 'Barlow Condensed';letter-spacing:1px;color:#3B3B3B">ANALYZE</div>
+      <div style="font-size:13px;margin-top:8px;line-height:1.9">使用者訪談<br>↓<br>使用者需求</div>
+    </div>
+    <div style="text-align:center;color:#CABD97;font-size:20px">→</div>
+    <div style="background:#fff;border-radius:14px;padding:20px;border-top:4px solid #9B8673">
+      <div style="font:700 17px 'Barlow Condensed';letter-spacing:1px;color:#3B3B3B">DESIGN</div>
+      <div style="font-size:13px;margin-top:8px;line-height:1.9">概念建構<br>↓<br>原型製作</div>
+    </div>
+    <div style="text-align:center;color:#CABD97;font-size:20px">→</div>
+    <div style="background:#fff;border-radius:14px;padding:20px;border-top:4px solid #1F6E6E">
+      <div style="font:700 17px 'Barlow Condensed';letter-spacing:1px;color:#3B3B3B">TEST</div>
+      <div style="font-size:13px;margin-top:8px;line-height:1.9">演算法<br>↓<br>案例實驗</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 問題 vs 解法 ============ -->
+<section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
+  <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">03 · PROBLEM → SOLUTION</div>
+  <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">問題描述與解決方法</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px">
+    <div style="background:#fff;border-radius:16px;padding:26px 28px;border-top:4px solid #FF827F">
+      <div style="font-weight:700;color:#FF827F;font-size:16px;letter-spacing:2px">問題描述</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:18px">
+        <div style="display:flex;gap:12px;align-items:baseline"><span style="font:700 18px 'Barlow Condensed';color:#FF827F">1</span><span style="font-size:14.5px;line-height:1.8">排單人員無法安排最佳配送路徑</span></div>
+        <div style="display:flex;gap:12px;align-items:baseline"><span style="font:700 18px 'Barlow Condensed';color:#FF827F">2</span><span style="font-size:14.5px;line-height:1.8">外送平台服務費高，壓縮利潤</span></div>
+        <div style="display:flex;gap:12px;align-items:baseline"><span style="font:700 18px 'Barlow Condensed';color:#FF827F">3</span><span style="font-size:14.5px;line-height:1.8">市場平台不適合大訂單商家的作業模式</span></div>
+      </div>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:26px 28px;border-top:4px solid #1F6E6E">
+      <div style="font-weight:700;color:#1F6E6E;font-size:16px;letter-spacing:2px">解決方法</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:18px">
+        <div style="display:flex;gap:12px;align-items:baseline"><span style="font:700 18px 'Barlow Condensed';color:#1F6E6E">1</span><span style="font-size:14.5px;line-height:1.8">整合訂單資訊，自動計算食材數量</span></div>
+        <div style="display:flex;gap:12px;align-items:baseline"><span style="font:700 18px 'Barlow Condensed';color:#1F6E6E">2</span><span style="font-size:14.5px;line-height:1.8">快速分配外送員與配送優先順序</span></div>
+        <div style="display:flex;gap:12px;align-items:baseline"><span style="font:700 18px 'Barlow Condensed';color:#1F6E6E">3</span><span style="font-size:14.5px;line-height:1.8">運算最佳路線，減少送餐時間</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 使用者旅程地圖 ============ -->
+<section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
+  <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">04 · USER JOURNEY MAP</div>
+  <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">使用者旅程地圖</h2>
+  <p style="margin:12px 0 0;font-size:14px">使用者：餐飲店家派單人員 ｜ 情境：高峰時間、臨時訂單湧入</p>
+  <div style="background:#fff;border-radius:16px;padding:24px 22px;margin-top:22px;overflow-x:auto">
+    <div style="min-width:860px">
+      <div style="display:grid;grid-template-columns:88px repeat(7,1fr);gap:6px;align-items:stretch">
+        <div style="font-size:12px;font-weight:700;color:#9B8673;display:flex;align-items:center">步驟</div>
+        <div style="background:linear-gradient(135deg,#F1AB51,#FF8A3D);color:#fff;border-radius:8px;padding:8px 6px;text-align:center;font-size:13px;font-weight:700">準備</div>
+        <div style="background:linear-gradient(135deg,#F1AB51,#FF8A3D);color:#fff;border-radius:8px;padding:8px 6px;text-align:center;font-size:13px;font-weight:700">接收</div>
+        <div style="background:linear-gradient(135deg,#F1AB51,#FF8A3D);color:#fff;border-radius:8px;padding:8px 6px;text-align:center;font-size:13px;font-weight:700">製作</div>
+        <div style="background:linear-gradient(135deg,#F1AB51,#FF8A3D);color:#fff;border-radius:8px;padding:8px 6px;text-align:center;font-size:13px;font-weight:700">因素優先</div>
+        <div style="background:linear-gradient(135deg,#F1AB51,#FF8A3D);color:#fff;border-radius:8px;padding:8px 6px;text-align:center;font-size:13px;font-weight:700">分配</div>
+        <div style="background:linear-gradient(135deg,#F1AB51,#FF8A3D);color:#fff;border-radius:8px;padding:8px 6px;text-align:center;font-size:13px;font-weight:700">運送</div>
+        <div style="background:linear-gradient(135deg,#F1AB51,#FF8A3D);color:#fff;border-radius:8px;padding:8px 6px;text-align:center;font-size:13px;font-weight:700">返回</div>
+        <div style="font-size:12px;font-weight:700;color:#9B8673;display:flex;align-items:center">行動</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px">確認既有訂單與備料</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px">電話與線上接收訂單</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px">通知廚房製作餐點</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px">依距離、時間、數量判斷優先順序</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px">分配外送員與路線</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px">外送員出發、電話追蹤進度</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px">對帳並整理明日訂單</div>
+        <div style="font-size:12px;font-weight:700;color:#9B8673;display:flex;align-items:center">思考</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px;color:#9B8673">「今天會不會爆量？」</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px;color:#9B8673">「這麼吵，千萬不要記錯」</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px;color:#9B8673">「數量到底算對了嗎」</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px;color:#9B8673">「哪一單要先送？」</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px;color:#9B8673">「這條路線會不會繞遠」</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px;color:#9B8673">「趕得上交付時間嗎」</div>
+        <div style="font-size:12px;line-height:1.7;padding:8px 4px;color:#9B8673">「終於告一段落」</div>
+      </div>
+      <div style="margin-top:6px;padding-left:88px">
+        <div style="font-size:12px;font-weight:700;color:#9B8673;margin-bottom:2px">情感曲線</div>
+        <svg viewBox="0 0 770 132" style="width:100%;display:block">
+          <line x1="20" y1="66" x2="750" y2="66" stroke="#EFEAE3" stroke-width="1"></line>
+          <polyline points="55,52 165,64 275,80 385,102 495,86 605,58 715,38" fill="none" stroke="#FF8A3D" stroke-width="3"></polyline>
+          <circle cx="55" cy="52" r="5" fill="#FF8A3D"></circle>
+          <circle cx="165" cy="64" r="5" fill="#FF8A3D"></circle>
+          <circle cx="275" cy="80" r="5" fill="#FF8A3D"></circle>
+          <circle cx="385" cy="102" r="5" fill="#FF827F"></circle>
+          <circle cx="495" cy="86" r="5" fill="#FF8A3D"></circle>
+          <circle cx="605" cy="58" r="5" fill="#FF8A3D"></circle>
+          <circle cx="715" cy="38" r="5" fill="#FF8A3D"></circle>
+          <text x="55" y="36" text-anchor="middle" font-size="18">🙂</text>
+          <text x="165" y="48" text-anchor="middle" font-size="18">😐</text>
+          <text x="275" y="64" text-anchor="middle" font-size="18">😟</text>
+          <text x="385" y="128" text-anchor="middle" font-size="18">😫</text>
+          <text x="495" y="70" text-anchor="middle" font-size="18">😟</text>
+          <text x="605" y="42" text-anchor="middle" font-size="18">🙂</text>
+          <text x="715" y="22" text-anchor="middle" font-size="18">😌</text>
+        </svg>
+      </div>
+      <div style="display:grid;grid-template-columns:88px repeat(7,1fr);gap:6px;margin-top:6px">
+        <div style="font-size:12px;font-weight:700;color:#9B8673;display:flex;align-items:center">現況課題</div>
+        <div style="font-size:11.5px;line-height:1.7;padding:8px 6px;background:#FFF3F2;border-radius:8px;color:#C4605E">資訊分散、難以掌握</div>
+        <div style="font-size:11.5px;line-height:1.7;padding:8px 6px;background:#FFF3F2;border-radius:8px;color:#C4605E">電話記單易筆誤</div>
+        <div style="font-size:11.5px;line-height:1.7;padding:8px 6px;background:#FFF3F2;border-radius:8px;color:#C4605E">數量統計仰賴人工</div>
+        <div style="font-size:11.5px;line-height:1.7;padding:8px 6px;background:#FFF3F2;border-radius:8px;color:#C4605E">憑經驗排單、壓力大</div>
+        <div style="font-size:11.5px;line-height:1.7;padding:8px 6px;background:#FFF3F2;border-radius:8px;color:#C4605E">無法安排最佳路徑</div>
+        <div style="font-size:11.5px;line-height:1.7;padding:8px 6px;background:#FFF3F2;border-radius:8px;color:#C4605E">延遲交付、客訴風險</div>
+        <div style="font-size:11.5px;line-height:1.7;padding:8px 6px;background:#FFF3F2;border-radius:8px;color:#C4605E">人工結算耗時</div>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px">
+    <div style="background:#fff;border-radius:14px;padding:22px 24px;border-top:4px solid #FF827F">
+      <div style="font-weight:700;color:#3B3B3B;font-size:15px">尖峰處理路線壓力大</div>
+      <p style="margin:10px 0 0;font-size:13.5px;line-height:1.9">高峰時段訂單湧入，排單人員必須在極短時間內決定配送順序與路線。</p>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:22px 24px;border-top:4px solid #FF827F">
+      <div style="font-weight:700;color:#3B3B3B;font-size:15px">吵雜環境電話記單易筆誤</div>
+      <p style="margin:10px 0 0;font-size:13.5px;line-height:1.9">廚房與店面環境吵雜，以電話與紙本記錄訂單，容易漏記或寫錯。</p>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:22px 24px;border-top:4px solid #FF827F">
+      <div style="font-weight:700;color:#3B3B3B;font-size:15px">外送員無法準時交付</div>
+      <p style="margin:10px 0 0;font-size:13.5px;line-height:1.9">路線憑經驗安排、缺乏導航輔助，導致繞路與延遲交付。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 新概念：三系統 ============ -->
+<section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
+  <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">05 · CONCEPT</div>
+  <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">新概念：整合三個系統</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px">
+    <div style="background:#fff;border-radius:16px;padding:24px 26px">
+      <div style="font:600 13px 'Barlow Condensed';letter-spacing:2px;color:#9B8673">APP · 外送員</div>
+      <div style="font-weight:700;font-size:17px;color:#3B3B3B;margin-top:8px">外送導航工具</div>
+      <p style="margin:10px 0 0;font-size:13.5px;line-height:1.9">依排序結果導航配送，回報送達狀態。</p>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:24px 26px">
+      <div style="font:600 13px 'Barlow Condensed';letter-spacing:2px;color:#9B8673">WEB · 消費者</div>
+      <div style="font-weight:700;font-size:17px;color:#3B3B3B;margin-top:8px">線上訂餐系統</div>
+      <p style="margin:10px 0 0;font-size:13.5px;line-height:1.9">大量訂單線上下訂，減少電話記單筆誤。</p>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:24px 26px;border:2px solid #FF8A3D;position:relative">
+      <div style="position:absolute;top:-12px;right:16px;background:linear-gradient(90deg,#F1AB51,#FF8A3D);color:#fff;font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:999px">本次 Demo</div>
+      <div style="font:600 13px 'Barlow Condensed';letter-spacing:2px;color:#9B8673">IPAD · 店家員工</div>
+      <div style="font-weight:700;font-size:17px;color:#3B3B3B;margin-top:8px">餐館訂單管理系統</div>
+      <p style="margin:10px 0 0;font-size:13.5px;line-height:1.9">整合訂單、智能排序與結算數量的核心後台。</p>
+    </div>
+  </div>
+  <div style="background:#fff;border-radius:16px;padding:24px 26px;margin-top:24px">
+    <div style="font-weight:700;color:#3B3B3B;font-size:15px;margin-bottom:16px">服務流程</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#1F6E6E;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">1</span><span style="font-size:13px">整理本日訂單</span></div><span style="color:#CABD97">→</span>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#1F6E6E;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">2</span><span style="font-size:13px">線上訂餐</span></div><span style="color:#CABD97">→</span>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#1F6E6E;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">3</span><span style="font-size:13px">接收訂單</span></div><span style="color:#CABD97">→</span>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#FF8A3D;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">4</span><span style="font-size:13px">智能訂單排序</span></div><span style="color:#CABD97">→</span>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#FF8A3D;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">5</span><span style="font-size:13px">智能結算數量</span></div><span style="color:#CABD97">→</span>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#1F6E6E;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">6</span><span style="font-size:13px">餐點製作</span></div><span style="color:#CABD97">→</span>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#FF8A3D;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">7</span><span style="font-size:13px">分配外送員</span></div><span style="color:#CABD97">→</span>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#1F6E6E;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">8</span><span style="font-size:13px">路徑導航</span></div><span style="color:#CABD97">→</span>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#1F6E6E;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">9</span><span style="font-size:13px">送達簽收</span></div><span style="color:#CABD97">→</span>
+      <div style="display:flex;align-items:center;gap:8px"><span style="width:26px;height:26px;border-radius:50%;background:#1F6E6E;color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">10</span><span style="font-size:13px">回店對帳</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 功能圖 ============ -->
+<section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
+  <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">06 · SITEMAP</div>
+  <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">餐館訂單管理系統 功能圖</h2>
+  <div style="margin-top:26px;text-align:center">
+    <div style="display:inline-block;background:linear-gradient(90deg,#F1AB51,#FF8A3D);color:#fff;font-weight:700;font-size:15px;padding:12px 34px;border-radius:12px">餐館訂單管理系統</div>
+    <div style="width:2px;height:22px;background:#CABD97;margin:0 auto"></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;text-align:left">
+      <div style="background:#fff;border-radius:12px;padding:16px 16px;border-top:3px solid #CABD97">
+        <div style="font-weight:700;font-size:14px;color:#3B3B3B">登入頁</div>
+        <div style="font-size:12.5px;margin-top:8px;line-height:1.9">帳號驗證</div>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:16px 16px;border-top:3px solid #FF8A3D">
+        <div style="font-weight:700;font-size:14px;color:#3B3B3B">本日訂單列表</div>
+        <div style="font-size:12.5px;margin-top:8px;line-height:1.9">新增／編輯／刪除<br>時間／價格排序<br>訂單詳情</div>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:16px 16px;border-top:3px solid #FF8A3D">
+        <div style="font-weight:700;font-size:14px;color:#3B3B3B">智能訂單排序</div>
+        <div style="font-size:12.5px;margin-top:8px;line-height:1.9">時段分組<br>外送員分配<br>拖曳調整順序</div>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:16px 16px;border-top:3px solid #FF8A3D">
+        <div style="font-weight:700;font-size:14px;color:#3B3B3B">智能結算數量</div>
+        <div style="font-size:12.5px;margin-top:8px;line-height:1.9">餐點份數統計<br>食材需求量</div>
+      </div>
+      <div style="background:#fff;border-radius:12px;padding:16px 16px;border-top:3px solid #CABD97">
+        <div style="font-weight:700;font-size:14px;color:#3B3B3B">歷史記錄</div>
+        <div style="font-size:12.5px;margin-top:8px;line-height:1.9">營收表現<br>銷售排名<br>客戶類型統計</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 Style Guide ============ -->
+<section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
+  <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">07 · STYLE GUIDE</div>
+  <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">Style Guide</h2>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px">
+    <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#F1AB51"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#F1AB51</div><div style="font-size:11.5px">主色橘 · 漸層起</div></div></div>
+    <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#FF8A3D"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#FF8A3D</div><div style="font-size:11.5px">主色橘 · 強調</div></div></div>
+    <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#FF827F"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#FF827F</div><div style="font-size:11.5px">警示／異常</div></div></div>
+    <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#CABD97"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#CABD97</div><div style="font-size:11.5px">輔助米棕</div></div></div>
+    <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#9B8673"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#9B8673</div><div style="font-size:11.5px">輔助深棕</div></div></div>
+    <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#F5F3F1;border-bottom:1px solid #EEE"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#F5F3F1</div><div style="font-size:11.5px">背景淺灰</div></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+    <div style="background:#fff;border-radius:14px;padding:24px 26px">
+      <div style="font-size:12px;color:#9B8673;letter-spacing:2px">中文 · NOTO SANS TC（PINGFANGHK 替代）</div>
+      <div style="margin-top:12px;font-size:26px;color:#3B3B3B;font-weight:700">智慧整合訂單</div>
+      <div style="font-size:26px;color:#3B3B3B;font-weight:300">提供最佳路徑</div>
+      <div style="margin-top:10px;font-size:13px">Light · Regular · Medium · SemiBold</div>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:24px 26px">
+      <div style="font-size:12px;color:#9B8673;letter-spacing:2px">英數 · BAHNSCHRIFT（BARLOW CONDENSED 替代）</div>
+      <div style="margin-top:12px;font:700 30px 'Barlow Condensed';color:#3B3B3B;letter-spacing:1px">BentoGo 0123456789</div>
+      <div style="font:300 22px 'Barlow Condensed';color:#6B6B6B;letter-spacing:1px">AM 11:00 · NT$ 2,150 · 2.0 km</div>
+      <div style="margin-top:10px;font-size:13px">Light · Regular · SemiBold · Bold</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section style="text-align:center;padding:88px 24px 72px">
+  <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#9B8673">INTERACTIVE PROTOTYPE</div>
+  <h2 style="margin:10px 0 0;font:700 32px 'Noto Sans TC';color:#1F6E6E">實際操作 BentoGo 後台</h2>
+  <button class="bg-scrolldemo" style="margin-top:26px;padding:18px 52px;border:none;border-radius:999px;background:linear-gradient(90deg,#F1AB51,#FF8A3D);color:#fff;font:700 18px 'Noto Sans TC';letter-spacing:2px;cursor:pointer;box-shadow:0 12px 28px rgba(255,138,61,.35)">進入 BentoGo 實際操作 →</button>
+</section>
+
+</div>
+
+<!-- ============ PART 2 · DEMO ============ -->
+<section id="demoSection" style="padding:24px 16px 96px">
+  <div style="max-width:1160px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:26px">
+      <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">PART 2 · DEMO</div>
+      <h2 style="margin:8px 0 0;font:700 28px 'Noto Sans TC';color:#1F6E6E">餐館訂單管理系統（iPad）</h2>
+      <p style="margin:10px 0 0;font-size:13.5px">任意輸入帳密即可登入 ｜ 開啟「模擬高峰模式」體驗訂單湧入 ｜ 智能排序中的訂單卡可拖曳調整</p>
+    </div>
+
+    <div style="background:#2B2B2E;border-radius:36px;padding:20px;box-shadow:0 30px 60px rgba(43,43,46,.28)">
+      <div style="position:relative;background:#F5F3F1;border-radius:18px;height:800px;overflow:hidden">
+        <div id="demoRoot" style="position:absolute;inset:0"></div>
+        <div id="overlayRoot"></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:22px;font-size:12.5px;color:#9B8673">BentoGo © 2026 ｜ 洪胤哲 YinChe, Hung ｜ 假資料為高雄在地模擬情境，僅供作品展示</div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var PRICE = { '排骨便當': 90, '雞腿便當': 95, '鯖魚便當': 85, '素食便當': 80 };
+  var oid = 1, ono = 98762;
+
+  function mk(arrival, dist, items, name, phone, addr){
+    var its = items.map(function(x){ return { name:x[0], qty:x[1], price:PRICE[x[0]] }; });
+    return {
+      id: oid++, arrival:arrival, dist:dist, addr:addr, name:name, phone:phone,
+      qty: its.reduce(function(s,i){return s+i.qty;},0),
+      amount: its.reduce(function(s,i){return s+i.qty*i.price;},0),
+      orderNo: 'XCBE0'+(ono++), items: its, isNew: false
+    };
+  }
+
+  var baseOrders = [
+    mk('AM 11:00','2.0',[['排骨便當',6],['雞腿便當',4]],'洪先生','07-2362233','前金區中山二路100號'),
+    mk('AM 11:00','3.5',[['排骨便當',10],['雞腿便當',10],['鯖魚便當',5]],'陳小姐','07-3316688','新興區中正四路215號'),
+    mk('AM 11:00','3.0',[['雞腿便當',12],['素食便當',8]],'蔡小姐','07-3921177','苓雅區三多四路110號'),
+    mk('AM 11:30','1.2',[['鯖魚便當',5],['素食便當',3]],'林先生','0912-345-678','三民區民族一路88號'),
+    mk('AM 11:30','4.0',[['排骨便當',20],['雞腿便當',15],['素食便當',5]],'王小姐','07-5361200','前鎮區成功二路25號'),
+    mk('PM 12:00','2.8',[['排骨便當',8],['鯖魚便當',7]],'張先生','07-2229911','前金區五福三路57號'),
+    mk('PM 12:00','5.0',[['雞腿便當',18],['排骨便當',12]],'黃小姐','0933-221-456','左營區博愛二路366號'),
+    mk('PM 12:30','1.8',[['素食便當',6],['鯖魚便當',6]],'吳先生','07-2815533','鹽埕區七賢二路190號')
+  ];
+
+  var TABS = [['orders','本日訂單列表'],['params','參數條件設定'],['routing','智能外送排序'],['kitchen','餐點製作規劃'],['history','歷史記錄']];
+  var PEAK_INTERVAL_SEC = 3;
+
+  var state = {
+    loggedIn:false, tab:'orders', orders:baseOrders,
+    sortKey:'time', sortDir:1, checked:{}, detail:null,
+    peak:false, calculating:false, groups:null, stale:false,
+    vehicle:'truck', capacity:60, timeFrom:'AM 10:30', timeTo:'PM 01:00',
+    drag:null
+  };
+  var peakTimer = null;
+
+  function slotMin(s){ var m=s.match(/(AM|PM)\s*(\d+):(\d+)/); var h=+m[2]; if(m[1]==='PM'&&h!==12) h+=12; return h*60+ +m[3]; }
+  function fmtMin(t){ var h=Math.floor(t/60), mm=t%60; var ap=h>=12?'PM':'AM'; var hh=h>12?h-12:h; return ap+' '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'); }
+
+  function addRandom(){
+    var pick=function(a){ return a[Math.floor(Math.random()*a.length)]; };
+    var slots=['AM 11:00','AM 11:30','PM 12:00','PM 12:30'];
+    var names=['許先生','郭小姐','李先生','周小姐','楊先生','鄭小姐'];
+    var addrs=[['三民區九如一路720號','3.2'],['苓雅區中正一路120號','4.1'],['新興區民生一路56號','1.5'],['前鎮區中山三路132號','2.6'],['三民區建國三路312號','2.2'],['鼓山區明誠三路618號','5.4']];
+    var dishes=['排骨便當','雞腿便當','鯖魚便當','素食便當'];
+    var pair=pick(addrs), addr=pair[0], dist=pair[1];
+    var n1=pick(dishes), n2=pick(dishes); if(n2===n1) n2=null;
+    var items=[[n1, 5+Math.floor(Math.random()*15)]];
+    if(n2) items.push([n2, 3+Math.floor(Math.random()*10)]);
+    var phone = Math.random()<0.5
+      ? '07-'+(2000000+Math.floor(Math.random()*7999999))
+      : '09'+(10+Math.floor(Math.random()*29))+'-'+(100+Math.floor(Math.random()*899))+'-'+(100+Math.floor(Math.random()*899));
+    var o = mk(pick(slots), dist, items, pick(names), phone, addr);
+    o.isNew = true;
+    state.orders = state.orders.concat([o]);
+    if(state.groups) state.stale = true;
+    renderAll();
+    setTimeout(function(){ o.isNew=false; renderAll(); }, 900);
+  }
+
+  function buildGroups(){
+    var colors=[['外送員 A','#4A90D9'],['外送員 B','#3FA46A'],['外送員 C','#8E6FC1'],['外送員 D','#D97E4A'],['外送員 E','#C25D8A']];
+    var cap = state.capacity;
+    var slots = {};
+    state.orders.slice().sort(function(a,b){ return parseFloat(a.dist)-parseFloat(b.dist); }).forEach(function(o){
+      (slots[o.arrival] = slots[o.arrival] || []).push(o);
+    });
+    var groups=[], ci=0, gid=1;
+    Object.keys(slots).sort(function(a,b){ return slotMin(a)-slotMin(b); }).forEach(function(slot){
+      var chunk=[], load=0;
+      function flush(){
+        if(!chunk.length) return;
+        var pair = colors[ci%colors.length]; ci++;
+        groups.push({ id:gid++, slot:slot, courier:pair[0], color:pair[1], orderIds:chunk.map(function(o){return o.id;}), open:true, routeOpen:false });
+        chunk=[]; load=0;
+      }
+      slots[slot].forEach(function(o){ if(load+o.qty>cap && chunk.length) flush(); chunk.push(o); load+=o.qty; });
+      flush();
+    });
+    return groups;
+  }
+
+  function startCalc(){
+    if(state.calculating) return;
+    state.calculating = true;
+    renderAll();
+    setTimeout(function(){
+      state.calculating = false;
+      state.groups = buildGroups();
+      state.stale = false;
+      state.tab = 'routing';
+      renderAll();
+    }, 1700);
+  }
+
+  function togglePeak(){
+    state.peak = !state.peak;
+    clearInterval(peakTimer);
+    if(state.peak) peakTimer = setInterval(addRandom, PEAK_INTERVAL_SEC*1000);
+    renderAll();
+  }
+
+  function loginHTML(){
+    return `
+    <div style="position:absolute;inset:0;background:linear-gradient(150deg,#F1AB51,#FF8A3D);display:grid;place-items:center">
+      <div style="width:340px;text-align:center">
+        <div style="width:70px;height:70px;margin:0 auto;background:#fff;border-radius:16px;display:grid;place-items:center">
+          <div style="width:38px;height:38px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px">
+            <div style="background:#F1AB51;border-radius:2px"></div><div style="background:#CABD97;border-radius:2px"></div><div style="background:#9B8673;border-radius:2px"></div><div style="background:#FF8A3D;border-radius:2px"></div>
+          </div>
+        </div>
+        <div style="margin-top:16px;font:700 32px 'Barlow Condensed';color:#fff;letter-spacing:2px">BentoGo</div>
+        <div style="margin-top:6px;color:rgba(255,255,255,.92);font-size:14.5px;letter-spacing:3px">大量訂單外送服務 後台管理系統</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:32px">
+          <input placeholder="Admin 帳號" style="padding:14px 18px;border-radius:12px;border:none;background:rgba(255,255,255,.94);font:400 14px 'Noto Sans TC';color:#3B3B3B;outline:none">
+          <input type="password" placeholder="密碼" style="padding:14px 18px;border-radius:12px;border:none;background:rgba(255,255,255,.94);font:400 14px 'Noto Sans TC';color:#3B3B3B;outline:none">
+          <button id="loginBtn" style="padding:15px;border:none;border-radius:12px;background:#1F6E6E;color:#fff;font:700 16px 'Noto Sans TC';letter-spacing:8px;cursor:pointer">登 入</button>
+        </div>
+        <div style="margin-top:14px;font-size:12px;color:rgba(255,255,255,.8)">Demo 展示：任意輸入即可登入</div>
+      </div>
+    </div>`;
+  }
+
+  function ordersTabHTML(){
+    var sorted = state.orders.slice().sort(function(a,b){
+      var v = state.sortKey==='time' ? slotMin(a.arrival)-slotMin(b.arrival) : a.amount-b.amount;
+      return v*state.sortDir;
+    });
+    var totalQty = state.orders.reduce(function(t,o){return t+o.qty;},0);
+    var totalAmount = state.orders.reduce(function(t,o){return t+o.amount;},0);
+    var GRID = '40px 46px 108px 76px 62px 96px 84px 122px 116px 56px 50px';
+    var rowsHTML = sorted.map(function(o,i){
+      var seq = String(i+1).padStart(2,'0');
+      return `<div class="bg-row" style="display:grid;grid-template-columns:${GRID};align-items:center;padding:11px 12px;border-bottom:1px solid #F5F1EC;font-size:13px;color:#6B6B6B;background:${o.isNew?'#FFF1E3':'#fff'};transition:background .8s ease;${o.isNew?'animation:slideIn .5s ease;':''}">
+        <div><input type="checkbox" class="bg-check" data-id="${o.id}" ${state.checked[o.id]?'checked':''} style="width:15px;height:15px;accent-color:#FF8A3D;cursor:pointer"></div>
+        <div style="font:600 14px 'Barlow Condensed';color:#9B8673">${seq}</div>
+        <div style="font:600 15px 'Barlow Condensed';color:#3B3B3B">${o.arrival}</div>
+        <div style="font:400 14px 'Barlow Condensed'">${o.dist} km</div>
+        <div style="font:600 15px 'Barlow Condensed';color:#3B3B3B">${o.qty} 份</div>
+        <div style="font:600 15px 'Barlow Condensed';color:#1F6E6E">${o.amount.toLocaleString()} NT</div>
+        <div style="font-size:13px;color:#3B3B3B">${o.name}</div>
+        <div style="font:400 14px 'Barlow Condensed'">${o.phone}</div>
+        <div style="font:400 13px 'Barlow Condensed';letter-spacing:.5px">${o.orderNo}</div>
+        <div><button class="bg-open" data-id="${o.id}" style="width:30px;height:30px;border:1px solid #EFE9E2;background:#FBF8F4;border-radius:8px;cursor:pointer;color:#FF8A3D;font-size:14px">☰</button></div>
+        <div><button class="bg-del" data-id="${o.id}" style="width:30px;height:30px;border:1px solid #FFE3E2;background:#FFF6F5;border-radius:8px;cursor:pointer;color:#FF827F;font-size:12px">✕</button></div>
+      </div>`;
+    }).join('');
+    var timeArrow = state.sortKey==='time' ? (state.sortDir===1?'▼':'▲') : '⇅';
+    var amountArrow = state.sortKey==='amount' ? (state.sortDir===1?'▼':'▲') : '⇅';
+    return `<div style="padding:20px 22px 0;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <h3 style="margin:0;font:700 20px 'Noto Sans TC';color:#3B3B3B">本日訂單列表</h3>
+        <div style="display:flex;gap:10px;margin-left:auto;align-items:center">
+          <div style="background:#fff;border-radius:10px;padding:8px 16px;text-align:center"><span style="font:700 20px 'Barlow Condensed';color:#FF8A3D">${state.orders.length}</span><span style="font-size:12px;margin-left:5px">筆訂單</span></div>
+          <div style="background:#fff;border-radius:10px;padding:8px 16px;text-align:center"><span style="font:700 20px 'Barlow Condensed';color:#FF8A3D">${totalQty}</span><span style="font-size:12px;margin-left:5px">份</span></div>
+          <div style="background:#fff;border-radius:10px;padding:8px 16px;text-align:center"><span style="font:700 20px 'Barlow Condensed';color:#1F6E6E">${totalAmount.toLocaleString()}</span><span style="font-size:12px;margin-left:5px">NT</span></div>
+          <button id="addOrderBtn" style="padding:10px 18px;border:2px solid #FF8A3D;background:#fff;color:#FF8A3D;border-radius:10px;font:600 13px 'Noto Sans TC';cursor:pointer">＋ 新增訂單</button>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:14px;margin-top:16px;overflow:hidden">
+        <div style="display:grid;grid-template-columns:${GRID};align-items:center;padding:12px;background:#FBF8F4;border-bottom:2px solid #F1EEE9;font-size:12px;font-weight:700;color:#9B8673">
+          <div></div><div>項次</div>
+          <div id="sortTimeBtn" style="cursor:pointer;color:#FF8A3D">抵達時間 ${timeArrow}</div>
+          <div>與店距離</div><div>數量</div>
+          <div id="sortAmountBtn" style="cursor:pointer;color:#FF8A3D">總金額 ${amountArrow}</div>
+          <div>收貨人</div><div>聯絡電話</div><div>訂單編號</div><div>內容</div><div>刪除</div>
+        </div>
+        ${rowsHTML}
+      </div>
+      <div style="position:sticky;bottom:0;margin-top:auto;padding:16px 0 18px;background:linear-gradient(transparent,#F5F3F1 40%)">
+        <button id="startCalcBtn1" style="width:100%;padding:18px;border:none;border-radius:14px;background:linear-gradient(90deg,#F1AB51,#FF8A3D);color:#fff;font:700 18px 'Noto Sans TC';letter-spacing:10px;cursor:pointer;box-shadow:0 10px 24px rgba(255,138,61,.32)">開 始 計 算</button>
+      </div>
+    </div>`;
+  }
+
+  function vehStyle(sel){
+    return `flex:1;padding:20px 18px;border-radius:14px;cursor:pointer;text-align:center;border:${sel?'2px solid #FF8A3D':'2px solid #EFE9E2'};background:${sel?'#FFF6EC':'#FBFAF8'};color:${sel?'#FF8A3D':'#9B8673'};`;
+  }
+
+  function paramsTabHTML(){
+    var status = state.groups ? (state.stale ? '已完成（有新訂單，建議重新運算）' : '已完成智能排序') : '尚未計算';
+    var fromOpts = ['AM 10:00','AM 10:30','AM 11:00'].map(function(t){ return `<option${t===state.timeFrom?' selected':''}>${t}</option>`; }).join('');
+    var toOpts = ['PM 01:00','PM 01:30','PM 02:00'].map(function(t){ return `<option${t===state.timeTo?' selected':''}>${t}</option>`; }).join('');
+    return `<div style="padding:20px 22px 24px;max-width:720px;margin:0 auto">
+      <h3 style="margin:0;font:700 20px 'Noto Sans TC';color:#3B3B3B">參數條件設定</h3>
+      <p style="margin:8px 0 0;font-size:13px">設定運算條件後，重新運算即可更新智能外送排序結果。</p>
+      <div style="background:#fff;border-radius:14px;padding:22px 24px;margin-top:18px">
+        <div style="font-weight:700;font-size:14px;color:#3B3B3B;margin-bottom:14px">交通工具</div>
+        <div style="display:flex;gap:16px">
+          <div id="vehTruck" style="${vehStyle(state.vehicle==='truck')}"><div style="font-size:30px">▮▯</div><div style="font-weight:700;font-size:15px;color:#3B3B3B;margin-top:6px">貨車</div><div style="font-size:12.5px;margin-top:4px">建議載量上限 60 份</div></div>
+          <div id="vehMoto" style="${vehStyle(state.vehicle==='moto')}"><div style="font-size:30px">◉─◉</div><div style="font-weight:700;font-size:15px;color:#3B3B3B;margin-top:6px">摩托車</div><div style="font-size:12.5px;margin-top:4px">建議載量上限 20 份</div></div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:22px 24px;margin-top:16px;display:flex;align-items:center;gap:18px">
+        <div style="font-weight:700;font-size:14px;color:#3B3B3B">每趟載量上限</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-left:auto">
+          <button id="capDownBtn" style="width:38px;height:38px;border-radius:10px;border:1px solid #EFE9E2;background:#FBF8F4;font-size:18px;color:#FF8A3D;cursor:pointer">−</button>
+          <div style="font:700 26px 'Barlow Condensed';color:#3B3B3B;width:70px;text-align:center">${state.capacity} <span style="font:400 13px 'Noto Sans TC';color:#6B6B6B">份</span></div>
+          <button id="capUpBtn" style="width:38px;height:38px;border-radius:10px;border:1px solid #EFE9E2;background:#FBF8F4;font-size:18px;color:#FF8A3D;cursor:pointer">＋</button>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:14px;padding:22px 24px;margin-top:16px;display:flex;align-items:center;gap:18px">
+        <div style="font-weight:700;font-size:14px;color:#3B3B3B">出發時間區間</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
+          <select id="timeFromSel" style="padding:10px 14px;border-radius:10px;border:1px solid #EFE9E2;background:#FBF8F4;font:600 15px 'Barlow Condensed';color:#3B3B3B;cursor:pointer">${fromOpts}</select>
+          <span style="color:#CABD97">—</span>
+          <select id="timeToSel" style="padding:10px 14px;border-radius:10px;border:1px solid #EFE9E2;background:#FBF8F4;font:600 15px 'Barlow Condensed';color:#3B3B3B;cursor:pointer">${toOpts}</select>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:12.5px;color:#9B8673">目前排序狀態：${status}</div>
+      <button id="startCalcBtn2" style="width:100%;margin-top:16px;padding:16px;border:none;border-radius:14px;background:linear-gradient(90deg,#F1AB51,#FF8A3D);color:#fff;font:700 16px 'Noto Sans TC';letter-spacing:6px;cursor:pointer;box-shadow:0 10px 24px rgba(255,138,61,.3)">重 新 運 算</button>
+    </div>`;
+  }
+
+  function routingTabHTML(){
+    var ordersById = {};
+    state.orders.forEach(function(o){ ordersById[o.id]=o; });
+    var perStop = state.vehicle==='truck' ? 9 : 6;
+    var body;
+    if(!state.groups){
+      body = `<div style="background:#fff;border-radius:14px;padding:56px 24px;margin-top:18px;text-align:center">
+        <div style="font-size:15px;color:#9B8673">尚未進行智能排序</div>
+        <button id="goOrdersBtn" style="margin-top:16px;padding:13px 30px;border:none;border-radius:12px;background:linear-gradient(90deg,#F1AB51,#FF8A3D);color:#fff;font:700 14px 'Noto Sans TC';cursor:pointer">前往本日訂單列表，開始計算 →</button>
+      </div>`;
+    } else {
+      var staleHTML = state.stale ? `<div style="display:flex;align-items:center;gap:12px;background:#FFF3F2;border:1px solid #FFDAD8;border-radius:12px;padding:12px 16px;margin-top:14px">
+        <span style="width:9px;height:9px;border-radius:50%;background:#FF827F"></span>
+        <span style="font-size:13px;color:#C4605E">有新訂單加入，目前排序結果未包含最新訂單</span>
+        <button id="recalcBtn" style="margin-left:auto;padding:8px 18px;border:none;border-radius:9px;background:#FF827F;color:#fff;font:600 12.5px 'Noto Sans TC';cursor:pointer">重新計算</button>
+      </div>` : '';
+      var groupsListHTML = state.groups.map(function(g){
+        var live = g.orderIds.map(function(id){ return ordersById[id]; }).filter(Boolean);
+        var dep = slotMin(g.slot) - 30;
+        var totalQty = live.reduce(function(t,o){return t+o.qty;},0);
+        var cardsHTML = live.map(function(o,i){
+          var eta = fmtMin(dep + (i+1)*perStop);
+          var dragging = state.drag && state.drag.gid===g.id && state.drag.id===o.id;
+          return `<div class="bg-card" draggable="true" data-gid="${g.id}" data-oid="${o.id}" style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #F0EBE4;border-left:4px solid ${g.color};border-radius:10px;padding:10px 16px;cursor:grab;opacity:${dragging?0.35:1};box-shadow:0 1px 3px rgba(43,43,46,.05)">
+            <div style="width:34px;height:34px;border-radius:9px;background:#FBF8F4;color:${g.color};display:grid;place-items:center;font:700 15px 'Barlow Condensed';flex-shrink:0">${String(i+1).padStart(2,'0')}</div>
+            <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:500;color:#3B3B3B">高雄市${o.addr}</div><div style="font-size:12px;margin-top:2px">${o.name} · <span style="font-family:'Barlow Condensed';font-size:13px">${o.phone}</span></div></div>
+            <div style="text-align:right"><div style="font:600 15px 'Barlow Condensed';color:#1F6E6E">預計 ${eta}</div><div style="font-size:12px;margin-top:2px">${o.qty} 份 · <span style="font-family:'Barlow Condensed';font-size:13px">${o.amount.toLocaleString()} NT</span></div></div>
+            <div style="color:#D8D2C9;font-size:15px;letter-spacing:-2px;cursor:grab">⋮⋮</div>
+          </div>`;
+        }).join('');
+        var stopsHTML = live.map(function(o,i){
+          var eta = fmtMin(dep + (i+1)*perStop);
+          var addrShort = o.addr.slice(3).replace(/\d+號$/,'');
+          var arrow = i<live.length-1 ? '─→' : '';
+          return `<div style="display:flex;align-items:center;gap:12px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:30px;height:30px;border-radius:50%;background:${g.color};color:#fff;display:grid;place-items:center;font:700 13px 'Barlow Condensed'">${String(i+1).padStart(2,'0')}</div>
+              <div><div style="font-size:12px;color:#3B3B3B;font-weight:500">${addrShort}</div><div style="font:600 12px 'Barlow Condensed';color:#9B8673">${eta}</div></div>
+            </div>
+            <span style="color:#CABD97">${arrow}</span>
+          </div>`;
+        }).join('');
+        var routeBlock = g.routeOpen ? `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 18px;background:#F3F7F7;border-bottom:1px solid #EFEAE3">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:30px;height:30px;border-radius:50%;background:#1F6E6E;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700">店</div><span style="font-size:12px;color:#1F6E6E;font-weight:600">出發</span></div>
+          <span style="color:#CABD97">─→</span>${stopsHTML}
+        </div>` : '';
+        var cardsBlock = g.open ? `<div style="padding:12px 16px;display:flex;flex-direction:column;gap:8px">${cardsHTML}</div>` : '';
+        return `<div class="bg-group" style="background:#fff;border-radius:14px;overflow:hidden;border:1px solid #EFEAE3">
+          <div class="bg-group-head" data-gid="${g.id}" style="display:flex;align-items:center;gap:12px;padding:13px 18px;cursor:pointer;background:#FBF8F4">
+            <span style="width:13px;height:13px;border-radius:50%;background:${g.color};flex-shrink:0"></span>
+            <span style="font:700 19px 'Barlow Condensed';color:#3B3B3B;letter-spacing:.5px">${g.slot}</span>
+            <span style="padding:4px 12px;border-radius:999px;background:${g.color}1A;color:${g.color};font-size:12px;font-weight:700">${g.courier}</span>
+            <span style="font-size:12.5px">共 ${live.length} 單 · ${totalQty} 份 · 載量上限 ${state.capacity} 份</span>
+            <button class="bg-route-toggle" data-gid="${g.id}" style="margin-left:auto;padding:7px 16px;border:1px solid #EFE9E2;background:#fff;border-radius:9px;font:600 12px 'Noto Sans TC';color:#1F6E6E;cursor:pointer">路線圖</button>
+            <span style="font:600 20px 'Barlow Condensed';color:#9B8673;width:18px;text-align:center">${g.open?'－':'＋'}</span>
+          </div>
+          ${routeBlock}${cardsBlock}
+        </div>`;
+      }).join('');
+      body = staleHTML + `<div style="display:flex;flex-direction:column;gap:14px;margin-top:16px">${groupsListHTML}</div>`;
+    }
+    return `<div style="padding:20px 22px 24px">
+      <div style="display:flex;align-items:baseline;gap:14px"><h3 style="margin:0;font:700 20px 'Noto Sans TC';color:#3B3B3B">智能外送排序</h3><span style="font-size:12.5px;color:#9B8673">拖曳訂單卡可手動調整配送順序 ｜ 點擊「路線」查看示意圖</span></div>
+      ${body}
+    </div>`;
+  }
+
+  function kitchenTabHTML(){
+    var DISH_ORDER = ['排骨便當','雞腿便當','鯖魚便當','素食便當'];
+    var bySlot = {};
+    state.orders.forEach(function(o){
+      var m = bySlot[o.arrival] = bySlot[o.arrival] || {};
+      o.items.forEach(function(it){ m[it.name] = (m[it.name]||0)+it.qty; });
+    });
+    var maxDish = 1;
+    Object.keys(bySlot).forEach(function(slot){ Object.keys(bySlot[slot]).forEach(function(n){ if(bySlot[slot][n]>maxDish) maxDish=bySlot[slot][n]; }); });
+    var slotsHTML = Object.keys(bySlot).sort(function(a,b){return slotMin(a)-slotMin(b);}).map(function(slot){
+      var dishes = DISH_ORDER.filter(function(n){ return bySlot[slot][n]; });
+      var total = dishes.reduce(function(t,n){ return t+bySlot[slot][n]; },0);
+      var dishesHTML = dishes.map(function(n){
+        var qty = bySlot[slot][n];
+        var pct = Math.round(qty/maxDish*100);
+        return `<div style="display:grid;grid-template-columns:86px 1fr 52px;align-items:center;gap:10px">
+          <div style="font-size:13px;color:#3B3B3B">${n}</div>
+          <div style="height:10px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#F1AB51,#FF8A3D);border-radius:99px"></div></div>
+          <div style="font:600 14px 'Barlow Condensed';color:#FF8A3D;text-align:right">${qty} 份</div>
+        </div>`;
+      }).join('');
+      return `<div style="background:#fff;border-radius:14px;padding:18px 20px">
+        <div style="display:flex;align-items:baseline;gap:10px"><span style="font:700 18px 'Barlow Condensed';color:#3B3B3B">${slot}</span><span style="font-size:12.5px;color:#9B8673">共 ${total} 份</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${dishesHTML}</div>
+      </div>`;
+    }).join('');
+    var dishTotal = {};
+    state.orders.forEach(function(o){ o.items.forEach(function(it){ dishTotal[it.name]=(dishTotal[it.name]||0)+it.qty; }); });
+    var totalQty = state.orders.reduce(function(t,o){return t+o.qty;},0);
+    var ingredients = [
+      { name:'白米', amount:(totalQty*0.25).toFixed(1)+' kg' },
+      { name:'排骨', amount:(dishTotal['排骨便當']||0)+' 塊' },
+      { name:'雞腿排', amount:(dishTotal['雞腿便當']||0)+' 隻' },
+      { name:'鯖魚片', amount:(dishTotal['鯖魚便當']||0)+' 片' },
+      { name:'季節時蔬', amount:(totalQty*0.12).toFixed(1)+' kg' },
+      { name:'便當紙盒', amount:totalQty+' 個' }
+    ];
+    var ingHTML = ingredients.map(function(ing){
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #F5F3F1"><span style="font-size:13.5px;color:#3B3B3B">${ing.name}</span><span style="font:600 16px 'Barlow Condensed';color:#1F6E6E">${ing.amount}</span></div>`;
+    }).join('');
+    return `<div style="padding:20px 22px 24px">
+      <h3 style="margin:0;font:700 20px 'Noto Sans TC';color:#3B3B3B">餐點製作規劃</h3>
+      <p style="margin:8px 0 0;font-size:13px">依本日訂單即時統計各時段製作份數與食材需求，供廚房備料。</p>
+      <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px;align-items:start">
+        <div style="display:flex;flex-direction:column;gap:14px">${slotsHTML}</div>
+        <div style="background:#fff;border-radius:14px;padding:18px 20px">
+          <div style="font-weight:700;font-size:15px;color:#3B3B3B">主餐食材統計</div>
+          <div style="font-size:12px;color:#9B8673;margin-top:2px">依本日 ${totalQty} 份餐點換算</div>
+          <div style="display:flex;flex-direction:column;margin-top:10px">${ingHTML}</div>
+          <div style="margin-top:14px;padding:12px 14px;background:#F3F7F7;border-radius:10px;font-size:12px;color:#1F6E6E;line-height:1.8">統計數字隨訂單即時更新——開啟「模擬高峰模式」觀察備料量的變化。</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function historyTabHTML(){
+    return `<div style="padding:20px 22px 24px">
+      <h3 style="margin:0;font:700 20px 'Noto Sans TC';color:#3B3B3B">歷史記錄</h3>
+      <p style="margin:8px 0 0;font-size:13px">每月訂單營收表現、銷售排名與客戶類型統計。</p>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:18px">
+        <div style="background:#fff;border-radius:14px;padding:18px 20px">
+          <div style="display:flex;align-items:baseline;gap:10px">
+            <div style="font-weight:700;font-size:15px;color:#3B3B3B">每月營收表現</div>
+            <div style="font-size:12px;color:#9B8673">2026 上半年 · 單位：萬元</div>
+            <div style="margin-left:auto;font:700 22px 'Barlow Condensed';color:#FF8A3D">NT$ 73 萬</div>
+          </div>
+          <svg viewBox="0 0 320 150" style="width:100%;display:block;margin-top:10px">
+            <line x1="20" y1="120" x2="300" y2="120" stroke="#EFEAE3" stroke-width="1"></line>
+            <line x1="20" y1="78" x2="300" y2="78" stroke="#F5F3F1" stroke-width="1"></line>
+            <line x1="20" y1="36" x2="300" y2="36" stroke="#F5F3F1" stroke-width="1"></line>
+            <polyline points="20,78 76,70 132,74 188,57 244,46 300,36" fill="none" stroke="#FF8A3D" stroke-width="3"></polyline>
+            <circle cx="20" cy="78" r="4" fill="#F1AB51"></circle>
+            <circle cx="76" cy="70" r="4" fill="#F1AB51"></circle>
+            <circle cx="132" cy="74" r="4" fill="#F1AB51"></circle>
+            <circle cx="188" cy="57" r="4" fill="#F1AB51"></circle>
+            <circle cx="244" cy="46" r="4" fill="#F1AB51"></circle>
+            <circle cx="300" cy="36" r="5" fill="#FF8A3D"></circle>
+            <text x="20" y="138" text-anchor="middle" font-size="11" fill="#9B8673">1月</text>
+            <text x="76" y="138" text-anchor="middle" font-size="11" fill="#9B8673">2月</text>
+            <text x="132" y="138" text-anchor="middle" font-size="11" fill="#9B8673">3月</text>
+            <text x="188" y="138" text-anchor="middle" font-size="11" fill="#9B8673">4月</text>
+            <text x="244" y="138" text-anchor="middle" font-size="11" fill="#9B8673">5月</text>
+            <text x="300" y="138" text-anchor="middle" font-size="11" fill="#9B8673">6月</text>
+          </svg>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:18px 20px">
+          <div style="font-weight:700;font-size:15px;color:#3B3B3B">銷售排名</div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:14px">
+            <div style="display:grid;grid-template-columns:24px 78px 1fr 62px;align-items:center;gap:8px"><span style="font:700 15px 'Barlow Condensed';color:#FF8A3D">1</span><span style="font-size:13px;color:#3B3B3B">排骨便當</span><div style="height:9px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:100%;height:100%;background:linear-gradient(90deg,#F1AB51,#FF8A3D)"></div></div><span style="font:600 13px 'Barlow Condensed';text-align:right">1,240 份</span></div>
+            <div style="display:grid;grid-template-columns:24px 78px 1fr 62px;align-items:center;gap:8px"><span style="font:700 15px 'Barlow Condensed';color:#FF8A3D">2</span><span style="font-size:13px;color:#3B3B3B">雞腿便當</span><div style="height:9px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:95%;height:100%;background:linear-gradient(90deg,#F1AB51,#FF8A3D)"></div></div><span style="font:600 13px 'Barlow Condensed';text-align:right">1,180 份</span></div>
+            <div style="display:grid;grid-template-columns:24px 78px 1fr 62px;align-items:center;gap:8px"><span style="font:700 15px 'Barlow Condensed';color:#CABD97">3</span><span style="font-size:13px;color:#3B3B3B">鯖魚便當</span><div style="height:9px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:69%;height:100%;background:#CABD97"></div></div><span style="font:600 13px 'Barlow Condensed';text-align:right">860 份</span></div>
+            <div style="display:grid;grid-template-columns:24px 78px 1fr 62px;align-items:center;gap:8px"><span style="font:700 15px 'Barlow Condensed';color:#CABD97">4</span><span style="font-size:13px;color:#3B3B3B">素食便當</span><div style="height:9px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:50%;height:100%;background:#CABD97"></div></div><span style="font:600 13px 'Barlow Condensed';text-align:right">620 份</span></div>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:18px 20px;display:flex;gap:22px;align-items:center">
+          <div style="width:128px;height:128px;border-radius:50%;background:conic-gradient(#FF8A3D 0 45%,#F1AB51 45% 70%,#CABD97 70% 88%,#9B8673 88% 100%);position:relative;flex-shrink:0">
+            <div style="position:absolute;inset:34px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#9B8673;text-align:center;line-height:1.5">客戶<br>類型</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;flex:1">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:10px;height:10px;border-radius:3px;background:#FF8A3D"></span>企業行號<span style="margin-left:auto;font:600 14px 'Barlow Condensed';color:#3B3B3B">45%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:10px;height:10px;border-radius:3px;background:#F1AB51"></span>學校機關<span style="margin-left:auto;font:600 14px 'Barlow Condensed';color:#3B3B3B">25%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:10px;height:10px;border-radius:3px;background:#CABD97"></span>醫療院所<span style="margin-left:auto;font:600 14px 'Barlow Condensed';color:#3B3B3B">18%</span></div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:10px;height:10px;border-radius:3px;background:#9B8673"></span>其他<span style="margin-left:auto;font:600 14px 'Barlow Condensed';color:#3B3B3B">12%</span></div>
+          </div>
+        </div>
+        <div style="background:#fff;border-radius:14px;padding:18px 20px">
+          <div style="font-weight:700;font-size:15px;color:#3B3B3B">地區分配</div>
+          <div style="display:flex;flex-direction:column;gap:11px;margin-top:14px">
+            <div style="display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px"><span style="font-size:13px;color:#3B3B3B">前金區</span><div style="height:9px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:100%;height:100%;background:#1F6E6E"></div></div><span style="font:600 13px 'Barlow Condensed';text-align:right">28%</span></div>
+            <div style="display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px"><span style="font-size:13px;color:#3B3B3B">苓雅區</span><div style="height:9px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:79%;height:100%;background:#1F6E6E"></div></div><span style="font:600 13px 'Barlow Condensed';text-align:right">22%</span></div>
+            <div style="display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px"><span style="font-size:13px;color:#3B3B3B">三民區</span><div style="height:9px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:64%;height:100%;background:#5A9393"></div></div><span style="font:600 13px 'Barlow Condensed';text-align:right">18%</span></div>
+            <div style="display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px"><span style="font-size:13px;color:#3B3B3B">新興區</span><div style="height:9px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:61%;height:100%;background:#5A9393"></div></div><span style="font:600 13px 'Barlow Condensed';text-align:right">17%</span></div>
+            <div style="display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:10px"><span style="font-size:13px;color:#3B3B3B">左營區</span><div style="height:9px;background:#F5F3F1;border-radius:99px;overflow:hidden"><div style="width:54%;height:100%;background:#8FB8B8"></div></div><span style="font:600 13px 'Barlow Condensed';text-align:right">15%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function tabContentHTML(){
+    if(state.tab==='orders') return ordersTabHTML();
+    if(state.tab==='params') return paramsTabHTML();
+    if(state.tab==='routing') return routingTabHTML();
+    if(state.tab==='kitchen') return kitchenTabHTML();
+    return historyTabHTML();
+  }
+
+  function shellHTML(){
+    var tabsHTML = TABS.map(function(t){
+      var key=t[0], label=t[1], active=state.tab===key;
+      return `<div class="bg-tab" data-tab="${key}" style="padding:8px 14px;border-radius:9px;cursor:pointer;font-size:13.5px;white-space:nowrap;font-weight:${active?700:500};color:${active?'#FF7A26':'rgba(255,255,255,.95)'};background:${active?'#fff':'transparent'}">${label}</div>`;
+    }).join('');
+    return `<div style="position:absolute;inset:0;display:flex;flex-direction:column">
+      <div style="height:58px;flex-shrink:0;background:linear-gradient(90deg,#F1AB51,#FF8A3D);display:flex;align-items:center;gap:8px;padding:0 18px;color:#fff">
+        <div style="width:28px;height:28px;background:#fff;border-radius:7px;display:grid;place-items:center"><div style="width:15px;height:15px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1.5px"><div style="background:#F1AB51"></div><div style="background:#CABD97"></div><div style="background:#9B8673"></div><div style="background:#FF8A3D"></div></div></div>
+        <span style="font:700 21px 'Barlow Condensed';letter-spacing:1px">BentoGo</span>
+        <div style="display:flex;gap:2px;margin-left:20px">${tabsHTML}</div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+          <div id="peakToggle" style="display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:600;border:1.5px solid rgba(255,255,255,.6);background:${state.peak?'#fff':'transparent'};color:${state.peak?'#FF7A26':'#fff'};white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:${state.peak?'#FF827F':'rgba(255,255,255,.75)'};${state.peak?'animation:pulse 1.2s ease infinite':''}"></span>模擬高峰模式</div>
+          <div id="logoutBtn" style="cursor:pointer;font-size:13px;opacity:.92">登出</div>
+        </div>
+      </div>
+      <div style="flex:1;overflow:auto;position:relative">${tabContentHTML()}</div>
+    </div>`;
+  }
+
+  function calculatingHTML(){
+    return `<div style="position:absolute;inset:0;background:rgba(31,42,44,.9);display:grid;place-items:center;z-index:30">
+      <div style="text-align:center;color:#fff">
+        <svg width="230" height="96" viewBox="0 0 230 96">
+          <polyline points="18,74 74,26 136,62 210,20" fill="none" stroke="#FF8A3D" stroke-width="3" stroke-dasharray="10 8" style="animation:dashmove 1s linear infinite"></polyline>
+          <circle cx="18" cy="74" r="6" fill="#F1AB51" style="animation:pulse 1.1s ease infinite"></circle>
+          <circle cx="74" cy="26" r="6" fill="#fff" style="animation:pulse 1.1s ease .2s infinite"></circle>
+          <circle cx="136" cy="62" r="6" fill="#fff" style="animation:pulse 1.1s ease .4s infinite"></circle>
+          <circle cx="210" cy="20" r="6" fill="#FF827F" style="animation:pulse 1.1s ease .6s infinite"></circle>
+        </svg>
+        <div style="margin-top:16px;font-size:16px;letter-spacing:4px;font-weight:500">智能運算最佳路徑中…</div>
+        <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,.65);letter-spacing:1px">整合訂單 · 分配外送員 · 路徑最佳化</div>
+      </div>
+    </div>`;
+  }
+
+  function detailHTML(d){
+    var itemsHTML = d.items.map(function(it){
+      var sub = (it.qty*it.price).toLocaleString();
+      return `<div style="display:flex;align-items:center;padding:11px 0;border-bottom:1px solid #F5F3F1;font-size:13.5px"><span style="color:#3B3B3B">${it.name}</span><span style="margin-left:auto;font-family:'Barlow Condensed';font-size:14px">${it.qty} × ${it.price} NT</span><span style="width:80px;text-align:right;font:600 14px 'Barlow Condensed';color:#1F6E6E">${sub} NT</span></div>`;
+    }).join('');
+    return `<div id="detailOverlay" style="position:absolute;inset:0;background:rgba(40,35,30,.45);display:grid;place-items:center;z-index:25">
+      <div id="detailCard" style="width:400px;background:#fff;border-radius:16px;padding:22px 26px;box-shadow:0 24px 48px rgba(40,35,30,.3)">
+        <div style="display:flex;align-items:center">
+          <div><div style="font-weight:700;font-size:17px;color:#3B3B3B">訂單詳情</div><div style="font:400 13px 'Barlow Condensed';color:#9B8673;letter-spacing:.5px">${d.orderNo}</div></div>
+          <button id="closeDetailBtn" style="margin-left:auto;width:32px;height:32px;border:1px solid #EFE9E2;background:#FBF8F4;border-radius:9px;cursor:pointer;color:#9B8673">✕</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:16px;font-size:13px">
+          <div><span style="color:#9B8673">收貨人</span>　<span style="color:#3B3B3B">${d.name}</span></div>
+          <div><span style="color:#9B8673">電話</span>　<span style="color:#3B3B3B;font-family:'Barlow Condensed';font-size:14px">${d.phone}</span></div>
+          <div style="grid-column:1/-1"><span style="color:#9B8673">地址</span>　<span style="color:#3B3B3B">高雄市${d.addr}</span></div>
+          <div><span style="color:#9B8673">抵達時間</span>　<span style="color:#3B3B3B;font-family:'Barlow Condensed';font-size:14px">${d.arrival}</span></div>
+        </div>
+        <div style="margin-top:16px;border-top:1px solid #F1EEE9">${itemsHTML}</div>
+        <div style="display:flex;align-items:baseline;margin-top:14px"><span style="font-size:13px;color:#9B8673">合計</span><span style="margin-left:auto;font:700 24px 'Barlow Condensed';color:#FF8A3D">${d.amount.toLocaleString()} NT</span></div>
+      </div>
+    </div>`;
+  }
+
+  function bindLogin(){
+    var btn = document.getElementById('loginBtn');
+    if(btn) btn.addEventListener('click', function(){ state.loggedIn = true; renderAll(); });
+  }
+
+  function bindTabContent(){
+    if(state.tab==='orders'){
+      var add = document.getElementById('addOrderBtn'); if(add) add.addEventListener('click', addRandom);
+      var st = document.getElementById('sortTimeBtn'); if(st) st.addEventListener('click', function(){ state.sortDir = state.sortKey==='time' ? -state.sortDir : 1; state.sortKey='time'; renderAll(); });
+      var sa = document.getElementById('sortAmountBtn'); if(sa) sa.addEventListener('click', function(){ state.sortDir = state.sortKey==='amount' ? -state.sortDir : 1; state.sortKey='amount'; renderAll(); });
+      document.querySelectorAll('.bg-check').forEach(function(el){ el.addEventListener('change', function(){ var id=+el.getAttribute('data-id'); state.checked[id] = !state.checked[id]; }); });
+      document.querySelectorAll('.bg-open').forEach(function(el){ el.addEventListener('click', function(){ var id=+el.getAttribute('data-id'); var found = state.orders.filter(function(o){return o.id===id;}); state.detail = found[0]||null; renderAll(); }); });
+      document.querySelectorAll('.bg-del').forEach(function(el){ el.addEventListener('click', function(){ var id=+el.getAttribute('data-id'); state.orders = state.orders.filter(function(o){return o.id!==id;}); renderAll(); }); });
+      var c1 = document.getElementById('startCalcBtn1'); if(c1) c1.addEventListener('click', startCalc);
+    } else if(state.tab==='params'){
+      var vt=document.getElementById('vehTruck'); if(vt) vt.addEventListener('click', function(){ state.vehicle='truck'; state.capacity=60; renderAll(); });
+      var vm=document.getElementById('vehMoto'); if(vm) vm.addEventListener('click', function(){ state.vehicle='moto'; state.capacity=20; renderAll(); });
+      var cu=document.getElementById('capUpBtn'); if(cu) cu.addEventListener('click', function(){ state.capacity+=5; renderAll(); });
+      var cd=document.getElementById('capDownBtn'); if(cd) cd.addEventListener('click', function(){ state.capacity=Math.max(5,state.capacity-5); renderAll(); });
+      var tf=document.getElementById('timeFromSel'); if(tf) tf.addEventListener('change', function(){ state.timeFrom=tf.value; });
+      var tt=document.getElementById('timeToSel'); if(tt) tt.addEventListener('change', function(){ state.timeTo=tt.value; });
+      var c2=document.getElementById('startCalcBtn2'); if(c2) c2.addEventListener('click', startCalc);
+    } else if(state.tab==='routing'){
+      var go=document.getElementById('goOrdersBtn'); if(go) go.addEventListener('click', function(){ state.tab='orders'; renderAll(); });
+      var rc=document.getElementById('recalcBtn'); if(rc) rc.addEventListener('click', startCalc);
+      document.querySelectorAll('.bg-group-head').forEach(function(el){
+        el.addEventListener('click', function(){
+          var gid=+el.getAttribute('data-gid');
+          state.groups = state.groups.map(function(g){ return g.id===gid ? Object.assign({},g,{open:!g.open}) : g; });
+          renderAll();
+        });
+      });
+      document.querySelectorAll('.bg-route-toggle').forEach(function(el){
+        el.addEventListener('click', function(e){
+          e.stopPropagation();
+          var gid=+el.getAttribute('data-gid');
+          state.groups = state.groups.map(function(g){ return g.id===gid ? Object.assign({},g,{routeOpen:!g.routeOpen}) : g; });
+          renderAll();
+        });
+      });
+      document.querySelectorAll('.bg-card').forEach(function(el){
+        el.addEventListener('dragstart', function(){
+          state.drag = { gid:+el.getAttribute('data-gid'), id:+el.getAttribute('data-oid') };
+          renderAll();
+        });
+        el.addEventListener('dragover', function(e){ e.preventDefault(); });
+        el.addEventListener('dragend', function(){ state.drag=null; renderAll(); });
+        el.addEventListener('drop', function(e){
+          e.preventDefault();
+          var gid=+el.getAttribute('data-gid'), targetOid=+el.getAttribute('data-oid');
+          var d = state.drag;
+          if(!d || d.gid!==gid || d.id===targetOid){ state.drag=null; renderAll(); return; }
+          state.groups = state.groups.map(function(g){
+            if(g.id!==gid) return g;
+            var fromIdx = g.orderIds.indexOf(d.id), toIdx = g.orderIds.indexOf(targetOid);
+            var ids = g.orderIds.filter(function(x){ return x!==d.id; });
+            var insertAt = ids.indexOf(targetOid) + (fromIdx<toIdx?1:0);
+            ids.splice(insertAt, 0, d.id);
+            return Object.assign({},g,{orderIds:ids});
+          });
+          state.drag=null;
+          renderAll();
+        });
+      });
+    }
+  }
+
+  function bindShell(){
+    document.querySelectorAll('.bg-tab').forEach(function(el){
+      el.addEventListener('click', function(){ state.tab = el.getAttribute('data-tab'); renderAll(); });
+    });
+    var peak = document.getElementById('peakToggle');
+    if(peak) peak.addEventListener('click', togglePeak);
+    var logout = document.getElementById('logoutBtn');
+    if(logout) logout.addEventListener('click', function(){ state.loggedIn=false; clearInterval(peakTimer); state.peak=false; renderAll(); });
+    bindTabContent();
+  }
+
+  function bindOverlay(){
+    if(state.detail){
+      var overlay = document.getElementById('detailOverlay');
+      var card = document.getElementById('detailCard');
+      if(overlay) overlay.addEventListener('click', function(){ state.detail=null; renderAll(); });
+      if(card) card.addEventListener('click', function(e){ e.stopPropagation(); });
+      var close = document.getElementById('closeDetailBtn');
+      if(close) close.addEventListener('click', function(){ state.detail=null; renderAll(); });
+    }
+  }
+
+  function renderAll(){
+    var root = document.getElementById('demoRoot');
+    var overlay = document.getElementById('overlayRoot');
+    if(!state.loggedIn){
+      root.innerHTML = loginHTML();
+      overlay.innerHTML = '';
+      bindLogin();
+      return;
+    }
+    root.innerHTML = shellHTML();
+    bindShell();
+    overlay.innerHTML = (state.calculating?calculatingHTML():'') + (state.detail?detailHTML(state.detail):'');
+    bindOverlay();
+  }
+
+  document.querySelectorAll('.bg-scrolldemo').forEach(function(el){
+    el.addEventListener('click', function(){ document.getElementById('demoSection').scrollIntoView({behavior:'smooth'}); });
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
