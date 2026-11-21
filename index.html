@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>森河設計工作室 · 洪胤哲｜系統設計 × 視覺設計</title>
-<meta name="description" content="森河設計工作室 / 洪胤哲 — 系統設計與視覺設計作品集，提供接案服務與求職作品展示。">
+<title>洪胤哲 HUNG, YIN-CHE｜UX 工程師 / 系統設計師</title>
+<meta name="description" content="洪胤哲 — UX 工程師／系統設計師作品集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -14,8 +14,8 @@
   html{scroll-behavior:smooth}
 
   body{
-    --bg:#F4F7F6; --fg:#2A323C; --accent:#1FAE8C; --accent2:#3B4754;
-    --muted:#6B7681; --line:rgba(43,50,60,.12); --ph2:#E7EDEA;
+    --bg:#F1EEE7; --fg:#1C1A17; --accent:#B0822B; --accent2:#3A362E;
+    --muted:#736D62; --line:rgba(28,26,23,.13); --ph2:#E9E3D6;
     background:var(--bg); color:var(--fg);
     font-family:'Noto Sans TC',sans-serif;
     min-height:100vh;
@@ -29,9 +29,6 @@
   [data-reveal="2"]{animation-delay:.15s}
   [data-reveal="3"]{animation-delay:.25s}
   [data-reveal="4"]{animation-delay:.35s}
-
-  .fade{transition:opacity .22s ease}
-  .fade.out{opacity:0}
 
   .themed{transition:color .45s ease,background-color .45s ease,border-color .45s ease}
 
@@ -57,33 +54,11 @@
   .nav-l.dim{opacity:.55}
   .nav-l.dim:hover{opacity:.85}
 
-  .mode-toggle{
-    position:relative;display:flex;width:140px;height:34px;padding:3px;border-radius:20px;
-    background:rgba(120,128,136,.13);cursor:pointer;user-select:none;border:none;font:inherit;
-  }
-  .mode-toggle .knob{
-    position:absolute;top:3px;left:3px;width:67px;height:28px;border-radius:16px;background:var(--accent);
-    transition:left .35s cubic-bezier(.2,.7,.2,1),background-color .45s ease;
-  }
-  .mode-toggle[data-mode="hire"] .knob{left:70px}
-  .mode-toggle span{
-    position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;
-    font-size:12.5px;font-weight:500;color:#9AA0A2;transition:color .3s ease;
-  }
-  .mode-toggle[data-mode="work"] .lbl-work{color:#fff}
-  .mode-toggle[data-mode="hire"] .lbl-hire{color:#fff}
-
   .hero{
     position:relative;overflow:hidden;max-width:1280px;margin:0 auto;
     padding:clamp(56px,9vw,96px) clamp(20px,5vw,56px) clamp(48px,7vw,78px);
   }
   .spot{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:0;transition:opacity .3s ease}
-  .watermark{
-    position:absolute;top:-90px;right:-40px;font-weight:900;
-    font-size:clamp(140px,26vw,400px);line-height:1;color:var(--accent);opacity:.09;
-    pointer-events:none;z-index:0;font-family:'Noto Sans TC',sans-serif;
-    will-change:transform;transition:color .45s ease;white-space:nowrap;
-  }
   .hero-inner{position:relative;z-index:1;max-width:820px}
   .role{
     font-size:12px;letter-spacing:.28em;color:var(--accent);
@@ -185,46 +160,37 @@
 
   @media (prefers-reduced-motion: reduce){
     [data-reveal]{animation:none;opacity:1}
-    .watermark{transition:none}
   }
 </style>
 </head>
-<body data-mode="work">
+<body>
 
   <header>
     <div class="brand-group">
-      <div class="logo-mark themed fade" id="logoMark">森</div>
+      <div class="logo-mark themed">YC</div>
       <div class="brand-name">
-        <span class="zh themed fade" id="brandZh">森河設計工作室</span>
-        <span class="en themed fade" id="brandEn">FOREST RIVER DESIGN</span>
+        <span class="zh themed">洪胤哲</span>
+        <span class="en themed">HUNG, YIN-CHE</span>
       </div>
     </div>
     <nav>
       <a href="#work" class="nav-l themed">作品集</a>
-      <a href="#" class="nav-l dim themed">關於</a>
       <a href="#contact" class="nav-l dim themed">聯絡</a>
-      <button class="mode-toggle" id="modeToggle" data-mode="work" type="button" aria-label="切換接案／求職模式">
-        <div class="knob"></div>
-        <span class="lbl-work">接案</span>
-        <span class="lbl-hire">求職</span>
-      </button>
     </nav>
   </header>
 
   <section class="hero" id="hero">
     <div class="spot" id="spot"></div>
-    <div class="watermark fade" id="watermark">森</div>
-
     <div class="hero-inner">
-      <div class="role themed fade" data-reveal="1" id="role">SYSTEM · VISUAL DESIGN STUDIO</div>
+      <div class="role themed" data-reveal="1">UX ENGINEER · SYSTEM DESIGNER</div>
       <h1 data-reveal="2">
-        <span class="fade" id="heroL1">用系統思維，</span>
-        <span class="fade" id="heroL2">打造好用的設計。</span>
+        <span>UX 工程師／</span>
+        <span>系統設計師。</span>
       </h1>
-      <p class="intro fade" data-reveal="3" id="intro">森河設計工作室提供系統介面與視覺設計服務 — 從使用者研究、資訊架構到介面落地，協助品牌把複雜流程變簡單。</p>
+      <p class="intro" data-reveal="3">現任國家運動科學中心 UX 工程師。擅長將使用者研究轉化為清晰、可維護的系統介面，重視團隊協作與專案落地執行。</p>
       <div class="cta-row" data-reveal="4">
-        <a href="#" class="cta-p fade" id="cta1">洽詢報價</a>
-        <a href="#" class="cta-s fade" id="cta2">聯絡接案</a>
+        <a href="#contact" class="cta-p">下載履歷 PDF</a>
+        <a href="#contact" class="cta-s">查看完整經歷</a>
       </div>
     </div>
   </section>
@@ -232,7 +198,6 @@
   <section class="work" id="work">
     <div class="work-head">
       <h2 class="themed">精選作品 / SELECTED WORK</h2>
-      <a href="#" class="view-all themed">VIEW ALL →</a>
     </div>
     <div class="work-row">
       <a href="works/aqu-portfolio/index.html" target="_blank" class="wk-card">
@@ -259,23 +224,6 @@
         <span class="wk-cat themed">系統設計 · UX RESEARCH</span>
         <div class="wk-title">食物外送後台管理系統 BentoGO</div>
       </a>
-      <a href="#" class="wk-card">
-        <div class="wk-thumb">
-          <svg viewBox="0 0 280 198" width="72%" height="72%">
-            <ellipse cx="140" cy="115" rx="46" ry="16" stroke="var(--muted)" stroke-width="1.6" fill="none"/>
-            <path d="M120 90 C116 80 124 76 120 66" stroke="var(--accent2)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            <path d="M140 88 C136 78 144 74 140 64" stroke="var(--accent2)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            <path d="M160 90 C156 80 164 76 160 66" stroke="var(--accent2)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-            <path d="M84 72 V56 H100" stroke="var(--accent2)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <path d="M196 72 V56 H180" stroke="var(--accent2)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <path d="M84 130 V146 H100" stroke="var(--accent2)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <path d="M196 130 V146 H180" stroke="var(--accent2)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            <circle cx="140" cy="115" r="2.2" fill="var(--accent2)"/>
-          </svg>
-        </div>
-        <span class="wk-cat alt themed">視覺設計 · CONCEPT</span>
-        <div class="wk-title">AR 未來廚房食譜服務 SiCuisine</div>
-      </a>
       <a href="works/ad-admin/index.html" target="_blank" class="wk-card">
         <div class="wk-thumb adadmin">
           <div class="adadmin-bar">
@@ -293,122 +241,38 @@
 
   <footer id="contact">
     <div class="row">
-      <span class="fade" id="footBrand">森河設計工作室</span>
-      <span class="fade" id="footContact">工作室窗口 · Facebook 粉專</span>
+      <span>洪胤哲</span>
+      <span>Email · LinkedIn</span>
     </div>
   </footer>
 
 <script>
 (function(){
-  var THEME = {
-    work: { bg:'#F4F7F6', fg:'#2A323C', accent:'#1FAE8C', accent2:'#3B4754', muted:'#6B7681', line:'rgba(43,50,60,.12)', ph2:'#E7EDEA' },
-    hire: { bg:'#F1EEE7', fg:'#1C1A17', accent:'#B0822B', accent2:'#3A362E', muted:'#736D62', line:'rgba(28,26,23,.13)', ph2:'#E9E3D6' }
-  };
-  var COPY = {
-    work: {
-      mark:'森', brandZh:'森河設計工作室', brandEn:'FOREST RIVER DESIGN', role:'SYSTEM · VISUAL DESIGN STUDIO',
-      heroL1:'用系統思維，', heroL2:'打造好用的設計。',
-      intro:'森河設計工作室提供系統介面與視覺設計服務 — 從使用者研究、資訊架構到介面落地，協助品牌把複雜流程變簡單。',
-      cta1:'洽詢報價', cta2:'聯絡接案', contact:'工作室窗口 · Facebook 粉專',
-      title:'森河設計工作室 · 洪胤哲｜系統設計 × 視覺設計'
-    },
-    hire: {
-      mark:'YC', brandZh:'洪胤哲', brandEn:'HUNG, YIN-CHE', role:'UX ENGINEER · SYSTEM DESIGNER',
-      heroL1:'UX 工程師／', heroL2:'系統設計師。',
-      intro:'現任國家運動科學中心 UX 工程師。擅長將使用者研究轉化為清晰、可維護的系統介面，重視團隊協作與專案落地執行。',
-      cta1:'下載履歷 PDF', cta2:'查看完整經歷', contact:'Email · LinkedIn',
-      title:'洪胤哲 HUNG, YIN-CHE｜UX 工程師 / 系統設計師'
-    }
-  };
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
 
   var body = document.body;
-  var toggle = document.getElementById('modeToggle');
-  var fadeEls = document.querySelectorAll('.fade');
-  var textMap = {
-    logoMark:'mark', brandZh:'brandZh', brandEn:'brandEn', watermark:'mark',
-    role:'role', heroL1:'heroL1', heroL2:'heroL2', intro:'intro',
-    cta1:'cta1', cta2:'cta2', footBrand:'brandZh', footContact:'contact'
-  };
+  var hero = document.getElementById('hero');
+  var spot = document.getElementById('spot');
+  var accent = getComputedStyle(body).getPropertyValue('--accent').trim();
+  var mx = 0, my = 0, raf = null;
 
-  function applyTheme(mode){
-    var t = THEME[mode];
-    body.style.setProperty('--bg', t.bg);
-    body.style.setProperty('--fg', t.fg);
-    body.style.setProperty('--accent', t.accent);
-    body.style.setProperty('--accent2', t.accent2);
-    body.style.setProperty('--muted', t.muted);
-    body.style.setProperty('--line', t.line);
-    body.style.setProperty('--ph2', t.ph2);
+  function draw(){
+    raf = null;
+    spot.style.background = 'radial-gradient(460px circle at ' + mx + 'px ' + my + 'px, ' + accent + '22, transparent 62%)';
   }
 
-  function applyText(mode){
-    var c = COPY[mode];
-    Object.keys(textMap).forEach(function(id){
-      var el = document.getElementById(id);
-      if (el) el.textContent = c[textMap[id]];
-    });
-    document.title = c.title;
-  }
-
-  function setMode(mode, opts){
-    opts = opts || {};
-    body.setAttribute('data-mode', mode);
-    toggle.setAttribute('data-mode', mode);
-    applyTheme(mode);
-
-    if (opts.instant) {
-      applyText(mode);
-      return;
-    }
-    fadeEls.forEach(function(el){ el.classList.add('out'); });
-    setTimeout(function(){
-      applyText(mode);
-      fadeEls.forEach(function(el){ el.classList.remove('out'); });
-    }, 220);
-
-    var url = new URL(window.location.href);
-    url.searchParams.set('mode', mode);
-    window.history.replaceState(null, '', url);
-  }
-
-  toggle.addEventListener('click', function(){
-    var next = toggle.getAttribute('data-mode') === 'work' ? 'hire' : 'work';
-    setMode(next);
+  hero.addEventListener('mousemove', function(e){
+    var r = hero.getBoundingClientRect();
+    mx = e.clientX - r.left;
+    my = e.clientY - r.top;
+    spot.style.opacity = '1';
+    if (raf === null) raf = requestAnimationFrame(draw);
   });
-
-  var initialMode = new URL(window.location.href).searchParams.get('mode');
-  if (initialMode !== 'work' && initialMode !== 'hire') initialMode = 'work';
-  setMode(initialMode, { instant: true });
-
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduceMotion) {
-    var hero = document.getElementById('hero');
-    var wm = document.getElementById('watermark');
-    var spot = document.getElementById('spot');
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-
-    hero.addEventListener('mousemove', function(e){
-      var r = hero.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
-      tx = -px * 46;
-      ty = -py * 46;
-      var accent = getComputedStyle(body).getPropertyValue('--accent').trim();
-      spot.style.background = 'radial-gradient(460px circle at ' + (e.clientX - r.left) + 'px ' + (e.clientY - r.top) + 'px, ' + accent + '22, transparent 62%)';
-      spot.style.opacity = '1';
-    });
-    hero.addEventListener('mouseleave', function(){
-      tx = 0; ty = 0;
-      spot.style.opacity = '0';
-    });
-
-    (function tick(){
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
-      wm.style.transform = 'translate(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px)';
-      raf = requestAnimationFrame(tick);
-    })();
-  }
+  hero.addEventListener('mouseleave', function(){
+    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+    spot.style.opacity = '0';
+  });
 })();
 </script>
 
