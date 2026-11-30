@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YinChe Hung · UI/UX Designer</title>
 <meta name="description" content="YinChe Hung — UI/UX Designer. I research complex work, design for every role in it, and build it until it ships.">
-<link rel="alternate" hreflang="en" href="index.html">
-<link rel="alternate" hreflang="zh-Hant" href="zh/index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -97,7 +95,7 @@
   .proof em{font-style:normal;color:var(--muted)}
 
   /* ---------- selected work ---------- */
-  .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .thumb.shot{background:#fff;border-bottom:1px solid var(--line)}
   .thumb.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
   a.card:hover .thumb.shot img{transform:scale(1.04)}
@@ -242,7 +240,6 @@
         <a href="#ai" class="hide-sm">AI</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
-        <a href="zh/index.html" lang="zh-Hant" hreflang="zh-Hant" class="lang">中文</a>
       </nav>
     </div>
   </header>
@@ -297,19 +294,19 @@
           <span class="n">01</span>
           <h3>Builder</h3>
           <p>From interviews to production. I talk to the people who'll use it, design it, and write the front end until it's live.</p>
-          <div class="proof"><span>PROOF</span><a href="#case-movematrix">MoveMatrix</a> · <a href="#case-event">Event registration</a> · <a href="#case-football">Youth football registry</a> <em>(in development)</em></div>
+          <div class="proof"><span>PROOF</span><a href="#case-movematrix">MoveMatrix</a> · <a href="https://event.tiss.app/" target="_blank" rel="noopener">Event platform ↗</a> · <a href="#case-football">Youth Football Registry</a> <em>(in development)</em></div>
         </div>
         <div class="cap">
           <span class="n">02</span>
           <h3>Project management</h3>
-          <p>I led enterprise clients on a carbon management platform: tracking custom requirements, running on-site training, and consulting as an ISO 14064-1 lead auditor.</p>
-          <div class="proof"><span>PROOF</span><a href="#case-ezonz">Carbon management platform</a> — ~50 enterprise clients; 13 on-site training and consulting sessions in 2024</div>
+          <p>I led enterprise clients on a carbon management platform: tracking custom requirements, running on-site training, and coaching their carbon inventories after completing ISO 14064-1 Lead Verifier training.</p>
+          <div class="proof"><span>PROOF</span><a href="#case-dashboards">Carbon management platform</a> — ~50 enterprise clients; 13 on-site training and consulting sessions in 2024</div>
         </div>
         <div class="cap">
           <span class="n">03</span>
           <h3>Systems thinking</h3>
           <p>One system, many roles, one consistent design language.</p>
-          <div class="proof"><span>PROOF</span><a href="#case-dashboards">Manufacturing dashboards</a> · <a href="#case-scheduling">Scheduling &amp; design system (W7 · LGSD)</a></div>
+          <div class="proof"><span>PROOF</span><a href="#case-dashboards">Manufacturing dashboards</a> · <a href="#case-scheduling">Production scheduling</a></div>
         </div>
         <div class="cap">
           <span class="n">04</span>
@@ -338,26 +335,11 @@
           </div>
           <div class="body">
             <div class="tags"><i>RESEARCH</i><i>DESIGN</i><i>CODE</i><i>PM</i></div>
-            <h3 class="title">Manufacturing dashboards (EzoV)</h3>
+            <h3 class="title">Manufacturing dashboards (EzoV + EzoNZ)</h3>
             <p class="desc">Turned a week of Excel reporting into a dashboard plant managers read in two minutes — then made it a reusable template.</p>
+            <p class="note">Related work: the five-step reporting flow for a carbon management platform used by ~50 enterprises.</p>
             <p class="analog"><b>PARALLEL</b>Fab monitoring &amp; decision dashboards</p>
-            <div class="foot"><span>2022–2025 · Infochamp Systems</span></div>
-          </div>
-        </article>
-
-        <!-- Case page not ready: card intentionally not linked -->
-        <article class="card" id="case-ezonz">
-          <div class="thumb shot">
-            <div class="badges"><span class="badge live">LIVE</span><span class="badge wip">CASE STUDY IN PROGRESS</span></div>
-            <img src="assets/shots/ezonz.jpg" alt="Login screen of the carbon management platform" loading="lazy" width="960" height="540">
-          </div>
-          <div class="body">
-            <div class="tags"><i>RESEARCH</i><i>DESIGN</i><i>PM</i></div>
-            <h3 class="title">Carbon management platform (EzoNZ)</h3>
-            <p class="desc">Designed the five-step reporting flow for a carbon management platform used by ~50 enterprises.</p>
-            <p class="note">Also consulted clients as an ISO 14064-1 lead auditor — 13 on-site training and consulting sessions in 2024.</p>
-            <p class="analog"><b>PARALLEL</b>Complex data-entry workflows across many teams</p>
-            <div class="foot"><span>2022–2025 · Infochamp Systems</span></div>
+            <div class="foot"><span>2022–2025 · InfoChamp Systems</span></div>
           </div>
         </article>
 
@@ -365,15 +347,15 @@
         <article class="card" id="case-scheduling">
           <div class="thumb t-w7">
             <div class="badges"><span class="badge wip">CASE STUDY IN PROGRESS</span></div>
-            <div class="stack"><div class="wm">W7 · LGSD</div><div class="sub">DESIGN SYSTEM</div></div>
+            <div class="stack"><div class="wm">Production scheduling</div><div class="sub">W7 · PROSCHEDULE · ROLLING MILL</div></div>
           </div>
           <div class="body">
             <div class="tags"><i>DESIGN</i></div>
-            <h3 class="title">Scheduling &amp; design system (W7 · LGSD)</h3>
-            <p class="desc">A shared design system for steel-production scheduling tools, and a drag-and-drop scheduling proposal with live visual feedback.</p>
-            <p class="note">W7 is an existing live system — I designed its cover and visual design system. The drag-and-drop scheduling module is a proposal and was not built.</p>
+            <h3 class="title">Production scheduling</h3>
+            <p class="desc">Scheduling rules drawn as interfaces: the cover and visual design system for a live steel-scheduling tool, and two proposals where schedulers drag, compare and choose.</p>
+            <p class="note">W7 is a live system — I designed its cover and visual design system. ProSchedule and the rolling-mill dynamic scheduling screens are proposals and were not built.</p>
             <p class="analog"><b>PARALLEL</b>Engineers' daily high-density tools</p>
-            <div class="foot"><span>2022–2025 · Infochamp Systems</span></div>
+            <div class="foot"><span>2022–2025 · InfoChamp Systems</span></div>
           </div>
         </article>
 
@@ -386,39 +368,26 @@
             <div class="tags"><i>RESEARCH</i><i>DESIGN</i><i>CODE</i></div>
             <h3 class="title">MoveMatrix</h3>
             <p class="desc">A move-library and battle-planning tool for Taiwan's national breaking team, used at international competition.</p>
-            <p class="note">UI/UX and front end; back end by a colleague. Athletes use it on phones, coaches on tablets.</p>
+            <p class="note">UI/UX and front end; back end by a colleague.</p>
             <p class="analog"><b>PARALLEL</b>Research with users under pressure; different roles, different views</p>
             <div class="foot"><span>2025– · National Sports Science Center</span><span class="go">Visit live site ↗</span></div>
           </div>
         </a>
 
-        <a href="https://event.tiss.app/" target="_blank" rel="noopener" class="card" id="case-event">
-          <div class="thumb shot">
-            <div class="badges"><span class="badge live">LIVE</span></div>
-            <img src="assets/shots/event.jpg" alt="Event registration system home page" loading="lazy" width="960" height="540">
-          </div>
-          <div class="body">
-            <div class="tags"><i>DESIGN</i><i>CODE</i></div>
-            <h3 class="title">Event registration</h3>
-            <p class="desc">Designed and built solo, from requirements to production.</p>
-            <p class="analog"><b>PARALLEL</b>Rapid prototype → shipped product</p>
-            <div class="foot"><span>2025– · National Sports Science Center</span><span class="go">Visit live site ↗</span></div>
-          </div>
-        </a>
-
-        <a href="https://youthsoccerid.tiss.app/" target="_blank" rel="noopener" class="card" id="case-football">
+        <!-- Case page not ready: card intentionally not linked -->
+        <article class="card" id="case-football">
           <div class="thumb t-foot">
             <div class="badges"><span class="badge wip">IN DEVELOPMENT</span></div>
             <div class="stack"><div class="wm">Youth Football Registry</div><div class="sub">PLAYER PROFILES · MATCH DATA</div></div>
           </div>
           <div class="body">
-            <div class="tags"><i>DESIGN</i><i>CODE</i></div>
-            <h3 class="title">Youth football registry</h3>
-            <p class="desc">A registry for youth football players: digital player profiles, sports-science testing and match data.</p>
+            <div class="tags"><i>DESIGN</i><i>CODE</i><i>PM</i></div>
+            <h3 class="title">Youth Football Registry</h3>
+            <p class="desc">One record for every young player: identity, fitness tests and match history in one place, with a different view for each of six roles.</p>
             <p class="analog"><b>PARALLEL</b>One data platform, different views for different roles</p>
-            <div class="foot"><span>2025– · National Sports Science Center</span><span class="go">Preview ↗</span></div>
+            <div class="foot"><span>2026– · National Sports Science Center</span></div>
           </div>
-        </a>
+        </article>
       </div>
     </div>
   </section>
@@ -495,7 +464,7 @@
           <div class="body">
             <h3 class="title">Kessil Cor</h3>
             <p class="note">Smart aquarium controller. Industrial designer, also leading the app UI/UX.</p>
-            <div class="foot"><span>2017–2018 · Global Fiber Optics</span><span class="go">↗</span></div>
+            <div class="foot"><span>2017–2018 · Global Fiberoptics</span><span class="go">↗</span></div>
           </div>
         </a>
 
@@ -554,18 +523,18 @@
           <span class="tag">UI/UX · FRONT END</span>
         </div>
         <div class="exp-row">
-          <span class="yr">2022.04 – 2025.02</span>
-          <div><h3>Infochamp Systems (CSC group)</h3><p>Design Engineer — manufacturing dashboards, carbon management, scheduling, design systems; trainer and carbon-inventory consultant</p></div>
+          <span class="yr">2022.04 – 2025.04</span>
+          <div><h3>InfoChamp Systems (CSC group)</h3><p>Design Engineer — manufacturing dashboards, carbon management, scheduling, design systems; trainer and carbon-inventory consultant</p></div>
           <span class="tag">SYSTEM DESIGN</span>
         </div>
         <div class="exp-row">
-          <span class="yr">2021</span>
-          <div><h3>Screenable (Kiel, Germany)</h3><p>UX/UI Designer</p></div>
+          <span class="yr">2021.06 – 2021.09</span>
+          <div><h3>Screenable (Kiel, Germany)</h3><p>UX Designer (Internship)</p></div>
           <span class="tag">UI DESIGN</span>
         </div>
         <div class="exp-row">
           <span class="yr">2017.04 – 2018.06</span>
-          <div><h3>Global Fiber Optics</h3><p>Industrial Designer</p></div>
+          <div><h3>Global Fiberoptics Inc.</h3><p>Industrial Designer</p></div>
           <span class="tag">INDUSTRIAL DESIGN</span>
         </div>
       </div>
@@ -573,9 +542,9 @@
         <h3>EDUCATION</h3>
         <ul>
           <li>PhD student, Industrial Technology Education <span>· National Kaohsiung Normal University</span></li>
-          <li>MA Industrial Design <span>· NCKU (Human Factors &amp; Interaction Design)</span></li>
-          <li>Exchange <span>· Muthesius Kunsthochschule Kiel (10 months)</span></li>
-          <li>BA Industrial Design <span>· NTUT</span></li>
+          <li>MS Industrial Design <span>· NCKU (Human Factors &amp; Interaction Design)</span></li>
+          <li>Exchange student, Interface Design <span>· Muthesius Kunsthochschule Kiel (10 months)</span></li>
+          <li>BS Industrial Design <span>· NTUT</span></li>
         </ul>
       </div>
     </div>
