@@ -32,6 +32,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
 .decisions h3{margin:0;font-size:17px;line-height:1.4}
 .decisions p{margin:8px 0 0;font-size:16px;line-height:1.85}
 
+.outs .wide{grid-column:1 / -1}
+
 /* ---------- before / after prototype ---------- */
 .ba{grid-column:1 / -1;margin:28px 0 0}
 .ba-toggle{display:none;gap:6px;margin-bottom:12px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
@@ -138,6 +140,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
           <div class="prose">
             <p>At a steel mill in the CSC group, about 10 plant managers and supervisors tracked production, sales and inventory through Excel reports exported from the back-end database.</p>
             <p>Putting those reports together took managers and staff about a week, and even then the status of the plant wasn't visible at a glance.</p>
+            <p>The client had seen a monitoring center we built for another customer and wanted the same, but with room to change it themselves.</p>
           </div>
         </div>
       </div>
@@ -278,6 +281,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
               <p>Managers open the page and see the latest status.</p>
             </div>
             <div class="out">
+              <b>About 10 people</b>
+              <p>Used by about 10 plant managers and supervisors.</p>
+            </div>
+            <div class="out wide">
               <b>One project → a template</b>
               <p>I packaged the dashboards as reusable templates for different client perspectives. Other clients in the group apply the template, connect their own data, and adapt the content — for example, an energy dashboard showing emissions across Scopes 1, 2 and 3.</p>
             </div>
