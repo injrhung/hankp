@@ -33,7 +33,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
 .decisions p{margin:8px 0 0;font-size:16px;line-height:1.85}
 
 /* ---------- before / after prototype ---------- */
-.ba{margin:28px 0 0}
+.ba{grid-column:1 / -1;margin:28px 0 0}
 .ba-toggle{display:none;gap:6px;margin-bottom:12px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
 .ba-toggle button,.ba-metric button{font:600 13px/1 'Noto Sans',system-ui,sans-serif;color:var(--muted);background:transparent;border:1px solid transparent;border-radius:999px;cursor:pointer;transition:background-color .2s,color .2s}
 .ba-toggle button{flex:1;padding:11px 12px}
@@ -91,7 +91,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
   .ba.js[data-view="before"] .ba-after,.ba.js[data-view="after"] .ba-before{display:none}
 }
 @media (min-width:900px){
-  .ba{grid-column:1 / -1;margin-top:0}
+  .ba{margin-top:0}
   .ba-panels{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 }
 @media (max-width:600px){
