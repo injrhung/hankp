@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洪胤哲 YinChe Hung · UI/UX 設計師</title>
+<meta name="description" content="洪胤哲 — UI/UX 設計師。我研究複雜的工作，為其中每個角色設計，並親手開發到上線。">
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  html{scroll-behavior:smooth}
+
+  :root{
+    --bg:#F1EEE7; --fg:#1C1A17; --accent:#B0822B; --accent-ink:#8A6420;
+    --muted:#736D62; --line:rgba(28,26,23,.13); --card:#FBF9F5; --ph2:#E9E3D6;
+    --live:#2E7D5B;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --pad:clamp(16px,5vw,56px);
+  }
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:'Noto Sans TC',system-ui,sans-serif;min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    overflow-wrap:break-word;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  [data-reveal]{opacity:0;animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) forwards}
+  [data-reveal="1"]{animation-delay:.05s}
+  [data-reveal="2"]{animation-delay:.15s}
+  [data-reveal="3"]{animation-delay:.25s}
+  [data-reveal="4"]{animation-delay:.35s}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:10;background:rgba(241,238,231,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-bottom-color:var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand .nm{font-weight:700;font-size:15px}
+  .brand .rl{font-size:9px;letter-spacing:.16em;color:var(--muted);font-family:var(--mono)}
+  nav{display:flex;gap:28px}
+  nav a{font-size:14px;opacity:.7;transition:opacity .2s}
+  nav a:hover{opacity:1}
+  nav a.lang{opacity:1;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:-3px 0}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden}
+  .hero .wrap{padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(48px,7vw,80px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
+  .spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+  .role{font-size:12px;letter-spacing:.22em;color:var(--accent);font-family:var(--mono);margin-bottom:24px;text-transform:uppercase}
+  h1{font-weight:900;font-size:clamp(32px,5.4vw,62px);line-height:1.08;letter-spacing:-.02em;margin:0}
+  .intro{font-size:17px;line-height:1.8;color:var(--muted);max-width:560px;margin:28px 0 0}
+  .cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{padding:15px 28px;border-radius:9px;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,filter .2s,background-color .2s}
+  .btn-p{background:var(--fg);color:var(--bg)}
+  .btn-p:hover{transform:translateY(-2px)}
+  .btn-s{border:1px solid var(--line);font-weight:500}
+  .btn-s:hover{background:rgba(28,26,23,.05)}
+  .live-row{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font:500 12px/1.6 var(--mono);color:var(--muted)}
+  .live-row a{display:inline-flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+  .live-row a:hover{color:var(--fg)}
+  .live-row .dot-s{width:6px;height:6px;border-radius:50%;background:var(--live)}
+  .live-row .dot-s.dev{background:var(--accent)}
+
+  .stats{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 24px}
+  .stat{padding:18px 0;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:0}
+  .stat b{display:block;font:700 clamp(28px,3.2vw,36px)/1.05 'Barlow Condensed',sans-serif;letter-spacing:.01em}
+  .stat b small{font-size:.6em;color:var(--muted);font-weight:600}
+  .stat p{margin:6px 0 0;font-size:13.5px;line-height:1.65;color:var(--muted)}
+
+  /* ---------- sections ---------- */
+  section.block{padding:clamp(48px,7vw,88px) 0}
+  section.block.tight{padding-top:0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .sec-head h2{margin:0;font-size:24px;font-weight:900}
+  .sec-head small{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--muted)}
+
+  /* ---------- what I bring ---------- */
+  .bring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .cap{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .cap .n{font:600 11px/1 var(--mono);color:var(--accent-ink);letter-spacing:.12em}
+  .cap h3{margin:0;font-size:17px}
+  .cap p{margin:0;font-size:13.5px;line-height:1.75;color:var(--muted)}
+  .proof{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.7}
+  .proof span{font:600 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--muted);display:block;margin-bottom:6px}
+  .proof a{border-bottom:1px solid var(--line)}
+  .proof a:hover{color:var(--accent-ink);border-color:currentColor}
+  .proof em{font-style:normal;color:var(--muted)}
+
+  /* ---------- selected work ---------- */
+  .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .thumb.shot{background:#fff;border-bottom:1px solid var(--line)}
+  .thumb.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  a.card:hover .thumb.shot img{transform:scale(1.04)}
+  .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;scroll-margin-top:84px}
+  a.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgba(28,26,23,.28)}
+  a.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .thumb{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--ph2)}
+  .thumb .wm{font:700 clamp(26px,3.4vw,40px)/1 'Barlow Condensed',sans-serif;letter-spacing:.02em}
+  .thumb .sub{font:600 10px/1 var(--mono);letter-spacing:.16em;margin-top:10px;opacity:.7}
+  .thumb .stack{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+  .badges{position:absolute;top:14px;left:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font:700 10px/1 var(--mono);letter-spacing:.12em;padding:6px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .badge.live{color:var(--live)}
+  .badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--live)}
+  .badge.wip{color:var(--muted)}
+  .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags i{font:700 10.5px/1 var(--mono);font-style:normal;color:var(--accent-ink);letter-spacing:.06em;border:1px solid rgba(138,100,32,.3);border-radius:999px;padding:5px 8px}
+  .title{font-size:18px;font-weight:700;line-height:1.4}
+  .desc{font-size:14px;line-height:1.75;color:var(--fg);margin:0}
+  .note{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+  .analog{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0}
+  .analog b{font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--accent-ink);margin-right:6px}
+  .foot{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .go{font-weight:700;color:var(--fg);white-space:nowrap}
+  a.card:hover .go{color:var(--accent-ink)}
+
+  /* thumbs */
+  .t-foot{background:linear-gradient(160deg,#E6EEF7,#D2E0EF);color:#1E3D63;text-align:center;padding:0 16px}
+  .t-w7{background:#F7F5F0;color:#1C1A17;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px}
+
+  /* ---------- AI ---------- */
+  .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+  .ai h3{margin:0;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
+  .ai p{font-size:15px;line-height:1.85;color:var(--muted);margin:18px 0 0}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0;border-top:1px solid var(--line)}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.7;color:var(--muted)}
+  .steps li::before{content:"0" counter(s);font:700 20px/1.2 'Barlow Condensed',sans-serif;color:var(--accent)}
+  .steps b{color:var(--fg)}
+
+  /* ---------- learning ---------- */
+  .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+  .learn .cap h3{font-size:16px;line-height:1.45}
+  .learn .stack-list{font:500 11.5px/1.7 var(--mono);color:var(--muted)}
+  .status{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--accent-ink)}
+  .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .lab{background:linear-gradient(160deg,#15122B,#0B0A14);color:#EDE9F7;border-color:transparent}
+  .lab .n{color:#FFB547}
+  .lab p,.lab .stack-list{color:rgba(237,233,247,.72)}
+  .lab .proof{border-color:rgba(237,233,247,.15)}
+  .lab .proof a{border-color:rgba(237,233,247,.35)}
+  .lab .proof a:hover{color:#FFB547}
+
+  /* ---------- earlier ---------- */
+  .earlier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .earlier .thumb{aspect-ratio:4/3}
+  .earlier .title{font-size:15px}
+  .earlier .body{padding:16px 18px 18px}
+  .earlier .note{font-size:12.5px}
+
+  .t-aqu{background:linear-gradient(180deg,#071626 0%,#0B2340 70%,#0D2A4A 100%);color:#fff}
+  .t-aqu svg{position:absolute;inset:0}
+  .t-aqu .wm b{color:#2AC3B8}
+  .t-bento{background:linear-gradient(165deg,#FFF9F1 0%,#F5F3F1 70%)}
+  .bento-badge{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#F1AB51,#FF8A3D);display:grid;place-items:center;box-shadow:0 8px 20px rgba(255,138,61,.28)}
+  .bento-badge div{width:24px;height:24px;background:#fff;border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px}
+  .bento-badge span{border-radius:2px}
+  .bento-word{font:700 17px/1 'Barlow Condensed',sans-serif;color:#1F6E6E;margin-top:10px}
+  .t-ad{flex-direction:column;align-items:stretch;justify-content:flex-start;background:#EEF0F8}
+  .ad-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#fff;box-shadow:0 1px 0 rgba(27,31,46,.06)}
+  .ad-mark{width:18px;height:18px;border-radius:5px;background:#3355E8;display:grid;place-items:center}
+  .ad-mark div{width:8px;height:8px;border-radius:2px;background:#2BC6B4;transform:rotate(45deg)}
+  .ad-bar span{font:900 11px 'Noto Sans TC',sans-serif;color:#1B1F2E}
+  .ad-cards{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}
+  .ad-cards i{width:26%;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(27,31,46,.08)}
+  .t-tele{background:linear-gradient(160deg,#E9F2EE,#D5E6DE);color:#245442}
+
+  /* ---------- experience ---------- */
+  .exp-row{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .exp-row .yr{font:600 12.5px/1.6 var(--mono);color:var(--muted)}
+  .exp-row h3{margin:0;font-size:16px}
+  .exp-row p{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+  .exp-row .tag{font:600 11px/1 var(--mono);color:var(--accent-ink);white-space:nowrap}
+  .edu{margin-top:36px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px}
+  .edu h3{margin:0;font:600 12.5px/1.6 var(--mono);color:var(--muted);letter-spacing:.08em}
+  .edu ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;line-height:1.6}
+  .edu li span{color:var(--muted)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--fg);color:var(--bg)}
+  .contact .wrap{padding-top:clamp(56px,8vw,96px);padding-bottom:40px}
+  .contact h2{margin:0;font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.15}
+  .contact p{color:rgba(241,238,231,.65);margin:16px 0 0;font-size:15px}
+  .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .links a{border:1px solid rgba(241,238,231,.25);padding:13px 22px;border-radius:9px;font-size:14px;font-weight:500;transition:background-color .2s,border-color .2s;max-width:100%}
+  .links a:hover{background:rgba(241,238,231,.08);border-color:rgba(241,238,231,.5)}
+  .links a.primary{background:var(--bg);color:var(--fg);border-color:var(--bg);font-weight:700}
+  .copy{margin-top:64px;padding-top:20px;border-top:1px solid rgba(241,238,231,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(241,238,231,.5)}
+
+  @media (max-width:1040px){
+    .bring{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .learn{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .learn .lab{grid-column:1 / -1}
+  }
+  @media (max-width:960px){
+    .hero .wrap{grid-template-columns:1fr;align-items:start}
+    .earlier,.feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ai{grid-template-columns:1fr;gap:28px}
+  }
+  @media (max-width:700px){
+    nav{gap:16px}
+    nav a{font-size:13px}
+    .feat,.bring,.learn{grid-template-columns:1fr}
+    .exp-row,.edu{grid-template-columns:1fr;gap:4px}
+    .exp-row .tag{white-space:normal}
+  }
+  @media (max-width:460px){
+    .earlier{grid-template-columns:1fr}
+    nav a.hide-sm{display:none}
+    .btn{padding:14px 20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    [data-reveal]{animation:none;opacity:1}
+    a.card:hover{transform:none}
+    a.card:hover .thumb.shot img{transform:none}
+    .btn-p:hover{transform:none}
+    .spot{display:none}
+  }
+  /* zh: CJK needs more line height, no negative tracking */
+  h1{line-height:1.25;letter-spacing:0}
+  .role{letter-spacing:.16em}
+</style>
+</head>
+<body>
+
+  <header id="top">
+    <div class="wrap">
+      <a href="#hero" class="brand">
+        <span class="nm">洪胤哲</span>
+        <span class="rl">UI/UX 設計師</span>
+      </a>
+      <nav aria-label="主選單">
+        <a href="#work">作品</a>
+        <a href="#ai" class="hide-sm">AI</a>
+        <a href="#experience">經歷</a>
+        <a href="#contact">聯絡</a>
+        <a href="../index.html" lang="en" hreflang="en" class="lang">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+  <!-- 1. Hero -->
+  <section class="hero" id="hero">
+    <div class="spot" id="spot" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <div class="role" data-reveal="1">洪胤哲 · UI/UX 設計師</div>
+        <h1 data-reveal="2">我研究複雜的工作，為其中每個角色設計，並親手開發到上線。</h1>
+        <p class="intro" data-reveal="3">從工業設計師轉為設計工程師。在中鋼集團體系 3 年，為工程師與廠長設計製造業系統；現在為台灣的國家代表隊設計並開發網頁應用程式。</p>
+        <div class="cta-row" data-reveal="4">
+          <a href="#work" class="btn btn-p">看作品 ↓</a>
+          <!-- TODO: resume PDF -->
+          <a href="#contact" class="btn btn-s">下載履歷（PDF）</a>
+        </div>
+        <div class="live-row" data-reveal="4">
+          <a href="https://breaking.tiss.app/" target="_blank" rel="noopener"><span class="dot-s"></span>breaking.tiss.app</a>
+          <a href="https://event.tiss.app/" target="_blank" rel="noopener"><span class="dot-s"></span>event.tiss.app</a>
+          <a href="https://youthsoccerid.tiss.app/" target="_blank" rel="noopener"><span class="dot-s dev"></span>youthsoccerid.tiss.app（開發中）</a>
+        </div>
+      </div>
+
+      <aside class="stats" data-reveal="4" aria-label="成果">
+        <div class="stat">
+          <b>1 週 → 2 分鐘</b>
+          <p>廠長掌握生產狀況所需的時間——在我把他們的 Excel 報表轉成即時戰情看板之後。</p>
+        </div>
+        <div class="stat">
+          <b>~50 <small>家企業</small></b>
+          <p>使用由我設計填報流程的碳管理平台。</p>
+        </div>
+        <div class="stat">
+          <b>3 <small>個網頁應用</small></b>
+          <p>於國家運動科學中心——2 個已上線，1 個開發中。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. What I bring -->
+  <section class="block tight" id="bring">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>我能帶來什麼</h2>
+        <small>四項能力 · 附證據</small>
+      </div>
+      <div class="bring">
+        <div class="cap">
+          <span class="n">01</span>
+          <h3>從訪談到上線</h3>
+          <p>從訪談一路做到正式上線。我和實際使用的人溝通、設計，並撰寫前端直到上線。</p>
+          <div class="proof"><span>證據</span><a href="#case-movematrix">MoveMatrix</a> · <a href="#case-event">活動報名系統</a> · <a href="#case-football">青少年足球履歷平台</a> <em>（開發中）</em></div>
+        </div>
+        <div class="cap">
+          <span class="n">02</span>
+          <h3>專案管理</h3>
+          <p>我負責碳管理平台的企業客戶：追蹤客製需求、執行實地教育訓練，並以 ISO 14064-1 主導稽核員身分擔任輔導顧問。</p>
+          <div class="proof"><span>證據</span><a href="#case-ezonz">碳管理平台</a>——約 50 家企業客戶；2024 年實地教育訓練與輔導共 13 次</div>
+        </div>
+        <div class="cap">
+          <span class="n">03</span>
+          <h3>系統思維</h3>
+          <p>一套系統、多種角色、一致的設計語言。</p>
+          <div class="proof"><span>證據</span><a href="#case-dashboards">製造業戰情看板</a> · <a href="#case-scheduling">排程與設計系統（W7 · LGSD）</a></div>
+        </div>
+        <div class="cap">
+          <span class="n">04</span>
+          <h3>判斷力與品味</h3>
+          <p>AI 負責執行；方向、故事與感受由我決定。</p>
+          <div class="proof"><span>證據</span><a href="#case-movematrix">MoveMatrix 登入舞台</a> · <a href="#ai">我如何與 AI 合作</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Selected work -->
+  <section class="block tight" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>精選作品</h2>
+        <small>2022 – 現在</small>
+      </div>
+
+      <div class="feat">
+        <!-- Case page not ready: card intentionally not linked -->
+        <article class="card" id="case-dashboards">
+          <div class="thumb shot">
+            <div class="badges"><span class="badge live">已上線</span><span class="badge wip">案例整理中</span></div>
+            <img src="../assets/shots/ezov.jpg" alt="EzoV 數據可視化平台登入畫面" loading="lazy" width="960" height="540">
+          </div>
+          <div class="body">
+            <div class="tags"><i>研究</i><i>設計</i><i>程式</i><i>PM</i></div>
+            <h3 class="title">製造業戰情看板（EzoV）</h3>
+            <p class="desc">把要花一週整理的 Excel 報表，轉成廠長兩分鐘就能看懂的看板，並整理成可複用的模板。</p>
+            <p class="analog"><b>類比</b>晶圓廠監控與決策看板</p>
+            <div class="foot"><span>2022–2025 · 中冠資訊</span></div>
+          </div>
+        </article>
+
+        <!-- Case page not ready: card intentionally not linked -->
+        <article class="card" id="case-ezonz">
+          <div class="thumb shot">
+            <div class="badges"><span class="badge live">已上線</span><span class="badge wip">案例整理中</span></div>
+            <img src="../assets/shots/ezonz.jpg" alt="碳管理平台登入畫面" loading="lazy" width="960" height="540">
+          </div>
+          <div class="body">
+            <div class="tags"><i>研究</i><i>設計</i><i>PM</i></div>
+            <h3 class="title">碳管理平台（EzoNZ）</h3>
+            <p class="desc">為約 50 家企業使用的碳管理平台，設計五步驟填報流程。</p>
+            <p class="note">同時以 ISO 14064-1 主導稽核員身分輔導客戶——2024 年實地教育訓練與輔導共 13 次。</p>
+            <p class="analog"><b>類比</b>跨團隊的複雜資料填報流程</p>
+            <div class="foot"><span>2022–2025 · 中冠資訊</span></div>
+          </div>
+        </article>
+
+        <!-- Case page not ready: card intentionally not linked -->
+        <article class="card" id="case-scheduling">
+          <div class="thumb t-w7">
+            <div class="badges"><span class="badge wip">案例整理中</span></div>
+            <div class="stack"><div class="wm">W7 · LGSD</div><div class="sub">DESIGN SYSTEM</div></div>
+          </div>
+          <div class="body">
+            <div class="tags"><i>設計</i></div>
+            <h3 class="title">排程與設計系統（W7 · LGSD）</h3>
+            <p class="desc">鋼鐵生產排程工具共用的設計系統，以及一份可拖曳調整排程、即時視覺回饋的介面提案。</p>
+            <p class="note">W7 是既有的上線系統，我負責封面與視覺設計系統；拖曳排程模組為提案，沒有開發。</p>
+            <p class="analog"><b>類比</b>工程師每天使用的高密度工具</p>
+            <div class="foot"><span>2022–2025 · 中冠資訊</span></div>
+          </div>
+        </article>
+
+        <a href="https://breaking.tiss.app/" target="_blank" rel="noopener" class="card" id="case-movematrix">
+          <div class="thumb shot">
+            <div class="badges"><span class="badge live">已上線</span></div>
+            <img src="../assets/shots/movematrix.jpg" alt="MoveMatrix 登入畫面" loading="lazy" width="960" height="540">
+          </div>
+          <div class="body">
+            <div class="tags"><i>研究</i><i>設計</i><i>程式</i></div>
+            <h3 class="title">MoveMatrix 霹靂舞招式管理系統</h3>
+            <p class="desc">為台灣霹靂舞國家培訓隊打造的招式庫與賽事預排工具，已用於國際賽事。</p>
+            <p class="note">負責 UI/UX 與前端；後端由同事負責。選手用手機、教練用平板。</p>
+            <p class="analog"><b>類比</b>在高壓情境下做使用者研究；不同角色，不同視角</p>
+            <div class="foot"><span>2025– · 國家運動科學中心</span><span class="go">前往系統 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://event.tiss.app/" target="_blank" rel="noopener" class="card" id="case-event">
+          <div class="thumb shot">
+            <div class="badges"><span class="badge live">已上線</span></div>
+            <img src="../assets/shots/event.jpg" alt="活動報名系統首頁" loading="lazy" width="960" height="540">
+          </div>
+          <div class="body">
+            <div class="tags"><i>設計</i><i>程式</i></div>
+            <h3 class="title">活動報名系統</h3>
+            <p class="desc">從需求到上線，獨立設計並開發。</p>
+            <p class="analog"><b>類比</b>快速原型 → 正式產品</p>
+            <div class="foot"><span>2025– · 國家運動科學中心</span><span class="go">前往系統 ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://youthsoccerid.tiss.app/" target="_blank" rel="noopener" class="card" id="case-football">
+          <div class="thumb t-foot">
+            <div class="badges"><span class="badge wip">開發中</span></div>
+            <div class="stack"><div class="wm">Youth Football Registry</div><div class="sub">PLAYER PROFILES · MATCH DATA</div></div>
+          </div>
+          <div class="body">
+            <div class="tags"><i>設計</i><i>程式</i></div>
+            <h3 class="title">青少年足球履歷平台</h3>
+            <p class="desc">青少年足球選手的履歷平台：數位履歷、運科檢測與賽事數據。</p>
+            <p class="analog"><b>類比</b>同一個資料平台，不同角色看到不同視角</p>
+            <div class="foot"><span>2025– · 國家運動科學中心</span><span class="go">預覽 ↗</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How I work with AI -->
+  <section class="block tight" id="ai">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>我如何與 AI 合作</h2>
+        <small>2025 年起</small>
+      </div>
+      <div class="ai">
+        <div>
+          <h3>AI 加快製作速度，方向仍由人決定。</h3>
+          <p>我在 2025 年進入國家運動科學中心後開始用 AI 開發——以 Claude 為主要夥伴，搭配 Gemini、ChatGPT、Lovable、Claude skills 與開源工具。</p>
+          <p>系統不是靠一句提示詞就能生出來的。「幫我做一個訓練 App」忽略了所有關鍵：組織、利害關係人，以及不同角色看同一份資料的方式截然不同。當我的方向鬆散時，AI 也跟著飄移。所以我改的是工作流程，而不是工具：</p>
+        </div>
+        <ol class="steps">
+          <li><span><b>先定義。</b>核心問題、角色，以及誰需要看到什麼——在寫任何提示詞之前。</span></li>
+          <li><span><b>先有故事，再有畫面。</b>世界觀與感受由我自己設定，概念從不交給 AI 產生。</span></li>
+          <li><span><b>AI 負責執行。</b>架構骨架、程式碼、邊界情況、文件。</span></li>
+          <li><span><b>全部審查。</b>每一項產出都用真實使用者與真實資料檢驗。</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Now learning -->
+  <section class="block tight" id="learning">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>正在學習</h2>
+        <small>進行中</small>
+      </div>
+      <div class="learn">
+        <div class="cap">
+          <span class="status">進行中</span>
+          <h3>六角學院 後端工程師學程（2026）</h3>
+          <p>JavaScript、Node.js（進行中）、雲端架構部署：Linux、Docker、CI/CD、Nginx（進行中）。接下來開始企業專題。</p>
+        </div>
+        <div class="cap">
+          <span class="status">進行中</span>
+          <h3>國立高雄師範大學 工業科技教育學系 博士班</h3>
+        </div>
+        <div class="cap lab">
+          <span class="n">學習專案</span>
+          <h3>星際檔案館 Stellar Archive</h3>
+          <p>以宇宙航行為世界觀的 AI skill 與 prompt 瀏覽平台：每個 prompt 是一顆行星，分屬不同星系。探索家可以瀏覽、篩選、收藏；造物者負責管理內容。</p>
+          <p>前端由我獨立完成；後端與同學共同開發——我負責前後端串接。</p>
+          <div class="stack-list">React 19 · Vite · three.js · GSAP · canvas 自製力導向星圖<br>Node.js · Express · PostgreSQL · JWT · Docker</div>
+          <!-- TODO: no public URL yet — add a "Live" link only after redeploying -->
+          <div class="proof"><a href="https://github.com/injrhung/stellarskill" target="_blank" rel="noopener">GitHub 原始碼 ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Earlier work -->
+  <section class="block tight" id="earlier">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>早期作品</h2>
+        <small>2017 – 2021</small>
+      </div>
+      <div class="earlier">
+        <a href="../works/aqu-portfolio/index.html" target="_blank" class="card">
+          <div class="thumb t-aqu">
+            <svg viewBox="0 0 280 210" width="100%" height="100%" preserveAspectRatio="none" opacity=".55" aria-hidden="true">
+              <path d="M0,158 C70,138 140,178 210,158 C245,148 265,158 280,153" fill="none" stroke="#2AC3B8" stroke-width="1.5"/>
+              <path d="M0,178 C70,160 140,198 210,178 C245,168 265,178 280,173" fill="none" stroke="#35A8D7" stroke-width="1.5" opacity=".6"/>
+            </svg>
+            <div class="stack"><div class="wm">Kessil Cor</div><div class="sub">SMART AQUARIUM</div></div>
+          </div>
+          <div class="body">
+            <h3 class="title">Kessil Cor</h3>
+            <p class="note">智慧水族控制器。擔任工業設計師，同時主導 App 的 UI/UX。</p>
+            <div class="foot"><span>2017–2018 · 美商大地光纖</span><span class="go">↗</span></div>
+          </div>
+        </a>
+
+        <a href="../works/bentogo/index.html" target="_blank" class="card">
+          <div class="thumb t-bento">
+            <div class="stack">
+              <div class="bento-badge"><div><span style="background:#F1AB51"></span><span style="background:#CABD97"></span><span style="background:#9B8673"></span><span style="background:#FF8A3D"></span></div></div>
+              <div class="bento-word">BentoGo</div>
+            </div>
+          </div>
+          <div class="body">
+            <h3 class="title">BentoGo</h3>
+            <p class="note">便當店的外送後台管理系統。成大碩士論文（人因與互動設計）。</p>
+            <div class="foot"><span>國立成功大學</span><span class="go">↗</span></div>
+          </div>
+        </a>
+
+        <a href="../works/ad-admin/index.html" target="_blank" class="card">
+          <div class="thumb t-ad">
+            <div class="ad-bar"><div class="ad-mark"><div></div></div><span>Screenable</span></div>
+            <div class="ad-cards"><i style="height:38%"></i><i style="height:54%"></i><i style="height:30%"></i></div>
+          </div>
+          <div class="body">
+            <h3 class="title">Screenable</h3>
+            <p class="note">戶外互動廣告後台的介面設計。</p>
+            <div class="foot"><span>2021 · 德國基爾</span><span class="go">↗</span></div>
+          </div>
+        </a>
+
+        <div class="card">
+          <div class="thumb t-tele">
+            <div class="badges"><span class="badge wip">整理中</span></div>
+            <div class="stack"><div class="wm">TeleCAN</div></div>
+          </div>
+          <div class="body">
+            <h3 class="title">TeleCAN</h3>
+            <p class="note">跨界超越競賽前 20 強。</p>
+            <div class="foot"><span>2019</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. About / Experience -->
+  <section class="block tight" id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>經歷</h2>
+        <small>關於我</small>
+      </div>
+      <div class="exp">
+        <div class="exp-row">
+          <span class="yr">2025.04 – 現在</span>
+          <div><h3>國家運動科學中心</h3><p>研究助理——國家隊系統的 UI/UX 設計與前端／全端開發</p></div>
+          <span class="tag">UI/UX · 前端</span>
+        </div>
+        <div class="exp-row">
+          <span class="yr">2022.04 – 2025.02</span>
+          <div><h3>中冠資訊（中鋼集團）</h3><p>設計工程師——製造業戰情看板、碳管理、排程、設計系統；教育訓練講師與碳盤查輔導顧問</p></div>
+          <span class="tag">系統設計</span>
+        </div>
+        <div class="exp-row">
+          <span class="yr">2021</span>
+          <div><h3>Screenable（德國基爾）</h3><p>UX/UI 設計師</p></div>
+          <span class="tag">UI 設計</span>
+        </div>
+        <div class="exp-row">
+          <span class="yr">2017.04 – 2018.06</span>
+          <div><h3>美商大地光纖</h3><p>工業設計師</p></div>
+          <span class="tag">工業設計</span>
+        </div>
+      </div>
+      <div class="edu">
+        <h3>學歷</h3>
+        <ul>
+          <li>博士班 <span>· 國立高雄師範大學 工業科技教育學系</span></li>
+          <li>碩士 <span>· 國立成功大學 工業設計學系（人因與互動設計）</span></li>
+          <li>交換學生 <span>· 德國基爾 Muthesius 藝術學院（10 個月）</span></li>
+          <li>學士 <span>· 國立臺北科技大學 工業設計系</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- 7. Contact -->
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>一起把複雜的系統<br>變得好用。</h2>
+      <p>歡迎來信聊聊職缺或合作。</p>
+      <div class="links">
+        <a href="mailto:injrhung@gmail.com" class="primary">injrhung@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yinchedesign" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.behance.net/YinChe" target="_blank" rel="noopener">Behance ↗</a>
+      </div>
+      <div class="copy"><span>© 洪胤哲 HUNG, YIN-CHE</span><a href="#top">回到頂端 ↑</a></div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  var header = document.getElementById('top');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Hero spotlight: one frame per mousemove only (no continuous loop); skipped for reduced motion and touch.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  var hero = document.getElementById('hero');
+  var spot = document.getElementById('spot');
+  var mx = 0, my = 0, raf = null;
+  function draw(){
+    raf = null;
+    spot.style.background = 'radial-gradient(460px circle at ' + mx + 'px ' + my + 'px, rgba(176,130,43,.14), transparent 62%)';
+  }
+  hero.addEventListener('mousemove', function(e){
+    var r = hero.getBoundingClientRect();
+    mx = e.clientX - r.left; my = e.clientY - r.top;
+    spot.style.opacity = '1';
+    if (raf === null) raf = requestAnimationFrame(draw);
+  });
+  hero.addEventListener('mouseleave', function(){ spot.style.opacity = '0'; });
+})();
+</script>
+
+</body>
+</html>
