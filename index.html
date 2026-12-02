@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YinChe Hung · UI/UX Designer</title>
 <meta name="description" content="YinChe Hung — UI/UX Designer. I research complex work, design for every role in it, and build it until it ships.">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="zh-Hant" href="zh/index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -95,7 +97,7 @@
   .proof em{font-style:normal;color:var(--muted)}
 
   /* ---------- selected work ---------- */
-  .feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
   .thumb.shot{background:#fff;border-bottom:1px solid var(--line)}
   .thumb.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
   a.card:hover .thumb.shot img{transform:scale(1.04)}
@@ -240,6 +242,7 @@
         <a href="#ai" class="hide-sm">AI</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
+        <a href="zh/index.html" lang="zh-Hant" hreflang="zh-Hant" class="lang">中文</a>
       </nav>
     </div>
   </header>
@@ -294,13 +297,13 @@
           <span class="n">01</span>
           <h3>Builder</h3>
           <p>From interviews to production. I talk to the people who'll use it, design it, and write the front end until it's live.</p>
-          <div class="proof"><span>PROOF</span><a href="#case-movematrix">MoveMatrix</a> · <a href="https://event.tiss.app/" target="_blank" rel="noopener">Event platform ↗</a> · <a href="#case-football">Youth Football Registry</a> <em>(in development)</em></div>
+          <div class="proof"><span>PROOF</span><a href="#case-movematrix">MoveMatrix</a> · <a href="#case-event">Event platform</a> · <a href="#case-football">Youth Football Registry</a> <em>(in development)</em></div>
         </div>
         <div class="cap">
           <span class="n">02</span>
           <h3>Project management</h3>
           <p>I led enterprise clients on a carbon management platform: tracking custom requirements, running on-site training, and coaching their carbon inventories after completing ISO 14064-1 Lead Verifier training.</p>
-          <div class="proof"><span>PROOF</span><a href="works/dashboards/index.html#related">Carbon management platform</a> — ~50 enterprise clients; 13 on-site training and consulting sessions in 2024</div>
+          <div class="proof"><span>PROOF</span><a href="#case-ezonz">Carbon management platform</a> — ~50 enterprise clients; 13 on-site training and consulting sessions in 2024</div>
         </div>
         <div class="cap">
           <span class="n">03</span>
@@ -334,11 +337,25 @@
           </div>
           <div class="body">
             <div class="tags"><i>RESEARCH</i><i>DESIGN</i><i>CODE</i><i>PM</i></div>
-            <h3 class="title">Manufacturing dashboards (EzoV + EzoNZ)</h3>
+            <h3 class="title">Manufacturing dashboards (EzoV)</h3>
             <p class="desc">Turned a week of Excel reporting into a dashboard plant managers read in two minutes — then made it a reusable template.</p>
-            <p class="note">Related work: the five-step reporting flow for a carbon management platform used by ~50 enterprises.</p>
             <p class="analog"><b>PARALLEL</b>Fab monitoring &amp; decision dashboards</p>
             <div class="foot"><span>2022–2025 · InfoChamp Systems</span><span class="go">Read case study →</span></div>
+          </div>
+        </a>
+
+        <a href="works/dashboards/index.html#related" class="card" id="case-ezonz">
+          <div class="thumb shot">
+            <div class="badges"><span class="badge live">LIVE</span></div>
+            <img src="assets/shots/ezonz.jpg" alt="Login screen of the carbon management platform" loading="lazy" width="960" height="540">
+          </div>
+          <div class="body">
+            <div class="tags"><i>RESEARCH</i><i>DESIGN</i><i>PM</i></div>
+            <h3 class="title">Carbon management platform (EzoNZ)</h3>
+            <p class="desc">Designed the five-step reporting flow for a carbon management platform used by ~50 enterprises.</p>
+            <p class="note">After completing ISO 14064-1 Lead Verifier training, I ran 13 on-site training and coaching sessions in 2024.</p>
+            <p class="analog"><b>PARALLEL</b>Complex data-entry workflows across many teams</p>
+            <div class="foot"><span>2022–2025 · InfoChamp Systems</span><span class="go">Read in case study →</span></div>
           </div>
         </a>
 
@@ -369,6 +386,20 @@
             <p class="desc">A move-library and battle-planning tool for Taiwan's national breaking team, used at international competition.</p>
             <p class="note">UI/UX and front end; back end by a colleague.</p>
             <p class="analog"><b>PARALLEL</b>Research with users under pressure; different roles, different views</p>
+            <div class="foot"><span>2025– · National Sports Science Center</span><span class="go">Visit live site ↗</span></div>
+          </div>
+        </a>
+
+        <a href="https://event.tiss.app/" target="_blank" rel="noopener" class="card" id="case-event">
+          <div class="thumb shot">
+            <div class="badges"><span class="badge live">LIVE</span></div>
+            <img src="assets/shots/event.jpg" alt="Event platform home page" loading="lazy" width="960" height="540">
+          </div>
+          <div class="body">
+            <div class="tags"><i>DESIGN</i><i>CODE</i></div>
+            <h3 class="title">Event platform</h3>
+            <p class="desc">Designed and built solo, from requirements to production.</p>
+            <p class="analog"><b>PARALLEL</b>Rapid prototype → shipped product</p>
             <div class="foot"><span>2025– · National Sports Science Center</span><span class="go">Visit live site ↗</span></div>
           </div>
         </a>
