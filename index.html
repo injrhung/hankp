@@ -133,10 +133,9 @@
   .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
   .ai h3{margin:0;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
   .ai p{font-size:15px;line-height:1.85;color:var(--muted);margin:18px 0 0}
-  .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0;border-top:1px solid var(--line)}
-  .steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.7;color:var(--muted)}
-  .steps li::before{content:"0" counter(s);font:700 20px/1.2 'Barlow Condensed',sans-serif;color:var(--accent)}
-  .steps b{color:var(--fg)}
+  .ai-body p:first-child{margin-top:0}
+  .ai .tools{font-size:12.5px;line-height:1.8;padding-top:14px;border-top:1px solid var(--line)}
+  .ai .tools b{font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--accent-ink);display:block;margin-bottom:6px}
 
   /* ---------- learning ---------- */
   .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px}
@@ -194,6 +193,17 @@
   .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
   .links a{border:1px solid rgba(241,238,231,.25);padding:13px 22px;border-radius:9px;font-size:14px;font-weight:500;transition:background-color .2s,border-color .2s;max-width:100%}
   .links a:hover{background:rgba(241,238,231,.08);border-color:rgba(241,238,231,.5)}
+  /* card description: hidden until hover/focus on devices that can hover; always shown on touch */
+  .more{display:flex;flex-direction:column;gap:8px}
+  @media (hover:hover){
+    .card{position:relative;overflow:visible}
+    .card .thumb{border-radius:15px 15px 0 0}
+    .card .more{position:absolute;left:-1px;right:-1px;top:100%;z-index:5;padding:0 22px 20px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 18px 40px -18px rgba(28,26,23,.28);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s,visibility .22s}
+    .earlier .card .more{padding:0 18px 16px}
+    .card:hover,.card:focus-visible,.card:focus-within{z-index:6;border-radius:16px 16px 0 0}
+    .card:hover .more,.card:focus-visible .more,.card:focus-within .more{opacity:1;visibility:visible;transform:none}
+    .card[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  }
   .links a.primary{background:var(--bg);color:var(--fg);border-color:var(--bg);font-weight:700}
   .copy{margin-top:64px;padding-top:20px;border-top:1px solid rgba(241,238,231,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(241,238,231,.5)}
 
@@ -223,6 +233,7 @@
     html{scroll-behavior:auto}
     [data-reveal]{animation:none;opacity:1}
     a.card:hover{transform:none}
+    .card .more{transition:none;transform:none}
     a.card:hover .thumb.shot img{transform:none}
     .btn-p:hover{transform:none}
     .spot{display:none}
@@ -338,8 +349,10 @@
           <div class="body">
             <div class="tags"><i>RESEARCH</i><i>DESIGN</i><i>CODE</i><i>PM</i></div>
             <h3 class="title">Manufacturing dashboards (EzoV)</h3>
-            <p class="desc">Turned a week of Excel reporting into a dashboard plant managers read in two minutes — then made it a reusable template.</p>
-            <p class="analog"><b>PARALLEL</b>Fab monitoring &amp; decision dashboards</p>
+            <div class="more">
+              <p class="desc">Turned a week of Excel reporting into a dashboard plant managers read in two minutes — then made it a reusable template.</p>
+              <p class="analog"><b>PARALLEL</b>Fab monitoring &amp; decision dashboards</p>
+            </div>
             <div class="foot"><span>2022–2025 · InfoChamp Systems</span><span class="go">Read case study →</span></div>
           </div>
         </a>
@@ -352,15 +365,17 @@
           <div class="body">
             <div class="tags"><i>RESEARCH</i><i>DESIGN</i><i>PM</i></div>
             <h3 class="title">Carbon management platform (EzoNZ)</h3>
-            <p class="desc">Designed the five-step reporting flow for a carbon management platform used by ~50 enterprises.</p>
-            <p class="note">After completing ISO 14064-1 Lead Verifier training, I ran 13 on-site training and coaching sessions in 2024.</p>
-            <p class="analog"><b>PARALLEL</b>Complex data-entry workflows across many teams</p>
+            <div class="more">
+              <p class="desc">Designed the five-step reporting flow for a carbon management platform used by ~50 enterprises.</p>
+              <p class="note">After completing ISO 14064-1 Lead Verifier training, I ran 13 on-site training and coaching sessions in 2024.</p>
+              <p class="analog"><b>PARALLEL</b>Complex data-entry workflows across many teams</p>
+            </div>
             <div class="foot"><span>2022–2025 · InfoChamp Systems</span><span class="go">Read in case study →</span></div>
           </div>
         </a>
 
         <!-- Case page not ready: card intentionally not linked -->
-        <article class="card" id="case-scheduling">
+        <article class="card" tabindex="0" id="case-scheduling">
           <div class="thumb t-w7">
             <div class="badges"><span class="badge wip">CASE STUDY IN PROGRESS</span></div>
             <div class="stack"><div class="wm">Production scheduling</div><div class="sub">W7 · PROSCHEDULE · ROLLING MILL</div></div>
@@ -368,9 +383,11 @@
           <div class="body">
             <div class="tags"><i>DESIGN</i></div>
             <h3 class="title">Production scheduling</h3>
-            <p class="desc">Scheduling rules drawn as interfaces: the cover and visual design system for a live steel-scheduling tool, and two proposals where schedulers drag, compare and choose.</p>
-            <p class="note">W7 is a live system — I designed its cover and visual design system. ProSchedule and the rolling-mill dynamic scheduling screens are proposals and were not built.</p>
-            <p class="analog"><b>PARALLEL</b>Engineers' daily high-density tools</p>
+            <div class="more">
+              <p class="desc">Scheduling rules drawn as interfaces: the cover and visual design system for a live steel-scheduling tool, and two proposals where schedulers drag, compare and choose.</p>
+              <p class="note">W7 is a live system — I designed its cover and visual design system. ProSchedule and the rolling-mill dynamic scheduling screens are proposals and were not built.</p>
+              <p class="analog"><b>PARALLEL</b>Engineers' daily high-density tools</p>
+            </div>
             <div class="foot"><span>2022–2025 · InfoChamp Systems</span></div>
           </div>
         </article>
@@ -383,9 +400,11 @@
           <div class="body">
             <div class="tags"><i>RESEARCH</i><i>DESIGN</i><i>CODE</i></div>
             <h3 class="title">MoveMatrix</h3>
-            <p class="desc">A move-library and battle-planning tool for Taiwan's national breaking team, used at international competition.</p>
-            <p class="note">UI/UX and front end; back end by a colleague.</p>
-            <p class="analog"><b>PARALLEL</b>Research with users under pressure; different roles, different views</p>
+            <div class="more">
+              <p class="desc">A move-library and battle-planning tool for Taiwan's national breaking team, used at international competition.</p>
+              <p class="note">UI/UX and front end; back end by a colleague.</p>
+              <p class="analog"><b>PARALLEL</b>Research with users under pressure; different roles, different views</p>
+            </div>
             <div class="foot"><span>2025– · National Sports Science Center</span><span class="go">Visit live site ↗</span></div>
           </div>
         </a>
@@ -398,14 +417,16 @@
           <div class="body">
             <div class="tags"><i>DESIGN</i><i>CODE</i></div>
             <h3 class="title">Event platform</h3>
-            <p class="desc">Designed and built solo, from requirements to production.</p>
-            <p class="analog"><b>PARALLEL</b>Rapid prototype → shipped product</p>
+            <div class="more">
+              <p class="desc">Designed and built solo, from requirements to production.</p>
+              <p class="analog"><b>PARALLEL</b>Rapid prototype → shipped product</p>
+            </div>
             <div class="foot"><span>2025– · National Sports Science Center</span><span class="go">Visit live site ↗</span></div>
           </div>
         </a>
 
         <!-- Case page not ready: card intentionally not linked -->
-        <article class="card" id="case-football">
+        <article class="card" tabindex="0" id="case-football">
           <div class="thumb t-foot">
             <div class="badges"><span class="badge wip">IN DEVELOPMENT</span></div>
             <div class="stack"><div class="wm">Youth Football Registry</div><div class="sub">PLAYER PROFILES · MATCH DATA</div></div>
@@ -413,8 +434,10 @@
           <div class="body">
             <div class="tags"><i>DESIGN</i><i>CODE</i><i>PM</i></div>
             <h3 class="title">Youth Football Registry</h3>
-            <p class="desc">One record for every young player: identity, fitness tests and match history in one place, with a different view for each of six roles.</p>
-            <p class="analog"><b>PARALLEL</b>One data platform, different views for different roles</p>
+            <div class="more">
+              <p class="desc">One record for every young player: identity, fitness tests and match history in one place, with a different view for each of six roles.</p>
+              <p class="analog"><b>PARALLEL</b>One data platform, different views for different roles</p>
+            </div>
             <div class="foot"><span>2026– · National Sports Science Center</span></div>
           </div>
         </article>
@@ -430,17 +453,13 @@
         <small>SINCE 2025</small>
       </div>
       <div class="ai">
-        <div>
-          <h3>AI speeds up the making. The direction stays human.</h3>
-          <p>I started building with AI at the National Sports Science Center in 2025 — Claude as my main partner, alongside Gemini, ChatGPT, Lovable, Claude skills and open-source tooling.</p>
-          <p>A system can't be prompted into existence. "Build me a training app" ignores everything that matters: the organization, the stakeholders, and the fact that different roles see the same data very differently. When my direction was loose, AI drifted with it. So I changed the workflow, not the tool:</p>
+        <h3>The thinking is mine.</h3>
+        <div class="ai-body">
+          <p>I map the constraints, find the stakeholders, interview them, and pitch the concept to the people who asked for it. Then I work with AI to build it out — and review everything it produces against my own standards for detail and interface direction.</p>
+          <p>I test by using the screens myself, to feel how each interaction responds, and have AI run automated tests to check the features. Some of what it produces is always wrong; my job is to catch it and set the direction again. Personal data never goes into an AI tool.</p>
+          <p>After a few projects, I rebuild my workflow so AI speeds up the routine work — saving time I put back into the parts that matter most.</p>
+          <p class="tools"><b>TOOLS</b>Claude Code · Lovable · Gemini · ChatGPT · Figma · Adobe Creative Cloud</p>
         </div>
-        <ol class="steps">
-          <li><span><b>Define first.</b> The core problem, the roles, and who needs to see what — before any prompt.</span></li>
-          <li><span><b>Story before screens.</b> I set the world and the feeling myself. AI never generates the concept.</span></li>
-          <li><span><b>AI for execution.</b> Scaffolding, code, edge cases, documentation.</span></li>
-          <li><span><b>Review everything.</b> Every output is checked against real users and real data.</span></li>
-        </ol>
       </div>
     </div>
   </section>
@@ -493,7 +512,9 @@
           </div>
           <div class="body">
             <h3 class="title">Kessil Cor</h3>
-            <p class="note">Smart aquarium controller. Industrial designer, also leading the app UI/UX.</p>
+            <div class="more">
+              <p class="note">Smart aquarium controller. Industrial designer, also leading the app UI/UX.</p>
+            </div>
             <div class="foot"><span>2017–2018 · Global Fiberoptics</span><span class="go">↗</span></div>
           </div>
         </a>
@@ -507,7 +528,9 @@
           </div>
           <div class="body">
             <h3 class="title">BentoGo</h3>
-            <p class="note">Food-delivery back office for lunch-box shops. Master's thesis in human factors &amp; interaction design.</p>
+            <div class="more">
+              <p class="note">Food-delivery back office for lunch-box shops. Master's thesis in human factors &amp; interaction design.</p>
+            </div>
             <div class="foot"><span>NCKU</span><span class="go">↗</span></div>
           </div>
         </a>
@@ -519,19 +542,23 @@
           </div>
           <div class="body">
             <h3 class="title">Screenable</h3>
-            <p class="note">UI design for an outdoor interactive-advertising dashboard.</p>
+            <div class="more">
+              <p class="note">UI design for an outdoor interactive-advertising dashboard.</p>
+            </div>
             <div class="foot"><span>2021 · Kiel, Germany</span><span class="go">↗</span></div>
           </div>
         </a>
 
-        <div class="card">
+        <div class="card" tabindex="0">
           <div class="thumb t-tele">
             <div class="badges"><span class="badge wip">IN PROGRESS</span></div>
             <div class="stack"><div class="wm">TeleCAN</div></div>
           </div>
           <div class="body">
             <h3 class="title">TeleCAN</h3>
-            <p class="note">TRANS-ACTION competition, top 20.</p>
+            <div class="more">
+              <p class="note">TRANS-ACTION competition, top 20.</p>
+            </div>
             <div class="foot"><span>2019</span></div>
           </div>
         </div>

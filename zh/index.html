@@ -133,10 +133,9 @@
   .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
   .ai h3{margin:0;font-size:clamp(24px,3vw,32px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
   .ai p{font-size:15px;line-height:1.85;color:var(--muted);margin:18px 0 0}
-  .steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:0;border-top:1px solid var(--line)}
-  .steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.7;color:var(--muted)}
-  .steps li::before{content:"0" counter(s);font:700 20px/1.2 'Barlow Condensed',sans-serif;color:var(--accent)}
-  .steps b{color:var(--fg)}
+  .ai-body p:first-child{margin-top:0}
+  .ai .tools{font-size:12.5px;line-height:1.8;padding-top:14px;border-top:1px solid var(--line)}
+  .ai .tools b{font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--accent-ink);display:block;margin-bottom:6px}
 
   /* ---------- learning ---------- */
   .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px}
@@ -194,6 +193,17 @@
   .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
   .links a{border:1px solid rgba(241,238,231,.25);padding:13px 22px;border-radius:9px;font-size:14px;font-weight:500;transition:background-color .2s,border-color .2s;max-width:100%}
   .links a:hover{background:rgba(241,238,231,.08);border-color:rgba(241,238,231,.5)}
+  /* card description: hidden until hover/focus on devices that can hover; always shown on touch */
+  .more{display:flex;flex-direction:column;gap:8px}
+  @media (hover:hover){
+    .card{position:relative;overflow:visible}
+    .card .thumb{border-radius:15px 15px 0 0}
+    .card .more{position:absolute;left:-1px;right:-1px;top:100%;z-index:5;padding:0 22px 20px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 18px 40px -18px rgba(28,26,23,.28);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s,visibility .22s}
+    .earlier .card .more{padding:0 18px 16px}
+    .card:hover,.card:focus-visible,.card:focus-within{z-index:6;border-radius:16px 16px 0 0}
+    .card:hover .more,.card:focus-visible .more,.card:focus-within .more{opacity:1;visibility:visible;transform:none}
+    .card[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  }
   .links a.primary{background:var(--bg);color:var(--fg);border-color:var(--bg);font-weight:700}
   .copy{margin-top:64px;padding-top:20px;border-top:1px solid rgba(241,238,231,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(241,238,231,.5)}
 
@@ -223,6 +233,7 @@
     html{scroll-behavior:auto}
     [data-reveal]{animation:none;opacity:1}
     a.card:hover{transform:none}
+    .card .more{transition:none;transform:none}
     a.card:hover .thumb.shot img{transform:none}
     .btn-p:hover{transform:none}
     .spot{display:none}
@@ -312,7 +323,7 @@
           <span class="n">03</span>
           <h3>系統思維</h3>
           <p>一套系統、多種角色、一致的設計語言。</p>
-          <div class="proof"><span>證據</span><a href="../works/dashboards/index.html">製造業戰情看板</a> · <a href="#case-scheduling">生產排程</a></div>
+          <div class="proof"><span>證據</span><a href="works/dashboards/index.html">製造業戰情看板</a> · <a href="#case-scheduling">生產排程</a></div>
         </div>
         <div class="cap">
           <span class="n">04</span>
@@ -333,7 +344,7 @@
       </div>
 
       <div class="feat">
-        <a href="../works/dashboards/index.html" class="card" id="case-dashboards">
+        <a href="works/dashboards/index.html" class="card" id="case-dashboards">
           <div class="thumb shot">
             <div class="badges"><span class="badge live">已上線</span></div>
             <img src="../assets/shots/ezov.jpg" alt="EzoV 數據可視化平台登入畫面" loading="lazy" width="960" height="540">
@@ -341,13 +352,15 @@
           <div class="body">
             <div class="tags"><i>研究</i><i>設計</i><i>程式</i><i>PM</i></div>
             <h3 class="title">製造業戰情看板（EzoV）</h3>
-            <p class="desc">把要花一週整理的 Excel 報表，轉成廠長兩分鐘就能看懂的看板，並整理成可複用的模板。</p>
-            <p class="analog"><b>類比</b>晶圓廠監控與決策看板</p>
-            <div class="foot"><span>2022–2025 · 中冠資訊</span><span class="go">閱讀案例（英文）→</span></div>
+            <div class="more">
+              <p class="desc">把要花一週整理的 Excel 報表，轉成廠長兩分鐘就能看懂的看板，並整理成可複用的模板。</p>
+              <p class="analog"><b>類比</b>晶圓廠監控與決策看板</p>
+            </div>
+            <div class="foot"><span>2022–2025 · 中冠資訊</span><span class="go">閱讀案例 →</span></div>
           </div>
         </a>
 
-        <a href="../works/dashboards/index.html#related" class="card" id="case-ezonz">
+        <a href="works/dashboards/index.html#related" class="card" id="case-ezonz">
           <div class="thumb shot">
             <div class="badges"><span class="badge live">已上線</span></div>
             <img src="../assets/shots/ezonz.jpg" alt="碳管理平台登入畫面" loading="lazy" width="960" height="540">
@@ -355,15 +368,17 @@
           <div class="body">
             <div class="tags"><i>研究</i><i>設計</i><i>PM</i></div>
             <h3 class="title">碳管理平台（EzoNZ）</h3>
-            <p class="desc">為約 50 家企業使用的碳管理平台，設計五步驟填報流程。</p>
-            <p class="note">完成 ISO 14064-1 主導查證員訓練後，2024 年執行實地教育訓練與輔導共 13 次。</p>
-            <p class="analog"><b>類比</b>跨團隊的複雜資料填報流程</p>
-            <div class="foot"><span>2022–2025 · 中冠資訊</span><span class="go">見案例頁（英文）→</span></div>
+            <div class="more">
+              <p class="desc">為約 50 家企業使用的碳管理平台，設計五步驟填報流程。</p>
+              <p class="note">完成 ISO 14064-1 主導查證員訓練後，2024 年執行實地教育訓練與輔導共 13 次。</p>
+              <p class="analog"><b>類比</b>跨團隊的複雜資料填報流程</p>
+            </div>
+            <div class="foot"><span>2022–2025 · 中冠資訊</span><span class="go">見案例頁 →</span></div>
           </div>
         </a>
 
         <!-- Case page not ready: card intentionally not linked -->
-        <article class="card" id="case-scheduling">
+        <article class="card" tabindex="0" id="case-scheduling">
           <div class="thumb t-w7">
             <div class="badges"><span class="badge wip">案例整理中</span></div>
             <div class="stack"><div class="wm">Production scheduling</div><div class="sub">W7 · PROSCHEDULE · ROLLING MILL</div></div>
@@ -371,9 +386,11 @@
           <div class="body">
             <div class="tags"><i>設計</i></div>
             <h3 class="title">生產排程</h3>
-            <p class="desc">把排程規則畫成介面：為已上線的鋼鐵排程工具設計封面與視覺設計系統，另有兩份讓排程人員拖曳、比較、選擇的提案。</p>
-            <p class="note">W7 是已上線的系統，我負責封面與視覺設計系統；ProSchedule 與軋鋼動態排程畫面為提案，沒有開發。</p>
-            <p class="analog"><b>類比</b>工程師每天使用的高密度工具</p>
+            <div class="more">
+              <p class="desc">把排程規則畫成介面：為已上線的鋼鐵排程工具設計封面與視覺設計系統，另有兩份讓排程人員拖曳、比較、選擇的提案。</p>
+              <p class="note">W7 是已上線的系統，我負責封面與視覺設計系統；ProSchedule 與軋鋼動態排程畫面為提案，沒有開發。</p>
+              <p class="analog"><b>類比</b>工程師每天使用的高密度工具</p>
+            </div>
             <div class="foot"><span>2022–2025 · 中冠資訊</span></div>
           </div>
         </article>
@@ -386,9 +403,11 @@
           <div class="body">
             <div class="tags"><i>研究</i><i>設計</i><i>程式</i></div>
             <h3 class="title">MoveMatrix 霹靂舞招式管理系統</h3>
-            <p class="desc">為台灣霹靂舞國家培訓隊打造的招式庫與賽事預排工具，已用於國際賽事。</p>
-            <p class="note">負責 UI/UX 與前端；後端由同事負責。</p>
-            <p class="analog"><b>類比</b>在高壓情境下做使用者研究；不同角色，不同視角</p>
+            <div class="more">
+              <p class="desc">為台灣霹靂舞國家培訓隊打造的招式庫與賽事預排工具，已用於國際賽事。</p>
+              <p class="note">負責 UI/UX 與前端；後端由同事負責。</p>
+              <p class="analog"><b>類比</b>在高壓情境下做使用者研究；不同角色，不同視角</p>
+            </div>
             <div class="foot"><span>2025– · 國家運動科學中心</span><span class="go">前往系統 ↗</span></div>
           </div>
         </a>
@@ -401,14 +420,16 @@
           <div class="body">
             <div class="tags"><i>設計</i><i>程式</i></div>
             <h3 class="title">活動報名系統</h3>
-            <p class="desc">從需求到上線，獨立設計並開發。</p>
-            <p class="analog"><b>類比</b>快速原型 → 正式產品</p>
+            <div class="more">
+              <p class="desc">從需求到上線，獨立設計並開發。</p>
+              <p class="analog"><b>類比</b>快速原型 → 正式產品</p>
+            </div>
             <div class="foot"><span>2025– · 國家運動科學中心</span><span class="go">前往系統 ↗</span></div>
           </div>
         </a>
 
         <!-- Case page not ready: card intentionally not linked -->
-        <article class="card" id="case-football">
+        <article class="card" tabindex="0" id="case-football">
           <div class="thumb t-foot">
             <div class="badges"><span class="badge wip">開發中</span></div>
             <div class="stack"><div class="wm">Youth Football Registry</div><div class="sub">PLAYER PROFILES · MATCH DATA</div></div>
@@ -416,8 +437,10 @@
           <div class="body">
             <div class="tags"><i>設計</i><i>程式</i><i>PM</i></div>
             <h3 class="title">青少年足球履歷平台</h3>
-            <p class="desc">每位青少年球員一份紀錄：身分、體能檢測與比賽紀錄集中在一處，六種角色各有不同的視角。</p>
-            <p class="analog"><b>類比</b>同一個資料平台，不同角色看到不同視角</p>
+            <div class="more">
+              <p class="desc">每位青少年球員一份紀錄：身分、體能檢測與比賽紀錄集中在一處，六種角色各有不同的視角。</p>
+              <p class="analog"><b>類比</b>同一個資料平台，不同角色看到不同視角</p>
+            </div>
             <div class="foot"><span>2026– · 國家運動科學中心</span></div>
           </div>
         </article>
@@ -433,17 +456,13 @@
         <small>2025 年起</small>
       </div>
       <div class="ai">
-        <div>
-          <h3>AI 加快製作速度，方向仍由人決定。</h3>
-          <p>我在 2025 年進入國家運動科學中心後開始用 AI 開發——以 Claude 為主要夥伴，搭配 Gemini、ChatGPT、Lovable、Claude skills 與開源工具。</p>
-          <p>系統不是靠一句提示詞就能生出來的。「幫我做一個訓練 App」忽略了所有關鍵：組織、利害關係人，以及不同角色看同一份資料的方式截然不同。當我的方向鬆散時，AI 也跟著飄移。所以我改的是工作流程，而不是工具：</p>
+        <h3>想法是我的。</h3>
+        <div class="ai-body">
+          <p>先釐清限制、找出利害關係人並訪談、提案給需求方；之後和 AI 協作把作品做完整，產出都用我對細節和介面方向的標準審查。</p>
+          <p>自己操作畫面感受手感，請 AI 跑測試確認功能。AI 的產出總有部分是錯的，我負責抓出來並重新給方向。個資絕不交給 AI。</p>
+          <p>經過幾次專案，我會重建工作流，讓 AI 加速例行工作，把省下的時間放在更有價值的地方。</p>
+          <p class="tools"><b>工具</b>Claude Code · Lovable · Gemini · ChatGPT · Figma · Adobe Creative Cloud</p>
         </div>
-        <ol class="steps">
-          <li><span><b>先定義。</b>核心問題、角色，以及誰需要看到什麼——在寫任何提示詞之前。</span></li>
-          <li><span><b>先有故事，再有畫面。</b>世界觀與感受由我自己設定，概念從不交給 AI 產生。</span></li>
-          <li><span><b>AI 負責執行。</b>架構骨架、程式碼、邊界情況、文件。</span></li>
-          <li><span><b>全部審查。</b>每一項產出都用真實使用者與真實資料檢驗。</span></li>
-        </ol>
       </div>
     </div>
   </section>
@@ -496,7 +515,9 @@
           </div>
           <div class="body">
             <h3 class="title">Kessil Cor</h3>
-            <p class="note">智慧水族控制器。擔任工業設計師，同時主導 App 的 UI/UX。</p>
+            <div class="more">
+              <p class="note">智慧水族控制器。擔任工業設計師，同時主導 App 的 UI/UX。</p>
+            </div>
             <div class="foot"><span>2017–2018 · 美商大地光纖</span><span class="go">↗</span></div>
           </div>
         </a>
@@ -510,7 +531,9 @@
           </div>
           <div class="body">
             <h3 class="title">BentoGo</h3>
-            <p class="note">便當店的外送後台管理系統。成大碩士論文（人因與互動設計）。</p>
+            <div class="more">
+              <p class="note">便當店的外送後台管理系統。成大碩士論文（人因與互動設計）。</p>
+            </div>
             <div class="foot"><span>國立成功大學</span><span class="go">↗</span></div>
           </div>
         </a>
@@ -522,19 +545,23 @@
           </div>
           <div class="body">
             <h3 class="title">Screenable</h3>
-            <p class="note">戶外互動廣告後台的介面設計。</p>
+            <div class="more">
+              <p class="note">戶外互動廣告後台的介面設計。</p>
+            </div>
             <div class="foot"><span>2021 · 德國基爾</span><span class="go">↗</span></div>
           </div>
         </a>
 
-        <div class="card">
+        <div class="card" tabindex="0">
           <div class="thumb t-tele">
             <div class="badges"><span class="badge wip">整理中</span></div>
             <div class="stack"><div class="wm">TeleCAN</div></div>
           </div>
           <div class="body">
             <h3 class="title">TeleCAN</h3>
-            <p class="note">跨界超越競賽前 20 強。</p>
+            <div class="more">
+              <p class="note">跨界超越競賽前 20 強。</p>
+            </div>
             <div class="foot"><span>2019</span></div>
           </div>
         </div>
