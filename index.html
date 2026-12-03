@@ -195,15 +195,35 @@
   .links a:hover{background:rgba(241,238,231,.08);border-color:rgba(241,238,231,.5)}
   /* card description: hidden until hover/focus on devices that can hover; always shown on touch */
   .more{display:flex;flex-direction:column;gap:8px}
+  /* selected work: the link is the grid slot, .card-in is the visible card */
+  .feat{--g:22px}
+  .feat .card{border:0;background:none;border-radius:0;overflow:visible;box-shadow:none;transform:none}
+  .feat .card-in{position:relative;flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
   @media (hover:hover){
-    .card{position:relative;overflow:visible}
-    .card .thumb{border-radius:15px 15px 0 0}
-    .card .more{position:absolute;left:-1px;right:-1px;top:100%;z-index:5;padding:0 22px 20px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 18px 40px -18px rgba(28,26,23,.28);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s,visibility .22s}
-    .earlier .card .more{padding:0 18px 16px}
-    .card:hover,.card:focus-visible,.card:focus-within{z-index:6;border-radius:16px 16px 0 0}
-    .card:hover .more,.card:focus-visible .more,.card:focus-within .more{opacity:1;visibility:visible;transform:none}
+    /* earlier work: description drops down below the card */
+    .earlier .card{position:relative;overflow:visible}
+    .earlier .card .thumb{border-radius:15px 15px 0 0}
+    .earlier .card .more{position:absolute;left:-1px;right:-1px;top:100%;z-index:5;padding:0 18px 16px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;box-shadow:0 18px 40px -18px rgba(28,26,23,.28);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s,transform .22s,visibility .22s}
+    .earlier .card:hover,.earlier .card:focus-visible{z-index:6;border-radius:16px 16px 0 0}
+    .earlier .card:hover .more,.earlier .card:focus-visible .more{opacity:1;visibility:visible;transform:none}
     .card[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   }
+  @media (hover:hover) and (min-width:701px){
+    /* selected work: the hovered card takes the whole row — cover on two columns, text on one; neighbours are covered */
+    .feat .card{position:relative}
+    .feat .card .more{display:none}
+    .feat .card:hover,.feat .card:focus-visible{z-index:6}
+    .feat .card:hover .card-in,.feat .card:focus-visible .card-in{position:absolute;top:0;left:0;width:calc(300% + 2*var(--g));min-height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) calc((100% - 2*var(--g))/3);box-shadow:0 18px 40px -18px rgba(28,26,23,.28);animation:featIn .22s ease-out}
+    .feat .card:nth-child(3n+2):hover .card-in,.feat .card:nth-child(3n+2):focus-visible .card-in{left:calc(-100% - var(--g))}
+    .feat .card:nth-child(3n):hover .card-in,.feat .card:nth-child(3n):focus-visible .card-in{left:calc(-200% - 2*var(--g))}
+    .feat .card:hover .thumb,.feat .card:focus-visible .thumb{aspect-ratio:auto;height:100%;border-bottom:0;border-right:1px solid var(--line)}
+    .feat .card:hover .more,.feat .card:focus-visible .more{display:flex}
+  }
+  @media (hover:hover) and (min-width:701px) and (max-width:960px){
+    .feat .card:nth-child(n):hover .card-in,.feat .card:nth-child(n):focus-visible .card-in{left:0;width:calc(200% + var(--g));grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .feat .card:nth-child(2n):hover .card-in,.feat .card:nth-child(2n):focus-visible .card-in{left:calc(-100% - var(--g))}
+  }
+  @keyframes featIn{from{opacity:0}to{opacity:1}}
   .links a.primary{background:var(--bg);color:var(--fg);border-color:var(--bg);font-weight:700}
   .copy{margin-top:64px;padding-top:20px;border-top:1px solid rgba(241,238,231,.15);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(241,238,231,.5)}
 
@@ -234,6 +254,7 @@
     [data-reveal]{animation:none;opacity:1}
     a.card:hover{transform:none}
     .card .more{transition:none;transform:none}
+    .feat .card .card-in{animation:none!important}
     a.card:hover .thumb.shot img{transform:none}
     .btn-p:hover{transform:none}
     .spot{display:none}
@@ -342,6 +363,7 @@
 
       <div class="feat">
         <a href="works/dashboards/index.html" class="card" id="case-dashboards">
+        <div class="card-in">
           <div class="thumb shot">
             <div class="badges"><span class="badge live">LIVE</span></div>
             <img src="assets/shots/ezov.jpg" alt="Login screen of the EzoV data visualization platform" loading="lazy" width="960" height="540">
@@ -355,9 +377,11 @@
             </div>
             <div class="foot"><span>2022–2025 · InfoChamp Systems</span><span class="go">Read case study →</span></div>
           </div>
+        </div>
         </a>
 
         <a href="works/dashboards/index.html#related" class="card" id="case-ezonz">
+        <div class="card-in">
           <div class="thumb shot">
             <div class="badges"><span class="badge live">LIVE</span></div>
             <img src="assets/shots/ezonz.jpg" alt="Login screen of the carbon management platform" loading="lazy" width="960" height="540">
@@ -372,10 +396,12 @@
             </div>
             <div class="foot"><span>2022–2025 · InfoChamp Systems</span><span class="go">Read in case study →</span></div>
           </div>
+        </div>
         </a>
 
         <!-- Case page not ready: card intentionally not linked -->
         <article class="card" tabindex="0" id="case-scheduling">
+        <div class="card-in">
           <div class="thumb t-w7">
             <div class="badges"><span class="badge wip">CASE STUDY IN PROGRESS</span></div>
             <div class="stack"><div class="wm">Production scheduling</div><div class="sub">W7 · PROSCHEDULE · ROLLING MILL</div></div>
@@ -390,9 +416,11 @@
             </div>
             <div class="foot"><span>2022–2025 · InfoChamp Systems</span></div>
           </div>
+        </div>
         </article>
 
         <a href="https://breaking.tiss.app/" target="_blank" rel="noopener" class="card" id="case-movematrix">
+        <div class="card-in">
           <div class="thumb shot">
             <div class="badges"><span class="badge live">LIVE</span></div>
             <img src="assets/shots/movematrix.jpg" alt="MoveMatrix login screen" loading="lazy" width="960" height="540">
@@ -407,9 +435,11 @@
             </div>
             <div class="foot"><span>2025– · National Sports Science Center</span><span class="go">Visit live site ↗</span></div>
           </div>
+        </div>
         </a>
 
         <a href="https://event.tiss.app/" target="_blank" rel="noopener" class="card" id="case-event">
+        <div class="card-in">
           <div class="thumb shot">
             <div class="badges"><span class="badge live">LIVE</span></div>
             <img src="assets/shots/event.jpg" alt="Event platform home page" loading="lazy" width="960" height="540">
@@ -423,10 +453,12 @@
             </div>
             <div class="foot"><span>2025– · National Sports Science Center</span><span class="go">Visit live site ↗</span></div>
           </div>
+        </div>
         </a>
 
         <!-- Case page not ready: card intentionally not linked -->
         <article class="card" tabindex="0" id="case-football">
+        <div class="card-in">
           <div class="thumb t-foot">
             <div class="badges"><span class="badge wip">IN DEVELOPMENT</span></div>
             <div class="stack"><div class="wm">Youth Football Registry</div><div class="sub">PLAYER PROFILES · MATCH DATA</div></div>
@@ -440,6 +472,7 @@
             </div>
             <div class="foot"><span>2026– · National Sports Science Center</span></div>
           </div>
+        </div>
         </article>
       </div>
     </div>
@@ -648,5 +681,14 @@
 })();
 </script>
 
+<script>
+/* Selected work: hold each card slot at its resting height while its card is expanded, so the row never jumps */
+document.querySelectorAll('.feat .card').forEach(function(c){
+  function lock(){ if(!c.style.minHeight) c.style.minHeight=c.offsetHeight+'px'; }
+  function free(){ if(!c.matches(':hover') && !c.matches(':focus-visible')) c.style.minHeight=''; }
+  c.addEventListener('pointerenter',lock); c.addEventListener('focus',lock);
+  c.addEventListener('pointerleave',free); c.addEventListener('blur',free);
+});
+</script>
 </body>
 </html>
