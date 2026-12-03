@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>製造業戰情看板 · 洪胤哲</title>
+<meta name="description" content="案例研究：把要花一週整理的 Excel 報表，轉成廠長一到兩分鐘就能看懂的看板，再整理成可複用的模板。">
+<link rel="alternate" hreflang="en" href="../../../works/dashboards/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/case.css">
+<style>
+/* Page-only styles. Variables come from assets/case.css. */
+body{font-family:'Noto Sans TC',system-ui,sans-serif}
+.top-r{display:flex;align-items:center;gap:10px}
+.top-r .lang{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- who was in the room ---------- */
+.room{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.room li{grid-column:span 2;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px}
+.room li.team{grid-column:span 3}
+.room li.me{grid-column:2 / span 4;position:relative;border:2px solid var(--accent);text-align:center}
+.room li.me::before,.room li.me::after{content:"";position:absolute;left:50%;width:2px;height:18px;margin-left:-1px;background:var(--accent)}
+.room li.me::before{bottom:100%;margin-bottom:2px}
+.room li.me::after{top:100%;margin-top:2px}
+.room h3{margin:0;font-size:15px;line-height:1.4}
+.room .me h3{font:700 26px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:var(--accent-ink)}
+.room p{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* ---------- key decisions ---------- */
+.decisions{list-style:none;margin:0;padding:0;max-width:720px;display:grid;gap:26px;counter-reset:d}
+.decisions li{counter-increment:d;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}
+.decisions li::before{content:counter(d);grid-row:1 / span 2;font:700 30px/1 'Barlow Condensed',sans-serif;color:var(--accent-ink)}
+.decisions h3{margin:0;font-size:17px;line-height:1.4}
+.decisions p{margin:8px 0 0;font-size:16px;line-height:1.85}
+
+.outs .wide{grid-column:1 / -1}
+
+/* ---------- before / after prototype ---------- */
+.ba{grid-column:1 / -1;margin:28px 0 0}
+.ba-toggle{display:none;gap:6px;margin-bottom:12px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.ba-toggle button,.ba-metric button{font:600 13px/1 'Noto Sans TC',system-ui,sans-serif;color:var(--muted);background:transparent;border:1px solid transparent;border-radius:999px;cursor:pointer;transition:background-color .2s,color .2s}
+.ba-toggle button{flex:1;padding:11px 12px}
+.ba-toggle button[aria-pressed="true"],.ba-metric button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.ba-panels{display:grid;gap:18px}
+.ba-panel{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px}
+.ba-label{display:block;margin-bottom:12px;font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ba-note{margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
+
+.xl-scroll{overflow-x:auto;border:1px solid var(--line);background:#fff}
+.xl{width:100%;border-collapse:collapse;font:400 11.5px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.xl th,.xl td{border:1px solid var(--line);padding:4px 6px;white-space:nowrap;text-align:right;font-weight:400}
+.xl .cols th,.xl .rn{background:var(--ph);color:var(--ph-ink);text-align:center;font-size:10px}
+.xl .rn{width:24px}
+.xl th[scope="row"],.xl .title,.xl .head th:nth-child(2){text-align:left}
+.xl .title,.xl .head th,.xl tfoot th,.xl tfoot td{font-weight:700}
+
+.ba-metric{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.ba-metric button{padding:9px 14px;border-color:var(--line)}
+.ba-top{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}
+.ba-donut{position:relative}
+.ba-donut svg{display:block;width:100%;height:auto}
+.ba-donut circle{fill:none;stroke-width:6;stroke:var(--ph)}
+.ba-donut circle.max{stroke:var(--accent)}
+.ba-donut circle.min{stroke:var(--muted)}
+.ba-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none}
+.ba-center b{font:700 24px/1 'Barlow Condensed',sans-serif}
+.ba-center span{font:600 8.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ba-keys{display:grid;gap:10px}
+.ba-key{border-left:4px solid var(--accent);padding:2px 0 2px 10px}
+.ba-key.min{border-left-color:var(--muted)}
+.ba-key small{display:block;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ba-key b{display:block;margin-top:5px;font:700 22px/1.1 'Barlow Condensed',sans-serif}
+.ba-rank{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:7px}
+.ba-rank li{display:grid;grid-template-columns:14px 68px minmax(0,1fr) 46px 34px;gap:8px;align-items:center;font-size:12.5px;line-height:1.3}
+.ba-rank .n{font:600 10.5px/1 var(--mono);color:var(--muted)}
+.ba-rank .bar{height:12px}
+.ba-rank .bar i{display:block;height:100%;border-radius:2px;background:var(--ph);transform-origin:left center}
+.ba-rank .max .bar i{background:var(--accent)}
+.ba-rank .min .bar i{background:var(--muted)}
+.ba-rank .max .nm,.ba-rank .min .nm{font-weight:700}
+.ba-rank .v,.ba-rank .p{text-align:right;font-variant-numeric:tabular-nums}
+.ba-rank .p{color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (prefers-reduced-motion:no-preference){
+  .ba-rank .bar i{animation:ba-grow .45s ease-out both}
+  @keyframes ba-grow{from{transform:scaleX(0)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .ba-rank .bar i{animation:none}
+}
+@media (max-width:899.98px){
+  .ba.js .ba-toggle{display:flex}
+  .ba.js[data-view="before"] .ba-after,.ba.js[data-view="after"] .ba-before{display:none}
+}
+@media (min-width:900px){
+  .ba{margin-top:0}
+  .ba-panels{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+@media (max-width:600px){
+  .room{gap:14px}
+  .room li,.room li.team,.room li.me{grid-column:1 / -1}
+  .room li.me::before,.room li.me::after{height:14px}
+  .decisions p{font-size:15.5px}
+  .xl{font-size:10.5px}
+  .xl th,.xl td{padding:4px}
+}
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="brand">
+        <span class="nm">洪胤哲</span>
+        <span class="rl">UI/UX 設計師</span>
+      </a>
+      <div class="top-r">
+        <a href="../../../works/dashboards/index.html" lang="en" hreflang="en" class="lang">EN</a>
+        <a href="../../index.html#work" class="back">← 全部作品</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <div class="eyebrow"><span>案例研究</span><span class="pill live">已上線</span></div>
+        <h1>製造業戰情看板</h1>
+        <p class="lede">從一週的 Excel 到兩分鐘看懂：把一家鋼廠的生產、銷售、庫存報表重畫成即時戰情看板，再整理成可複用的模板。</p>
+        <dl class="meta">
+          <div><dt>公司</dt><dd>中冠資訊（中鋼集團）· 2022–2025</dd></div>
+          <div><dt>角色</dt><dd>設計工程師——本案兼任 PM（使用者訪談、數據可視化）</dd></div>
+          <div><dt>團隊</dt><dd>3 人——主管、我、一位 IT 工程師</dd></div>
+          <div><dt>平台</dt><dd>EzoV（數據可視化）· EzoNZ（碳管理）</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">01</span><h2>問題</h2></div>
+        <div>
+          <div class="prose">
+            <p>在中鋼集團旗下的一家鋼廠，約 10 位廠長與主管靠著從後端資料庫匯出的 Excel 報表，追蹤生產、銷售與庫存。</p>
+            <p>主管與同仁整理這些報表要花大約一週，整理完之後，還是沒辦法一眼看出工廠現況。</p>
+            <p>客戶看過我們為另一家客戶建置的戰情中心，希望也有一套，而且要能自己調整。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">02</span><h2>有誰參與</h2></div>
+        <div>
+          <ul class="room">
+            <li>
+              <h3>廠長與主管（約 10 位）</h3>
+              <p>一眼看到今天的狀況；保留他們原本就信任的報表邏輯</p>
+            </li>
+            <li>
+              <h3>高階主管</h3>
+              <p>看板最終的閱讀者</p>
+            </li>
+            <li>
+              <h3>負責整理報表的客戶同仁</h3>
+              <p>自己串接資料庫欄位、維護篩選條件</p>
+            </li>
+            <li class="me">
+              <h3>我</h3>
+              <p>訪談、看板規劃、大部分的數據可視化、資料串接、教育訓練</p>
+            </li>
+            <li class="team">
+              <h3>我的主管</h3>
+              <p>確認方向</p>
+            </li>
+            <li class="team">
+              <h3>IT 工程師（我方團隊）</h3>
+              <p>平台開發、後端資料，以及工具做不到的部分</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">03</span><h2>關鍵決策</h2></div>
+        <div>
+          <ol class="decisions">
+            <li>
+              <h3>換畫面，不換邏輯。</h3>
+              <p>主管信任原本的報表結構。我保留他們的指標與版面邏輯，只改變呈現方式——所以沒有人需要重新學習這些數字代表什麼。</p>
+            </li>
+            <li>
+              <h3>從表格到「問題在哪裡？」</h3>
+              <p>例如：一張列出所有品項的表格，變成占比圓餅圖加上排名，並用顏色標出最大與最小的項目。</p>
+            </li>
+            <li>
+              <h3>把三個版本收斂成一個。</h3>
+              <p>我在 Figma 探索了幾個高保真方向，並與主管一起檢視；客戶則帶來自己的模板。最後決定採用客戶的模板，再調整版面（最重要的項目放在左邊）。</p>
+            </li>
+            <li>
+              <h3>讓客戶自己掌握。</h3>
+              <p>客戶購買 EzoV，是為了能自己串接 API 欄位。我在 6 小時的教育訓練中教操作與資料串接；最花時間的是撰寫篩選程式碼，所以我們坐下來陪他們一起把篩選邏輯想清楚。</p>
+            </li>
+          </ol>
+          <!-- TODO: restore when the image is ready
+          <div class="figs">
+            <figure>
+              <div class="ph" role="img" aria-label="Image placeholder: high-fidelity design directions explored in Figma"><b>Figma: design directions explored</b><span>Image to come</span></div>
+              <figcaption>High-fidelity directions reviewed before the layout was finalized.</figcaption>
+            </figure>
+          </div>
+          -->
+        </div>
+
+        <figure class="ba" id="ba" data-view="before">
+          <div class="ba-toggle" role="group" aria-label="選擇檢視">
+            <button type="button" data-view="before" aria-pressed="true">之前</button>
+            <button type="button" data-view="after" aria-pressed="false">之後</button>
+          </div>
+          <div class="ba-panels">
+            <div class="ba-panel ba-before">
+              <span class="ba-label">之前 · Excel 報表</span>
+              <div class="xl-scroll" tabindex="0" role="region" aria-label="之前：Excel 樣式的報表">
+                <table class="xl">
+                  <thead>
+                    <tr class="cols" aria-hidden="true"><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+                    <tr><td class="rn" aria-hidden="true">1</td><th class="title" colspan="4" scope="colgroup">生產／銷售／庫存（噸）</th></tr>
+                    <tr class="head"><td class="rn" aria-hidden="true">2</td><th scope="col">品項</th><th scope="col">生產</th><th scope="col">銷售</th><th scope="col">庫存</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="rn" aria-hidden="true">3</td><th scope="row">產品 A</th><td>1,540</td><td>1,380</td><td>540</td></tr>
+                    <tr><td class="rn" aria-hidden="true">4</td><th scope="row">產品 B</th><td>4,200</td><td>3,900</td><td>610</td></tr>
+                    <tr><td class="rn" aria-hidden="true">5</td><th scope="row">產品 C</th><td>760</td><td>690</td><td>65</td></tr>
+                    <tr><td class="rn" aria-hidden="true">6</td><th scope="row">產品 D</th><td>2,650</td><td>2,400</td><td>780</td></tr>
+                    <tr><td class="rn" aria-hidden="true">7</td><th scope="row">產品 E</th><td>430</td><td>460</td><td>95</td></tr>
+                    <tr><td class="rn" aria-hidden="true">8</td><th scope="row">產品 F</th><td>3,100</td><td>3,250</td><td>420</td></tr>
+                    <tr><td class="rn" aria-hidden="true">9</td><th scope="row">產品 G</th><td>1,120</td><td>1,190</td><td>150</td></tr>
+                    <tr><td class="rn" aria-hidden="true">10</td><th scope="row">產品 H</th><td>1,980</td><td>2,050</td><td>310</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr><td class="rn" aria-hidden="true">11</td><th scope="row">合計</th><td>15,780</td><td>15,320</td><td>2,970</td></tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+            <div class="ba-panel ba-after">
+              <span class="ba-label">之後 · 看板</span>
+              <noscript><p class="ba-note">看板畫面需要啟用 JavaScript。</p></noscript>
+              <div class="ba-dash" hidden>
+                <div class="ba-metric" role="group" aria-label="指標">
+                  <button type="button" data-m="0" aria-pressed="true">生產</button>
+                  <button type="button" data-m="1" aria-pressed="false">銷售</button>
+                  <button type="button" data-m="2" aria-pressed="false">庫存</button>
+                </div>
+                <div class="ba-top">
+                  <div class="ba-donut">
+                    <svg viewBox="0 0 42 42" role="img" aria-labelledby="ba-donut-t"><title id="ba-donut-t"></title><g></g></svg>
+                    <div class="ba-center" aria-hidden="true"><b></b><span></span></div>
+                  </div>
+                  <div class="ba-keys" aria-live="polite">
+                    <div class="ba-key max"><small>最大</small><b></b></div>
+                    <div class="ba-key min"><small>最小</small><b></b></div>
+                  </div>
+                </div>
+                <ol class="ba-rank" aria-label="排名"></ol>
+              </div>
+            </div>
+          </div>
+          <figcaption>示意資料——非客戶資料</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">04</span><h2>成果</h2></div>
+        <div>
+          <div class="outs">
+            <div class="out">
+              <b>約一週 → 1–2 分鐘</b>
+              <p>主管打開頁面，就能看到最新狀況。</p>
+            </div>
+            <div class="out">
+              <b>約 10 人</b>
+              <p>約 10 位廠長與主管使用。</p>
+            </div>
+            <div class="out wide">
+              <b>一個專案 → 一套模板</b>
+              <p>我把看板整理成可複用的模板，對應不同客戶的觀看角度。集團內其他客戶套用模板、接上自己的資料，再調整內容——例如呈現範疇一、二、三排放量的能源看板。</p>
+            </div>
+          </div>
+          <!-- TODO: restore when the images are ready
+          <div class="figs one">
+            <figure>
+              <div class="ph wide" role="img" aria-label="Image placeholder: the template reused as an energy dashboard"><b>Template reused: energy dashboard (Scopes 1, 2 and 3)</b><span>Image to come · sample data</span></div>
+            </figure>
+          </div>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="related">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>相關作品</h2></div>
+        <div>
+          <div class="outs">
+            <div class="out">
+              <span class="tag live">已上線</span>
+              <h3>EzoNZ 碳管理平台</h3>
+              <p>約 50 家企業使用。客戶卡住的地方不是系統怎麼操作，而是該填報<strong>哪些</strong>資料。我設計了五步驟填報流程，讓客戶先看到整體架構，再填入細節。</p>
+              <p>完成 ISO 14064-1 主導查證員訓練後，2024 年執行實地教育訓練與輔導共 13 次。</p>
+            </div>
+            <div class="out">
+              <span class="tag">僅提案</span>
+              <h3>半導體封測（OSAT）公司的能源管理</h3>
+              <p>依角色分開入口，因為每個角色關注的東西不同：執行長看全廠狀況與事故發生的位置；能源團隊專注在減碳；設備廠商選擇自己負責維護的區域。</p>
+            </div>
+          </div>
+          <!-- TODO: restore when the images are ready
+          <div class="figs">
+            <figure>
+              <div class="ph" role="img" aria-label="Image placeholder: the five-step reporting flow in EzoNZ"><b>EzoNZ: five-step reporting flow</b><span>Image to come · sample data</span></div>
+            </figure>
+            <figure>
+              <div class="ph" role="img" aria-label="Image placeholder: role-based entry points in the energy management proposal"><b>Proposal: entry points by role</b><span>Image to come · sample data</span></div>
+            </figure>
+          </div>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>如果重來一次</h2></div>
+        <div class="prose">
+          <p>如果重來一次，我會更早訪談更多第一線使用者——我訪談了主管與同仁，但最貼近現場的人談得不夠。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TODO: restore once there is a real quote
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">07</span><h2>In their words</h2></div>
+        <div class="prose">
+          <blockquote><span class="tbd">[TBD — a line from a manager or user]</span></blockquote>
+        </div>
+      </div>
+    </section>
+    -->
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <div><small>返回</small><a href="../../index.html#work">← 全部精選作品</a></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span>© 洪胤哲</span><a href="mailto:injrhung@gmail.com">injrhung@gmail.com</a></div>
+  </footer>
+
+<script>
+(function () {
+  var root = document.getElementById('ba');
+  if (!root) return;
+  var dash = root.querySelector('.ba-dash');
+  var metrics = ['生產', '銷售', '庫存'];
+  var data = [].map.call(root.querySelectorAll('.xl tbody tr'), function (tr) {
+    return {
+      name: tr.querySelector('th').textContent.trim(),
+      v: [].map.call(tr.querySelectorAll('td:not(.rn)'), function (td) {
+        return Number(td.textContent.replace(/[^0-9.]/g, ''));
+      })
+    };
+  });
+  var fmt = function (n) { return n.toLocaleString('en-US'); };
+  var esc = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+
+  function render(m) {
+    var items = data.map(function (d) { return { name: d.name, v: d.v[m] }; })
+      .sort(function (a, b) { return b.v - a.v; });
+    var total = items.reduce(function (s, d) { return s + d.v; }, 0);
+    var top = items[0].v, last = items.length - 1, cum = 0, segs = '', list = '';
+    items.forEach(function (d, i) {
+      var share = d.v / total * 100;
+      var cls = i === 0 ? 'max' : i === last ? 'min' : '';
+      var len = Math.max(share - 0.7, 0.2);
+      segs += '<circle class="' + cls + '" cx="21" cy="21" r="15.9155" stroke-dasharray="' +
+        len.toFixed(2) + ' ' + (100 - len).toFixed(2) + '" stroke-dashoffset="' + (125 - cum).toFixed(2) + '"/>';
+      cum += share;
+      d.pct = Math.round(share) + '%';
+      list += '<li class="' + cls + '"><span class="n" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span class="nm">' + esc(d.name) + (cls ? '<span class="sr">（' + (cls === 'max' ? '最大' : '最小') + '）</span>' : '') + '</span>' +
+        '<span class="bar" aria-hidden="true"><i style="width:' + (d.v / top * 100).toFixed(1) + '%"></i></span>' +
+        '<span class="v">' + fmt(d.v) + '</span><span class="p">' + d.pct + '</span></li>';
+    });
+    var hi = items[0], lo = items[last];
+    dash.querySelector('svg g').innerHTML = segs;
+    dash.querySelector('title').textContent = metrics[m] + '各品項占比。最大：' + hi.name + '，' + hi.pct +
+      '。最小：' + lo.name + '，' + lo.pct + '。';
+    dash.querySelector('.ba-center b').textContent = fmt(total);
+    dash.querySelector('.ba-center span').textContent = metrics[m] + '（噸）';
+    dash.querySelector('.ba-key.max b').textContent = hi.name + ' · ' + hi.pct;
+    dash.querySelector('.ba-key.min b').textContent = lo.name + ' · ' + lo.pct;
+    dash.querySelector('.ba-rank').innerHTML = list;
+    dash.querySelector('.ba-rank').setAttribute('aria-label', metrics[m] + '排名，由大到小');
+  }
+
+  function press(group, btn) {
+    [].forEach.call(group.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+  }
+
+  root.querySelector('.ba-metric').addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    press(this, btn);
+    render(Number(btn.getAttribute('data-m')));
+  });
+  root.querySelector('.ba-toggle').addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    press(this, btn);
+    root.setAttribute('data-view', btn.getAttribute('data-view'));
+  });
+
+  render(0);
+  dash.hidden = false;
+  root.classList.add('js');
+})();
+</script>
+
+</body>
+</html>
