@@ -1,2 +1,6 @@
 .claude/
 _notes/
+
+.DS_Store
+underwater-prototype/source/
+_3d/frames/
