@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production scheduling · YinChe Hung</title>
+<meta name="description" content="Case study: scheduling rules drawn as interfaces — so schedulers can see the parameters, drag slabs into a proven shape, and compare two plans before they commit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css">
+<style>
+/* Page-only styles. Variables come from assets/case.css. */
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- who was in the room: two above, me in the middle, two below ---------- */
+.room{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.room li{grid-column:span 3;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px}
+.room li.me{grid-column:2 / span 4;position:relative;border:2px solid var(--accent);text-align:center}
+.room li.me::before,.room li.me::after{content:"";position:absolute;left:50%;width:2px;height:18px;margin-left:-1px;background:var(--accent)}
+.room li.me::before{bottom:100%;margin-bottom:2px}
+.room li.me::after{top:100%;margin-top:2px}
+.room h3{margin:0;font-size:15px;line-height:1.4}
+.room .me h3{font:700 26px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:var(--accent-ink)}
+.room p{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* ---------- key decisions ---------- */
+.decisions{list-style:none;margin:0;padding:0;max-width:720px;display:grid;gap:26px;counter-reset:d}
+.decisions li{counter-increment:d;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}
+.decisions li::before{content:counter(d);grid-row:1 / span 3;font:700 30px/1 'Barlow Condensed',sans-serif;color:var(--accent-ink)}
+.decisions h3{margin:0;font-size:17px;line-height:1.4}
+.decisions .ctx{margin:6px 0 0;font:600 10.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.decisions p{margin:8px 0 0;font-size:16px;line-height:1.85}
+
+/* ---------- screens ---------- */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+.shots figure.full{grid-column:1 / -1}
+.shots img{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff}
+.shots a{display:block;border-radius:12px}
+.shots-note{margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+@media (max-width:600px){
+  .room{gap:14px}
+  .room li,.room li.me{grid-column:1 / -1}
+  .room li.me::before,.room li.me::after{height:14px}
+  .decisions p{font-size:15.5px}
+  .shots{grid-template-columns:1fr;gap:24px}
+}
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="brand">
+        <span class="nm">YinChe Hung</span>
+        <span class="rl">UI/UX DESIGNER</span>
+      </a>
+      <a href="../../index.html#work" class="back">← All work</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <div class="eyebrow"><span>Case study</span><span class="pill live">W7 LIVE</span><span class="pill">PROPOSALS</span></div>
+        <h1>Production scheduling</h1>
+        <p class="lede">Scheduling rules drawn as interfaces — so schedulers can see the parameters, drag slabs into a proven shape, and compare two plans before they commit.</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>Lead interface designer</dd></div>
+          <div><dt>Company</dt><dd>InfoChamp Systems (CSC group)</dd></div>
+          <div><dt>Years</dt><dd>2022–2024</dd></div>
+          <div><dt>Status</dt><dd>W7 live; ProSchedule and rolling-mill scheduling are proposals (not built)</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">01</span><h2>Context</h2></div>
+        <div class="prose">
+          <p>Steel scheduling decides the order in which slabs go through the rolling mill. The rules live in schedulers' heads and in years of plant experience; the existing tools showed long tables and made drag-and-drop adjustments hard, with the key parameters out of sight.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">02</span><h2>Who was in the room</h2></div>
+        <div>
+          <ul class="room">
+            <li>
+              <h3>Schedulers</h3>
+              <p>Daily users who make the call — needed to see parameters while dragging and to trust the result</p>
+            </li>
+            <li>
+              <h3>Senior management</h3>
+              <p>Audience for the proposals — decided whether to redevelop and pitch it to the steel group</p>
+            </li>
+            <li class="me">
+              <h3>Me</h3>
+              <p>Turned the rules into layouts, interactions and a visual system</p>
+            </li>
+            <li>
+              <h3>My lead</h3>
+              <p>Plant knowledge and past development experience — the source of the scheduling rules and the first ideas</p>
+            </li>
+            <li>
+              <h3>Client / plant side</h3>
+              <p>The standard scheduling template (the "coffin" shape)</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">03</span><h2>Key decisions</h2></div>
+        <div>
+          <ol class="decisions">
+            <li>
+              <h3>Show the parameter where the decision is made.</h3>
+              <p class="ctx">Rolling-mill dynamic scheduling · proposal · 2022</p>
+              <p>Before, schedulers dragged slabs without seeing the parameters behind them. I added a chart column aligned row by row with the scheduled list — switchable between rolling spec and rolling temperature — so each slab's value sits next to the row being moved. The pending list is split into virtual and real slabs, and machine status lights sit at the top.</p>
+            </li>
+            <li>
+              <h3>Turn the rule into a shape.</h3>
+              <p class="ctx">ProSchedule · proposal · 2023</p>
+              <p>The standard template came from my lead and the client: warm-up slabs (4–10 recommended), main body (11–31), and finishing slabs (20–30). I drew it as three slots schedulers fill by dragging slabs in, next to a sortable, filterable table of unscheduled slabs with target width and thickness color-coded.</p>
+            </li>
+            <li>
+              <h3>Compare two plans instead of trusting one.</h3>
+              <p class="ctx">ProSchedule · proposal</p>
+              <p>Two cycles side by side: total slabs, main-body and thin-plate counts, slabs due within 30 days, hot/cold slab ratio, hot–cold switches, and steel-grade mix — so the scheduler picks the better plan.</p>
+            </li>
+            <li>
+              <h3>Give a live system one visual language.</h3>
+              <p class="ctx">W7 · live</p>
+              <p>For an existing scheduling system in a department of the CSC group, I designed the cover and the visual design system.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">04</span><h2>The screens</h2></div>
+        <div>
+          <div class="shots">
+            <figure class="full">
+              <a href="../../assets/shots/scheduling/b-rolling-main.jpg" aria-label="Open full-size image: rolling-mill scheduling">
+                <img src="../../assets/shots/scheduling/b-rolling-main.jpg" alt="Rolling-mill scheduling screen: a scheduled slab list in the centre, pending virtual and real slab lists beside it, and machine status lights along the top" loading="lazy" width="1600" height="900">
+              </a>
+              <figcaption>Rolling-mill scheduling (proposal): scheduled list, pending virtual and real slabs, machine status at the top. Data blurred.</figcaption>
+            </figure>
+            <figure>
+              <a href="../../assets/shots/scheduling/b-rolling-spec.jpg" aria-label="Open full-size image: rolling spec chart">
+                <img src="../../assets/shots/scheduling/b-rolling-spec.jpg" alt="The scheduled list with a chart column showing rolling spec, one bar per scheduled slab row" loading="lazy" width="1600" height="900">
+              </a>
+              <figcaption>Chart toggle: rolling spec aligned with each scheduled slab.</figcaption>
+            </figure>
+            <figure>
+              <a href="../../assets/shots/scheduling/b-rolling-temp.jpg" aria-label="Open full-size image: rolling temperature chart">
+                <img src="../../assets/shots/scheduling/b-rolling-temp.jpg" alt="The same scheduled list with the chart column switched to rolling temperature" loading="lazy" width="1600" height="900">
+              </a>
+              <figcaption>Same view switched to rolling temperature.</figcaption>
+            </figure>
+            <figure class="full">
+              <a href="../../assets/shots/scheduling/b-proschedule-unscheduled.jpg" aria-label="Open full-size image: ProSchedule unscheduled slabs and template">
+                <img src="../../assets/shots/scheduling/b-proschedule-unscheduled.jpg" alt="ProSchedule screen: a table of unscheduled slabs on the left and three template slots — warm-up, main body, finishing — on the right" loading="lazy" width="1600" height="717">
+              </a>
+              <figcaption>ProSchedule (proposal): unscheduled slabs on the left; the standard template — warm-up, main body, finishing — on the right.</figcaption>
+            </figure>
+            <figure class="full">
+              <a href="../../assets/shots/scheduling/b-proschedule-compare.jpg" aria-label="Open full-size image: comparing two cycles">
+                <img src="../../assets/shots/scheduling/b-proschedule-compare.jpg" alt="ProSchedule comparison screen: two scheduling cycles shown side by side with their summary figures" loading="lazy" width="1600" height="811">
+              </a>
+              <figcaption>Two cycles compared side by side before committing.</figcaption>
+            </figure>
+            <!-- ⚠️ pending: W7 cover or design-system image (needs a de-identified version)
+            <figure class="full">
+              <img src="../../assets/shots/scheduling/w7-cover.jpg" alt="" loading="lazy" width="1600" height="900">
+              <figcaption>W7: cover and visual design system.</figcaption>
+            </figure>
+            -->
+          </div>
+          <p class="shots-note">Original interface in Traditional Chinese. Order and batch data blurred.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>Outcome</h2></div>
+        <div>
+          <div class="outs">
+            <div class="out">
+              <span class="tag live">LIVE</span>
+              <h3>W7</h3>
+              <p>W7 is live with the cover and visual design system I designed.</p>
+            </div>
+            <div class="out">
+              <span class="tag">PROPOSAL ONLY</span>
+              <h3>ProSchedule · rolling-mill scheduling</h3>
+              <p>ProSchedule and rolling-mill scheduling stayed at proposal stage and were not built. The rolling-mill module was presented to senior management to decide whether to redevelop it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>What I'd do differently</h2></div>
+        <div class="prose">
+          <p>If I did it again, I'd test the proposals with schedulers before presenting them — both stayed at proposal stage without a real scheduler using them.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <div><small>BACK</small><a href="../../index.html#work">← All selected work</a></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span>© YinChe Hung</span><a href="mailto:injrhung@gmail.com">injrhung@gmail.com</a></div>
+  </footer>
+
+</body>
+</html>
