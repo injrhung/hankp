@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoveMatrix · YinChe Hung</title>
+<meta name="description" content="Case study: MoveMatrix, battle planning for Taiwan's national breaking team — designed with sport-science researchers and coaches, tested at a real competition, used at the 2026 Asian Games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css">
+<style>
+/* Page-only styles. Variables come from assets/case.css. */
+.meta.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---------- before → after ---------- */
+.ba-flow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:12px;margin-top:28px;max-width:720px}
+.ba-flow ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ba-flow li{border:1px dashed rgba(28,26,23,.3);border-radius:10px;padding:12px 10px;text-align:center;font-size:14px;color:var(--muted);background:var(--bg)}
+.ba-flow .arrow{text-align:center;font-size:24px;color:var(--accent-ink)}
+.ba-flow .one{border:2px solid var(--accent);border-radius:14px;background:var(--card);padding:22px 16px;text-align:center}
+.ba-flow .one b{display:block;font:700 26px/1.1 'Barlow Condensed',sans-serif;color:var(--accent-ink)}
+.ba-flow .one span{display:block;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.5}
+.ba-flow small{display:block;grid-column:1 / -1;font:600 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- who was in the room ---------- */
+.room{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.room li{grid-column:span 2;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px}
+.room li.team{grid-column:span 3}
+.room li.me{grid-column:2 / span 4;position:relative;border:2px solid var(--accent);text-align:center}
+.room li.me::before,.room li.me::after{content:"";position:absolute;left:50%;width:2px;height:18px;margin-left:-1px;background:var(--accent)}
+.room li.me::before{bottom:100%;margin-bottom:2px}
+.room li.me::after{top:100%;margin-top:2px}
+.room h3{margin:0;font-size:15px;line-height:1.4}
+.room .me h3{font:700 26px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:var(--accent-ink)}
+.room p{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* ---------- input / process / output ---------- */
+.ipo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.ipo li{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px}
+.ipo li + li::before{content:"→";position:absolute;left:-24px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--accent-ink)}
+.ipo .step{display:block;font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.ipo h3{margin:10px 0 0;font-size:16px;line-height:1.4}
+.ipo p{margin:8px 0 0;font-size:14.5px;line-height:1.75;color:var(--muted)}
+
+/* ---------- screens ---------- */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px;margin-top:28px}
+.shots figure.full{grid-column:1 / -1}
+.shots img{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff}
+.shots a{display:block;border-radius:12px}
+.shots-note{margin:20px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+/* ---------- on the day / after ---------- */
+.ba-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.ba-list > div{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px}
+.ba-list > div.after{border:2px solid var(--accent)}
+.ba-list h3{margin:0 0 14px;font:600 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ba-list .after h3{color:var(--accent-ink)}
+.ba-list ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ba-list li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.7}
+.ba-list li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:2px;background:var(--muted)}
+.ba-list .after li::before{background:var(--accent)}
+.ba-list p{margin:14px 0 0;font-size:14.5px;line-height:1.7}
+
+blockquote.big{font-size:clamp(22px,3vw,30px);line-height:1.4;font-weight:700}
+blockquote.big footer{font-weight:400}
+
+@media (max-width:860px){
+  .ipo{grid-template-columns:1fr;gap:30px}
+  .ipo li + li::before{content:"↓";left:50%;top:-26px;transform:translateX(-50%)}
+  .meta.three div:nth-child(3){border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  .ba-flow{grid-template-columns:1fr;gap:10px}
+  .ba-flow .arrow{transform:rotate(90deg)}
+  .room{gap:14px}
+  .room li,.room li.team,.room li.me{grid-column:1 / -1}
+  .room li.me::before,.room li.me::after{height:14px}
+  .shots,.ba-list{grid-template-columns:1fr;gap:24px}
+}
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="brand">
+        <span class="nm">YinChe Hung</span>
+        <span class="rl">UI/UX DESIGNER</span>
+      </a>
+      <a href="../../index.html#work" class="back">← All work</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <div class="eyebrow"><span>Case study</span><span class="pill">USED AT 2026 ASIAN GAMES</span></div>
+        <h1>MoveMatrix — battle planning for Taiwan's national breaking team</h1>
+        <dl class="meta three">
+          <div><dt>Where</dt><dd>National Sports Science Center (TISS) · Oct 2025 – · launched April 2026; used at the 2026 Asian Games. A public app version is in development.</dd></div>
+          <div><dt>Role</dt><dd>UI/UX design and front-end development. A colleague built the back end; we worked with the center's sport-science researchers and the national team's two coaches.</dd></div>
+          <div><dt>Users</dt><dd>8 national-team athletes and 2 coaches.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">01</span><h2>The problem</h2></div>
+        <div>
+          <div class="prose">
+            <p>Breaking is now judged objectively, and battles are won across several rounds. But athletes kept their moves in notebooks, phone notes, LINE messages, videos — or just in their heads. There was no structured way to plan a routine round by round, and coach comments, judges' votes and how tired an athlete felt never ended up in the same place.</p>
+          </div>
+          <div class="ba-flow" role="img" aria-label="Before: moves kept in paper notebooks, phone memos, LINE messages and videos. After: one place, MoveMatrix.">
+            <small aria-hidden="true">Before → after</small>
+            <ul aria-hidden="true">
+              <li>Paper notebooks</li>
+              <li>Phone memos</li>
+              <li>LINE messages</li>
+              <li>Videos</li>
+            </ul>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="one" aria-hidden="true"><b>MoveMatrix</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">02</span><h2>Who was in the room</h2></div>
+        <div>
+          <ul class="room">
+            <li>
+              <h3>Athletes (8)</h3>
+              <p>Their own move library; a plan they can check before stepping on stage</p>
+            </li>
+            <li>
+              <h3>Coaches (2)</h3>
+              <p>See every athlete's moves, record live battles, plan the next round fast</p>
+            </li>
+            <li>
+              <h3>Sport-science researchers</h3>
+              <p>15 working meetings, Oct 2025 – Apr 2026</p>
+            </li>
+            <li class="me">
+              <h3>Me</h3>
+              <p>Research, UI/UX, front end; system engineer at the June 2026 field test</p>
+            </li>
+            <li class="team">
+              <h3>Scouts</h3>
+              <p>Add video links and archive battles</p>
+            </li>
+            <li class="team">
+              <h3>Back-end colleague</h3>
+              <p>APIs and data</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">03</span><h2>How we built it</h2></div>
+        <div class="prose">
+          <p>From October 2025 to April 2026 we held 15 working meetings with the sport-science team; the coaches joined at the kickoff, at the first hands-on system test, and at the final demo. Every meeting ended with a list marked done / not done, which became the next meeting's agenda. On top of that: interviews, watching training and competitions, a workshop where athletes built their own move libraries while thinking aloud, and a journey map across the four stages of a battle — build the library, plan the routine, record live, review afterwards.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">04</span><h2>What I designed</h2></div>
+        <div>
+          <div class="prose"><p>A loop of three steps, each owned by a different role:</p></div>
+          <ol class="ipo" style="margin-top:20px">
+            <li>
+              <span class="step">Input</span>
+              <h3>The athlete's move library</h3>
+              <p>Moves by category, with duration, difficulty (0–5 stars) and personal proficiency.</p>
+            </li>
+            <li>
+              <span class="step">Process</span>
+              <h3>Routine planning</h3>
+              <p>Drag moves into rounds; see all three rounds at once and drag moves between them; the system adds up total seconds and average difficulty, with a BPM metronome (100 / 110 / 120). Tournament templates set up the bracket in one step, from prelims to the final.</p>
+            </li>
+            <li>
+              <span class="step">Output</span>
+              <h3>The live battle view</h3>
+              <p>Coaches mark which moves were performed, judges' votes (3, 5 or 7 judges) and comments. Moves that weren't performed carry over to the next round automatically.</p>
+            </li>
+          </ol>
+          <div class="shots">
+            <figure>
+              <a href="../../assets/shots/movematrix/move-library.jpg" aria-label="Open full-size image: move library">
+                <img src="../../assets/shots/movematrix/move-library.jpg" alt="Move library: a table of moves with category, difficulty stars, proficiency and duration, grouped by tabs such as Top Rock, Go Down and Freeze" loading="lazy" width="1536" height="711">
+              </a>
+              <figcaption>Input · Move library: category, difficulty, proficiency, duration.</figcaption>
+            </figure>
+            <figure>
+              <a href="../../assets/shots/movematrix/routine-3rounds.jpg" aria-label="Open full-size image: three rounds planned">
+                <img src="../../assets/shots/movematrix/routine-3rounds.jpg" alt="Routine planning: three columns for Round 1, 2 and 3, each listing planned moves with difficulty and seconds, and BPM buttons for 100, 110 and 120" loading="lazy" width="1536" height="711">
+              </a>
+              <figcaption>Process · Three rounds planned side by side, with total seconds and BPM.</figcaption>
+            </figure>
+            <figure class="full">
+              <a href="../../assets/shots/movematrix/live-battle-coach.jpg" aria-label="Open full-size image: coach's live battle view">
+                <img src="../../assets/shots/movematrix/live-battle-coach.jpg" alt="Coach's live battle view: three round columns with performed moves ticked" loading="lazy" width="1536" height="756">
+              </a>
+              <figcaption>Output · Coach's live battle view: performed moves marked per round.</figcaption>
+            </figure>
+          </div>
+
+          <div class="prose" style="margin-top:36px">
+            <p>The login screen is designed like a stage — spotlight, drifting smoke, kinetic type — because I wanted athletes to feel the system was theirs, not another government form.</p>
+          </div>
+          <div class="shots">
+            <figure class="full">
+              <a href="../../assets/shots/movematrix/login-stage.jpg" aria-label="Open full-size image: login screen">
+                <img src="../../assets/shots/movematrix/login-stage.jpg" alt="Login screen: the word BREAKING in large type over drifting smoke under a spotlight, with the sign-in panel on the right" loading="lazy" width="1536" height="711">
+              </a>
+              <figcaption>The login screen as a stage.</figcaption>
+            </figure>
+          </div>
+          <p class="shots-note">Demo accounts. Interface partly in Traditional Chinese.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>Details that came from the meetings</h2></div>
+        <div>
+          <div class="prose">
+            <ul>
+              <li><b>Speak the dancers' language.</b> "Flags" became "votes", "blue flag / red flag" became "blue side / red side", "average completion" became "proficiency", and "imagery training" became "memory training" — each renamed after coaches used a different word.</li>
+              <li><b>Color that means something.</b> Difficulty: 0–2 green, 2.5–3.5 orange, 4–5 red. Proficiency: 80% and above blue, below 80% yellow — so weak moves stand out before a battle.</li>
+              <li><b>Clear ownership of data.</b> Only coaches record live battles. Scouts add video links and archive a battle into history. After the coach's record, athletes add their own notes and RPE (rate of perceived exertion), once per battle. The two coaches share and can edit the same records.</li>
+              <li><b>Memory training.</b> Athletes flip covered cards to recall their planned routine against a timer that changes color each minute.</li>
+            </ul>
+          </div>
+          <div class="shots">
+            <figure class="full">
+              <a href="../../assets/shots/movematrix/postbattle-athlete.jpg" aria-label="Open full-size image: after the battle">
+                <img src="../../assets/shots/movematrix/postbattle-athlete.jpg" alt="Post-battle view: judges' votes for each round, a coach comment box and the athlete's own notes with RPE" loading="lazy" width="1536" height="711">
+              </a>
+              <figcaption>After the battle: judges' votes, coach comments, the athlete's own notes and RPE.</figcaption>
+            </figure>
+            <figure>
+              <a href="../../assets/shots/movematrix/memory-training.jpg" aria-label="Open full-size image: memory training">
+                <img src="../../assets/shots/movematrix/memory-training.jpg" alt="Memory training: a stack of cards, some flipped to show move names, next to a circular timer" loading="lazy" width="1536" height="711">
+              </a>
+              <figcaption>Memory training: flip cards against a timer.</figcaption>
+            </figure>
+            <figure>
+              <a href="../../assets/shots/movematrix/training-mode.jpg" aria-label="Open full-size image: training mode">
+                <img src="../../assets/shots/movematrix/training-mode.jpg" alt="Training mode: three rounds of planned moves with BPM buttons for the metronome" loading="lazy" width="1536" height="711">
+              </a>
+              <figcaption>Training mode with a BPM metronome.</figcaption>
+            </figure>
+          </div>
+          <p class="shots-note">Demo accounts. Interface partly in Traditional Chinese.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>Testing it at a real competition</h2></div>
+        <div>
+          <div class="prose">
+            <p>The national ranking event in New Taipei (June 2026) was run as an Asian Games simulation: nutrition, physiology, video scouting and the system team supported the athletes together, the way they would at the Games. I joined as the system engineer, with three goals — check that the system holds up in fast back-to-back battles, test the coach's live battle view in a real arena, and collect coaches' feedback for the next version. Two days before, I walked the coaches through the system at the pre-event meeting. On the day, I helped athletes and coaches with problems on the spot, and afterwards reviewed the day with the coaches and the athletic trainer.</p>
+            <p>With 7 athletes, before the event, 5 of 7 had filled in their moves for every round; 2 opened the app on their own to check their moves before going on stage.</p>
+          </div>
+
+          <div class="ba-list">
+            <div>
+              <h3>On the day</h3>
+              <ul>
+                <li>When the DJ changed music style, athletes switched moves on the fly, and the coach couldn't select a move planned for a different round.</li>
+                <li>Under pressure, some athletes forgot their plan and freestyled.</li>
+                <li>Some cards had poor contrast in dark mode.</li>
+                <li>Tablets overheated and drained fast over a long day, and the venue's Wi-Fi wasn't reliable.</li>
+              </ul>
+              <p><b>Coaches asked for</b> rounds that can be edited freely instead of fixed, a note on each round for tactics and on-the-spot observations, a shortcut to jump to the next round, an overview of all rounds, and two coaches working at the same time.</p>
+            </div>
+            <div class="after">
+              <h3>What changed after (from the code history)</h3>
+              <ul>
+                <li>Dark-mode fixes three days later</li>
+                <li>A "start next round" button on desktop</li>
+                <li>Round progress kept if the page reloads</li>
+                <li>A video or image attached to each move, opened with a double-tap on tablets</li>
+                <li>Finer sub-categories for moves</li>
+                <li>Reordering of competitions and athletes</li>
+              </ul>
+              <p>Every problem found that day was fixed, including switching to a move from another round; by November 2026 the team was using it smoothly in daily training and competition.</p>
+            </div>
+          </div>
+
+          <div class="prose" style="margin-top:28px">
+            <ul>
+              <li><b>Field advice for the team:</b> take tablets out of their cases to keep them cool, and rent a portable Wi-Fi router for overseas events instead of relying on phone hotspots.</li>
+              <li><b>The longer-term answer to unreliable venue networks:</b> the app version we are planning will work offline at the venue.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">07</span><h2>At the Asian Games</h2></div>
+        <div class="prose">
+          <p>At the 2026 Asian Games in Aichi-Nagoya, the team used MoveMatrix before each battle to simulate the matchup and set each athlete's routine round by round.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">08</span><h2>What coaches said</h2></div>
+        <div class="prose">
+          <blockquote class="big">"It feels polished and professional."<footer>— a national-team coach</footer></blockquote>
+          <p style="margin-top:24px">A coach also told us that in live battles he often forgot what his athlete had already done in the previous round, so the next round's plan overlapped; seeing the finished rounds' moves on screen made those calls faster.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">09</span><h2>A trade-off I'd make earlier</h2></div>
+        <div>
+          <div class="prose">
+            <p>For Asian Games preparation, coaches needed to see every athlete's moves so they could discuss and correct them together — so coaches see everything. But athletes also want room for their own development. If I started again, I would design privacy permissions for athletes from day one. We also designed tablet-first; the phone experience wasn't designed on its own.</p>
+          </div>
+          <div class="shots">
+            <figure class="full">
+              <a href="../../assets/shots/movematrix/athlete-trend.jpg" aria-label="Open full-size image: athlete dashboard">
+                <img src="../../assets/shots/movematrix/athlete-trend.jpg" alt="Athlete dashboard: a line chart of completion rate across recent battles" loading="lazy" width="1536" height="711">
+              </a>
+              <figcaption>Athlete dashboard: completion trend across recent battles.</figcaption>
+            </figure>
+          </div>
+          <p class="shots-note">Demo accounts. Interface partly in Traditional Chinese.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <div><small>BACK</small><a href="../../index.html#work">← All selected work</a></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span>© YinChe Hung</span><a href="mailto:injrhung@gmail.com">injrhung@gmail.com</a></div>
+  </footer>
+
+</body>
+</html>

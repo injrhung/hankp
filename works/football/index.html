@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youth Football Registry · YinChe Hung</title>
+<meta name="description" content="Case study (in development): one record for every young football player — designed with the football association and sport-science staff, from proposal to working system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css">
+<style>
+/* Page-only styles. Variables come from assets/case.css. */
+.meta.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- who was in the room: three above, me in the middle, three below ---------- */
+.room{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.room li{grid-column:span 2;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px}
+.room li.me{grid-column:2 / span 4;position:relative;border:2px solid var(--accent);text-align:center}
+.room li.me::before,.room li.me::after{content:"";position:absolute;left:50%;width:2px;height:18px;margin-left:-1px;background:var(--accent)}
+.room li.me::before{bottom:100%;margin-bottom:2px}
+.room li.me::after{top:100%;margin-top:2px}
+.room h3{margin:0;font-size:15px;line-height:1.4}
+.room .me h3{font:700 26px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:var(--accent-ink)}
+.room p{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:28px 0 0;padding:0;max-width:720px;display:grid;gap:0}
+.tl li{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:0 0 18px}
+.tl li::before{content:"";position:absolute;left:103px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl li::after{content:"";position:absolute;left:107px;top:18px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl time,.tl .d{font:600 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.tl span:last-child{padding-left:20px;font-size:15px;line-height:1.6}
+
+/* ---------- data-source diagram ---------- */
+.src{margin:28px 0 0}
+.src svg{display:block;width:100%;height:auto;max-width:720px}
+.src svg text{font-family:'Noto Sans',system-ui,sans-serif;fill:var(--fg)}
+.src .lbl{font:600 11px var(--mono);letter-spacing:.1em;fill:var(--muted)}
+.src .acc{fill:var(--accent-ink)}
+.src .src-m{display:none}
+
+/* ---------- six roles ---------- */
+.roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.roles li{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:flex;flex-direction:column}
+.roles h3{margin:0;font-size:15px;line-height:1.4}
+.roles p{margin:6px 0 14px;font-size:14px;line-height:1.65;color:var(--muted)}
+.roles figure{margin-top:auto}
+.roles img,.shots img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.roles a,.shots a{display:block;border-radius:10px}
+.roles figcaption{font-size:12.5px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.shots-note{margin:20px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+@media (max-width:600px){
+  .meta.two{grid-template-columns:1fr}
+  .room{gap:14px}
+  .room li,.room li.me{grid-column:1 / -1}
+  .room li.me::before,.room li.me::after{height:14px}
+  .tl li{grid-template-columns:1fr;gap:2px;padding-left:26px}
+  .tl li::before{left:0}
+  .tl li::after{left:4px}
+  .tl span:last-child{padding-left:0}
+  .src .src-d{display:none}
+  .src .src-m{display:block}
+  .roles,.shots{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="brand">
+        <span class="nm">YinChe Hung</span>
+        <span class="rl">UI/UX DESIGNER</span>
+      </a>
+      <a href="../../index.html#work" class="back">← All work</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <div class="eyebrow"><span>Case study</span><span class="pill">IN DEVELOPMENT</span></div>
+        <h1>Youth Football Registry — one record for every young player</h1>
+        <dl class="meta two">
+          <div><dt>Where</dt><dd>National Sports Science Center (TISS) with the Chinese Taipei Football Association · 2026 – · in development</dd></div>
+          <div><dt>Role</dt><dd>Assigned by the center. I took it from proposal to working system almost single-handedly — product management, UI/UX, front end and back end. AI wrote most of the code and specification documents; I directed and reviewed it.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">01</span><h2>The problem</h2></div>
+        <div class="prose">
+          <p>A young player's identity, fitness test results and match history lived in paper forms, club rosters, and separate association systems that didn't talk to each other. Scouts had no common standard to compare players, coaches re-typed data that already existed elsewhere, and no one could tell which records had been checked.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">02</span><h2>Who was in the room</h2></div>
+        <div>
+          <ul class="room">
+            <li>
+              <h3>Football association</h3>
+              <p>Keep their registration system as the source of identity; consent for minors' data</p>
+            </li>
+            <li>
+              <h3>Association's registration vendor</h3>
+              <p>System-architecture discussion (Sept 2026)</p>
+            </li>
+            <li>
+              <h3>The center</h3>
+              <p>Assigned the project</p>
+            </li>
+            <li class="me">
+              <h3>Me</h3>
+              <p>PM, UI/UX, front and back end</p>
+            </li>
+            <li>
+              <h3>Sport-science staff</h3>
+              <p>Batch entry of fitness tests</p>
+            </li>
+            <li>
+              <h3>Coaches</h3>
+              <p>Search players and build team lists</p>
+            </li>
+            <li>
+              <h3>Match recorders</h3>
+              <p>Log line-ups without mixing up same-name players</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">03</span><h2>Working with the association</h2></div>
+        <div>
+          <div class="prose">
+            <p>I presented the proposal at the football association in July 2026 and met with the association and the sport-science team about 4–6 times. Early decisions: focus on U14 to U18; make "position" optional because young players' positions aren't settled; add a data-consent clause to the association's registration system; base fitness tests on the national team's current test battery.</p>
+          </div>
+          <ol class="tl" aria-label="Timeline">
+            <li><time datetime="2026-07-01">Jul 1, 2026</time><span>Proposal presented to the association</span></li>
+            <li><span class="d">Then</span><span>Field specification and paper record forms</span></li>
+            <li><span class="d">Then</span><span>Second working meeting</span></li>
+            <li><time datetime="2026-09-01">Sep 1, 2026</time><span>Meeting with the registration-system vendor</span></li>
+            <li><time datetime="2026-09-03">Sep 3, 2026</time><span>Proposal briefing</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">04</span><h2>Decision 1 — Don't make anyone enter the same data twice</h2></div>
+        <div>
+          <div class="prose">
+            <p>The hardest question was which data belongs to whom. Player and coach identity come from the association's registration system, read-only. Height, weight, fitness tests, saved lists and match records are created in this system.</p>
+            <p>Match records were the turning point: we first assumed they could be synced from the association, then learned the association doesn't store them. So we designed a match-recorder role that enters lineups, goals and cards from the paper match sheet — picking players from the database instead of typing names, so two players with the same name can't be confused.</p>
+          </div>
+
+          <figure class="src">
+            <!-- desktop: side by side -->
+            <svg class="src-d" viewBox="0 0 720 260" role="img" aria-labelledby="src-t">
+              <title id="src-t">Where the data comes from. The association's registration system supplies identity, read-only, by one-way sync. This system creates height and weight, fitness tests, shortlists and match records. Match records switched from sync to manual entry.</title>
+              <rect x="1" y="40" width="250" height="180" rx="14" fill="#FBF9F5" stroke="rgba(28,26,23,.25)" stroke-dasharray="5 4"/>
+              <text x="20" y="70" class="lbl">ASSOCIATION</text>
+              <text x="20" y="96" font-size="15" font-weight="700">Registration system</text>
+              <rect x="20" y="120" width="212" height="44" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/>
+              <text x="34" y="147" font-size="14">Identity (players, coaches)</text>
+              <text x="20" y="196" font-size="12.5" fill="#736D62">Read-only</text>
+
+              <line x1="258" y1="142" x2="452" y2="142" stroke="#B0822B" stroke-width="2"/>
+              <path d="M452 136 L464 142 L452 148 Z" fill="#B0822B"/>
+              <text x="361" y="130" font-size="12.5" text-anchor="middle" fill="#736D62">one-way sync</text>
+              <text x="361" y="186" font-size="12.5" text-anchor="middle" class="acc" font-weight="700">Match records:</text>
+              <text x="361" y="204" font-size="12.5" text-anchor="middle" class="acc">switched from sync</text>
+              <text x="361" y="222" font-size="12.5" text-anchor="middle" class="acc">to manual entry</text>
+
+              <rect x="470" y="10" width="249" height="240" rx="14" fill="#FBF9F5" stroke="#B0822B" stroke-width="2"/>
+              <text x="489" y="40" class="lbl acc">THIS SYSTEM</text>
+              <text x="489" y="66" font-size="15" font-weight="700">Created here</text>
+              <rect x="489" y="82" width="212" height="34" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="503" y="104" font-size="14">Height &amp; weight</text>
+              <rect x="489" y="122" width="212" height="34" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="503" y="144" font-size="14">Fitness tests</text>
+              <rect x="489" y="162" width="212" height="34" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="503" y="184" font-size="14">Shortlists</text>
+              <rect x="489" y="202" width="212" height="34" rx="8" fill="#fff" stroke="#B0822B"/><text x="503" y="224" font-size="14">Match records</text>
+            </svg>
+            <!-- mobile: stacked -->
+            <svg class="src-m" viewBox="0 0 330 470" role="img" aria-labelledby="src-tm">
+              <title id="src-tm">Where the data comes from. The association's registration system supplies identity, read-only, by one-way sync. This system creates height and weight, fitness tests, shortlists and match records. Match records switched from sync to manual entry.</title>
+              <rect x="1" y="1" width="328" height="130" rx="14" fill="#FBF9F5" stroke="rgba(28,26,23,.25)" stroke-dasharray="5 4"/>
+              <text x="18" y="28" class="lbl">ASSOCIATION</text>
+              <text x="18" y="52" font-size="15" font-weight="700">Registration system</text>
+              <rect x="18" y="66" width="292" height="36" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/>
+              <text x="32" y="89" font-size="14">Identity (players, coaches)</text>
+              <text x="18" y="122" font-size="12.5" fill="#736D62">Read-only</text>
+
+              <line x1="60" y1="134" x2="60" y2="196" stroke="#B0822B" stroke-width="2"/>
+              <path d="M54 196 L60 208 L66 196 Z" fill="#B0822B"/>
+              <text x="76" y="160" font-size="12.5" fill="#736D62">one-way sync</text>
+              <text x="76" y="182" font-size="12.5" class="acc" font-weight="700">Match records: switched</text>
+              <text x="76" y="199" font-size="12.5" class="acc">from sync to manual entry</text>
+
+              <rect x="1" y="212" width="328" height="256" rx="14" fill="#FBF9F5" stroke="#B0822B" stroke-width="2"/>
+              <text x="18" y="240" class="lbl acc">THIS SYSTEM</text>
+              <text x="18" y="264" font-size="15" font-weight="700">Created here</text>
+              <rect x="18" y="278" width="292" height="36" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="32" y="301" font-size="14">Height &amp; weight</text>
+              <rect x="18" y="322" width="292" height="36" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="32" y="345" font-size="14">Fitness tests</text>
+              <rect x="18" y="366" width="292" height="36" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="32" y="389" font-size="14">Shortlists</text>
+              <rect x="18" y="410" width="292" height="36" rx="8" fill="#fff" stroke="#B0822B"/><text x="32" y="433" font-size="14">Match records</text>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>Decision 2 — Six roles, six views</h2></div>
+        <div>
+          <ul class="roles">
+            <li>
+              <h3>Public</h3>
+              <p>League overview, schedules and results, presented like a sports magazine.</p>
+              <figure>
+                <a href="../../assets/shots/football/public-home.jpg" aria-label="Open full-size image: public home">
+                  <img src="../../assets/shots/football/public-home.jpg" alt="Public home page with a headline, a row of summary figures, a recent-matches panel and charts" loading="lazy" width="1568" height="726">
+                </a>
+                <figcaption>Public home — figures shown are proof-of-concept demo data, not results. Names and IDs blurred.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>Players</h3>
+              <p>A read-only "digital passport" — fitness radar chart, growth trends, match history.</p>
+              <figure>
+                <a href="../../assets/shots/football/passport-tests.jpg" aria-label="Open full-size image: player passport, fitness tests">
+                  <img src="../../assets/shots/football/passport-tests.jpg" alt="Player passport window with a line chart of one fitness test over time" loading="lazy" width="1568" height="726">
+                </a>
+                <figcaption>Player passport: growth trend from fitness tests. Names and IDs blurred.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>Coaches</h3>
+              <p>Search the national database and save players into a team list.</p>
+              <figure>
+                <a href="../../assets/shots/football/coach-search.jpg" aria-label="Open full-size image: coach search">
+                  <img src="../../assets/shots/football/coach-search.jpg" alt="Coach search: filters on the left and a table of players with position, age group and test values, each with a save button" loading="lazy" width="1568" height="726">
+                </a>
+                <figcaption>Coach view: search players and shortlist in one click. Names and IDs blurred.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>Sport-science staff</h3>
+              <p>Spreadsheet-style batch entry for a whole team, paste straight from Excel, with instant warnings for out-of-range values.</p>
+              <figure>
+                <a href="../../assets/shots/football/sci-batch-entry.jpg" aria-label="Open full-size image: batch entry">
+                  <img src="../../assets/shots/football/sci-batch-entry.jpg" alt="Batch entry: a spreadsheet-style grid with one column per fitness test" loading="lazy" width="1568" height="772">
+                </a>
+                <figcaption>Sports-science staff: spreadsheet-style batch entry — paste from Excel.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>Match recorders</h3>
+              <p>Lineup, goals, cards and score.</p>
+              <figure>
+                <a href="../../assets/shots/football/match-record.jpg" aria-label="Open full-size image: match record">
+                  <img src="../../assets/shots/football/match-record.jpg" alt="Match record: the match header with the score and two line-up panels, one per team" loading="lazy" width="1568" height="772">
+                </a>
+                <figcaption>Match recorder: line-ups, goals, cards and score (demo match).</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>Association managers</h3>
+              <p>Filter by target competition, age group, position and fitness thresholds.</p>
+              <figure>
+                <a href="../../assets/shots/football/assoc-filter.jpg" aria-label="Open full-size image: association filter">
+                  <img src="../../assets/shots/football/assoc-filter.jpg" alt="Association manager view: filter panel with competition, age group, position and fitness sliders beside a short result table" loading="lazy" width="1568" height="772">
+                </a>
+                <figcaption>Association manager: filter by competition, age group, position and fitness thresholds. Names and IDs blurred.</figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <div class="shots">
+            <figure>
+              <a href="../../assets/shots/football/passport-matches.jpg" aria-label="Open full-size image: player passport, matches">
+                <img src="../../assets/shots/football/passport-matches.jpg" alt="Player passport window showing a table of career match data" loading="lazy" width="1568" height="726">
+              </a>
+              <figcaption>Player passport: career match data. Names and IDs blurred.</figcaption>
+            </figure>
+            <figure>
+              <a href="../../assets/shots/football/coach-shortlist.jpg" aria-label="Open full-size image: coach shortlists">
+                <img src="../../assets/shots/football/coach-shortlist.jpg" alt="Coach's saved players, each tagged with one or more shortlists" loading="lazy" width="1568" height="726">
+              </a>
+              <figcaption>Coach view: shortlists (starters, U16 watch list, injury follow-up). Names and IDs blurred.</figcaption>
+            </figure>
+          </div>
+
+          <div class="prose" style="margin-top:28px">
+            <p>The public pages use a magazine style so each player's record reads like a cover story; the work pages use dense tables, with one rule: headlines and decoration never cost table density. Light and dark themes, and three breakpoints (375 / 768 / 1440 px).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>Where it stands</h2></div>
+        <div class="prose">
+          <p>The back end was rewritten from Node to Laravel to match the center's other systems, and is running on the test server. Sport-science and match-record pages are connected; coach, player and association pages still use sample data. The association data sync is waiting on the association's interface spec — the project's main blocker.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <div><small>BACK</small><a href="../../index.html#work">← All selected work</a></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span>© YinChe Hung</span><a href="mailto:injrhung@gmail.com">injrhung@gmail.com</a></div>
+  </footer>
+
+</body>
+</html>
