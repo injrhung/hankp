@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/case.css">
+<link rel="stylesheet" href="../../assets/roles-mock.css">
 <style>
 /* Page-only styles. Variables come from assets/case.css. */
 .top-r{display:flex;align-items:center;gap:10px}
@@ -328,17 +329,94 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);ou
               <p>Separate entry points by role, because each role monitors something different: the CEO sees plant-wide status and where incidents happen; the energy team focuses on carbon reduction; equipment vendors pick the areas they maintain.</p>
             </div>
           </div>
-          <!-- TODO: restore when the images are ready
+          <!-- TODO: restore when the image is ready
           <div class="figs">
             <figure>
               <div class="ph" role="img" aria-label="Image placeholder: the five-step reporting flow in EzoNZ"><b>EzoNZ: five-step reporting flow</b><span>Image to come · sample data</span></div>
             </figure>
-            <figure>
-              <div class="ph" role="img" aria-label="Image placeholder: role-based entry points in the energy management proposal"><b>Proposal: entry points by role</b><span>Image to come · sample data</span></div>
-            </figure>
           </div>
           -->
         </div>
+
+          <figure class="rm" aria-label="Sketch of the proposal's role entry screen: three ways in, one each for the CEO, the energy team and equipment vendors">
+            <div class="rm-frame">
+              <div class="rm-bar">
+                <span class="rm-app"><i aria-hidden="true"></i>Energy management system</span>
+                <span class="rm-flag">Proposal — not built</span>
+              </div>
+              <div class="rm-body">
+                <p class="rm-q">Choose your view</p>
+                <div class="rm-cards">
+                  <div class="rm-card ceo">
+                    <div class="rm-who"><span class="rm-av" aria-hidden="true">CEO</span><div><small>CEO</small><b>Plant-wide status</b></div></div>
+                    <p class="rm-goal">Which plant has a major incident, and where is it?</p>
+                    <div class="rm-pv">
+                      <ul class="rm-plants">
+                        <li><b>Plant A</b><span>Normal</span></li>
+                        <li class="bad"><b>Plant B</b><span>Major</span></li>
+                        <li class="warn"><b>Plant C</b><span>1 alert</span></li>
+                      </ul>
+                      <div class="rm-inc">
+                        <small>Major incident · Plant B</small>
+                        <p>Building 2, 3F · Chiller 2<br>Power use over limit <em>· unresolved</em></p>
+                      </div>
+                      <p class="rm-sub">Energy use this month, by plant</p>
+                      <ol class="rm-rank">
+                        <li><span>Plant B</span><i style="width:100%"></i><em>41%</em></li>
+                        <li><span>Plant A</span><i style="width:83%"></i><em>34%</em></li>
+                        <li><span>Plant C</span><i style="width:61%"></i><em>25%</em></li>
+                      </ol>
+                    </div>
+                    <span class="rm-go" aria-hidden="true">Open plant overview →</span>
+                  </div>
+                  <div class="rm-card energy">
+                    <div class="rm-who"><span class="rm-av" aria-hidden="true">ET</span><div><small>Energy team</small><b>Savings &amp; carbon trends</b></div></div>
+                    <p class="rm-goal">Are we cutting energy use and emissions this year?</p>
+                    <div class="rm-pv">
+                      <div class="rm-kpis">
+                        <div><small>Energy saved YTD</small><b>−6.4%</b></div>
+                        <div><small>CO₂e vs last year</small><b>−4.8%</b></div>
+                      </div>
+                      <svg class="rm-chart" viewBox="0 0 204 80" role="img" aria-label="Monthly energy use against a target line, with cumulative savings rising through the year (illustrative)">
+                        <rect class="bar over" x="11.3" y="22" width="9" height="44" rx="1"/>
+                        <rect class="bar over" x="26.9" y="19" width="9" height="47" rx="1"/>
+                        <rect class="bar" x="42.5" y="27" width="9" height="39" rx="1"/>
+                        <rect class="bar over" x="58.1" y="23" width="9" height="43" rx="1"/>
+                        <rect class="bar" x="73.7" y="29" width="9" height="37" rx="1"/>
+                        <rect class="bar" x="89.3" y="31" width="9" height="35" rx="1"/>
+                        <rect class="bar over" x="104.9" y="20" width="9" height="46" rx="1"/>
+                        <rect class="bar" x="120.5" y="30" width="9" height="36" rx="1"/>
+                        <rect class="bar" x="136.1" y="32" width="9" height="34" rx="1"/>
+                        <rect class="bar over" x="151.7" y="24" width="9" height="42" rx="1"/>
+                        <rect class="bar" x="167.3" y="26" width="9" height="40" rx="1"/>
+                        <rect class="bar" x="182.9" y="30" width="9" height="36" rx="1"/>
+                        <line class="tgt" x1="8" y1="25" x2="195.2" y2="25"/>
+                        <polyline class="save" points="15.8,60 31.4,59 47,56 62.6,54 78.2,50 93.8,46 109.4,45 125,41 140.6,37 156.2,34 171.8,30 187.4,26"/>
+                        <g aria-hidden="true"><text x="15.8" y="76" text-anchor="middle">J</text><text x="31.4" y="76" text-anchor="middle">F</text><text x="47" y="76" text-anchor="middle">M</text><text x="62.6" y="76" text-anchor="middle">A</text><text x="78.2" y="76" text-anchor="middle">M</text><text x="93.8" y="76" text-anchor="middle">J</text><text x="109.4" y="76" text-anchor="middle">J</text><text x="125" y="76" text-anchor="middle">A</text><text x="140.6" y="76" text-anchor="middle">S</text><text x="156.2" y="76" text-anchor="middle">O</text><text x="171.8" y="76" text-anchor="middle">N</text><text x="187.4" y="76" text-anchor="middle">D</text></g>
+                      </svg>
+                      <div class="rm-leg" aria-hidden="true"><span><i></i>Monthly use</span><span><i class="o"></i>Over target</span><span><i class="t"></i>Target</span><span><i class="s"></i>Saved (cum.)</span></div>
+                    </div>
+                    <span class="rm-go" aria-hidden="true">Open trends →</span>
+                  </div>
+                  <div class="rm-card vendor">
+                    <div class="rm-who"><span class="rm-av" aria-hidden="true">EV</span><div><small>Equipment vendor</small><b>My maintenance areas</b></div></div>
+                    <p class="rm-goal">Pick the areas you look after, then go in to maintain them.</p>
+                    <div class="rm-pv">
+                      <div class="rm-sel"><span>Plant</span>Plant A ▾</div>
+                      <ul class="rm-areas">
+                        <li class="on">Chiller room<em>2 open</em></li>
+                        <li class="on">Air handling, 2F<em>1 open</em></li>
+                        <li>Compressed air</li>
+                        <li class="off">Cleanroom (not assigned)</li>
+                      </ul>
+                    </div>
+                    <span class="rm-go" aria-hidden="true">Start maintenance →</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Proposal — not built. Redrawn for this portfolio from the proposal's layout; plant names and figures are made up.</figcaption>
+          </figure>
       </div>
     </section>
 
