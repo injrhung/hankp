@@ -80,6 +80,8 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.6;color:var(--muted)}
 .out b{display:block;font:700 clamp(24px,3vw,32px)/1.1 'Barlow Condensed',sans-serif;letter-spacing:.01em}
 .out h3{margin:0;font-size:16px;line-height:1.4}
 .out p{margin:10px 0 0;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.out p a{color:var(--accent-ink);font-weight:600;text-decoration:none}
+.out p a:hover{text-decoration:underline}
 .out .tag{display:inline-block;margin-bottom:10px;font:700 10px/1 var(--mono);letter-spacing:.12em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 8px;background:#fff}
 .out .tag.live{color:var(--live)}
 
