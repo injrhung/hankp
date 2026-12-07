@@ -4,3 +4,6 @@ _notes/
 .DS_Store
 underwater-prototype/source/
 _3d/frames/
+*.blend1
+_3d/scripts/*_log.txt
+underwater-prototype/_archive/old-media/
