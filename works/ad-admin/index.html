@@ -56,40 +56,40 @@
 
   var ganttSpots = [
     { name:'西門町商圈 LED', type:'商圈' },
-    { name:'信義新天地 A11 外牆', type:'百貨' },
+    { name:'信義 星辰百貨外牆', type:'百貨' },
     { name:'台北車站 M6 出口', type:'捷運' },
-    { name:'高雄夢時代廣場', type:'百貨' },
+    { name:'高雄 海港購物廣場', type:'百貨' },
     { name:'台中草悟道', type:'商圈' },
     { name:'板橋車站 B1', type:'捷運' },
     { name:'忠孝東路 候車亭', type:'候車亭' },
-    { name:'新竹巨城廣場', type:'百貨' }
+    { name:'新竹 竹光購物中心', type:'百貨' }
   ];
 
   var coupons = [
-    { name:'NT$50 折價券', client:'全聯福利中心', spot:'西門町商圈 LED', issued:3200, redeemed:2410, status:'進行中', valid:'2026/07/31', stores:['全台門市','線上商城'] },
-    { name:'拿鐵買一送一', client:'路易莎咖啡', spot:'台北車站 M6 出口', issued:2600, redeemed:1820, status:'進行中', valid:'2026/07/14', stores:['台北車站門市','站前門市','南陽門市'] },
-    { name:'全館 9 折券', client:'寶雅', spot:'台中草悟道', issued:1800, redeemed:990, status:'進行中', valid:'2026/07/20', stores:['台中公益店','草悟道店'] },
-    { name:'滿千折百', client:'誠品生活', spot:'信義新天地 A11 外牆', issued:2100, redeemed:1470, status:'進行中', valid:'2026/08/10', stores:['信義店','松菸店'] },
-    { name:'黑糖珍奶第二杯半價', client:'老虎堂', spot:'高雄夢時代廣場', issued:1500, redeemed:830, status:'排程中', valid:'2026/08/01', stores:['夢時代店','高雄三多店'] },
-    { name:'運動襪加購價', client:'迪卡儂', spot:'板橋車站 B1', issued:1280, redeemed:341, status:'已結束', valid:'2026/06/30', stores:['板橋店','中和店'] }
+    { name:'NT$50 折價券', client:'家家福超市', spot:'西門町商圈 LED', issued:3200, redeemed:2410, status:'進行中', valid:'2026/07/31', stores:['全台門市','線上商城'] },
+    { name:'拿鐵買一送一', client:'晨光咖啡', spot:'台北車站 M6 出口', issued:2600, redeemed:1820, status:'進行中', valid:'2026/07/14', stores:['台北車站門市','站前門市','南陽門市'] },
+    { name:'全館 9 折券', client:'美妍生活館', spot:'台中草悟道', issued:1800, redeemed:990, status:'進行中', valid:'2026/07/20', stores:['台中公益店','草悟道店'] },
+    { name:'滿千折百', client:'書頁生活', spot:'信義 星辰百貨外牆', issued:2100, redeemed:1470, status:'進行中', valid:'2026/08/10', stores:['信義店','松山店'] },
+    { name:'黑糖珍奶第二杯半價', client:'糖丸茶舖', spot:'高雄 海港購物廣場', issued:1500, redeemed:830, status:'排程中', valid:'2026/08/01', stores:['海港廣場店','高雄三多店'] },
+    { name:'運動襪加購價', client:'動森運動用品', spot:'板橋車站 B1', issued:1280, redeemed:341, status:'已結束', valid:'2026/06/30', stores:['板橋店','中和店'] }
   ];
 
   var clients = [
-    { name:'全聯福利中心', tileBg:'#EAF3EC', tileFg:'#1E7A3C', total:6, active:4, inactive:2 },
-    { name:'誠品生活', tileBg:'#F2EFE9', tileFg:'#4A4136', total:4, active:3, inactive:1 },
-    { name:'路易莎咖啡', tileBg:'#FBF3E6', tileFg:'#8C5A17', total:5, active:3, inactive:2 },
-    { name:'寶雅', tileBg:'#FDEDF3', tileFg:'#C2317A', total:3, active:2, inactive:1 },
-    { name:'迪卡儂', tileBg:'#E8F1FB', tileFg:'#1B5FAF', total:4, active:2, inactive:2 },
-    { name:'家樂福', tileBg:'#EBF0FA', tileFg:'#26479E', total:6, active:5, inactive:1 },
-    { name:'85°C', tileBg:'#FDF0EA', tileFg:'#B0512A', total:2, active:1, inactive:1 },
-    { name:'老虎堂', tileBg:'#F5EFE6', tileFg:'#6B4A1E', total:3, active:2, inactive:1 }
+    { name:'家家福超市', tileBg:'#EAF3EC', tileFg:'#1E7A3C', total:6, active:4, inactive:2 },
+    { name:'書頁生活', tileBg:'#F2EFE9', tileFg:'#4A4136', total:4, active:3, inactive:1 },
+    { name:'晨光咖啡', tileBg:'#FBF3E6', tileFg:'#8C5A17', total:5, active:3, inactive:2 },
+    { name:'美妍生活館', tileBg:'#FDEDF3', tileFg:'#C2317A', total:3, active:2, inactive:1 },
+    { name:'動森運動用品', tileBg:'#E8F1FB', tileFg:'#1B5FAF', total:4, active:2, inactive:2 },
+    { name:'大樂量販', tileBg:'#EBF0FA', tileFg:'#26479E', total:6, active:5, inactive:1 },
+    { name:'73°C 烘焙', tileBg:'#FDF0EA', tileFg:'#B0512A', total:2, active:1, inactive:1 },
+    { name:'糖丸茶舖', tileBg:'#F5EFE6', tileFg:'#6B4A1E', total:3, active:2, inactive:1 }
   ];
 
   var spotBase = [
     { name:'西門町商圈 LED', type:'商圈', mx:'30%', my:'28%' },
-    { name:'信義新天地 A11 外牆', type:'百貨', mx:'62%', my:'24%' },
+    { name:'信義 星辰百貨外牆', type:'百貨', mx:'62%', my:'24%' },
     { name:'台北車站 M6 出口', type:'捷運', mx:'46%', my:'18%' },
-    { name:'高雄夢時代廣場', type:'百貨', mx:'34%', my:'82%' },
+    { name:'高雄 海港購物廣場', type:'百貨', mx:'34%', my:'82%' },
     { name:'台中草悟道', type:'商圈', mx:'40%', my:'52%' },
     { name:'板橋車站 B1', type:'捷運', mx:'24%', my:'34%' }
   ];
