@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* 開關：疊在影片上的光斑（.glint）和光束（.rays）。true = 開，false = 關。 */
+var LIGHT_FX = false;
+document.documentElement.classList.toggle('light-fx', LIGHT_FX);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="YinChe Hung — UI/UX Designer. I research complex work, design for every role in it, and build it until it ships.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="YinChe Hung — UI/UX Designer">
+<meta property="og:description" content="YinChe Hung — UI/UX Designer. I research complex work, design for every role in it, and build it until it ships.">
+<!-- og:image must be a full https:// address once the site has its final URL -->
+<meta property="og:image" content="media/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="index-rise.html">
+<link rel="alternate" hreflang="zh-Hant" href="index-rise-zh.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2304141F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23FFD682%27 opacity=%27.28%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27%23FFE9B8%27/%3E%3C/svg%3E">
+<title>YinChe Hung — UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Dive version: starts at the surface with no copy and descends. One fixed underwater stage (three videos cross-faded by scroll, surface → deep),
+   copy and 3D boards laid over it, a lamp that lights the boards, canvas for bubbles + particles. */
+:root{--abyss:#04141F;--deep:#0A2A3A;--mid:#12506A;--shallow:#3FA7B5;--light:#CFF1EE;--paper:#F4F1EA;--ink:#0B1B24;--buoy:#FF6A3D;
+  /* type: Bahnschrift (display, numbers) · Helvetica Neue Light/Medium (text, labels) · PingFang TC (Chinese). System fonts; Barlow is the web fallback where Bahnschrift is missing. */
+  --serif:Bahnschrift,"DIN Alternate","Barlow","Helvetica Neue","PingFang TC","Noto Sans TC",sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,"PingFang TC","Noto Sans TC",sans-serif;
+  --mono:"Helvetica Neue",Helvetica,Arial,"PingFang TC","Noto Sans TC",sans-serif;--mx:0;--my:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--abyss);color:var(--light)}
+body{font-family:var(--body);font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ Stage: water, light, bubbles ============ -->
+<style>
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--abyss);transition:opacity .24s linear}
+.drift{position:absolute;inset:0;animation:drift 19s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-.6%,0,0) scale(1.02)}to{transform:translate3d(.7%,-.8%,0) scale(1.045)}}
+.layer{position:absolute;inset:0;will-change:opacity,transform}
+.photo{position:absolute;left:-5%;top:-5%;width:110%;height:110%;object-fit:cover;display:block;pointer-events:none;will-change:transform;
+  transform:translate3d(calc(var(--mx)*-10px),calc(var(--my)*-7px + var(--rise,0px)),0)}
+video.photo::-webkit-media-controls,video.photo::-webkit-media-controls-start-playback-button,video.photo::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+.layer.a .photo{object-position:50% 22%;background-position:50% 22%}
+.layer.b .photo{object-position:50% 18%;background-position:50% 18%}
+.layer.c .photo{object-position:50% 10%;background-position:50% 10%}
+/* the still frame sits under each video; the video stays hidden until it is really playing, so Safari never shows its play button */
+.still{background-size:cover;background-repeat:no-repeat}
+video.photo{opacity:0;transition:opacity .4s linear}
+video.photo.on{opacity:1}
+.layer.b,.layer.c{opacity:0}
+html:not(.light-fx) .glint,html:not(.light-fx) .rays{display:none}
+.rays{position:absolute;inset:-20% -10% 0;mix-blend-mode:screen;pointer-events:none;opacity:.55;animation:sway 9s ease-in-out infinite alternate}
+.layer.a .rays{transform-origin:24% 4%;
+  background:conic-gradient(from 150deg at 24% 4%,transparent 0deg,rgba(207,241,238,.16) 5deg,transparent 11deg,transparent 17deg,rgba(207,241,238,.10) 21deg,transparent 29deg,transparent 38deg,rgba(207,241,238,.13) 43deg,transparent 50deg,transparent 360deg);
+  -webkit-mask-image:linear-gradient(#000,transparent 72%);mask-image:linear-gradient(#000,transparent 72%)}
+.layer.b .rays{transform-origin:78% 0%;
+  background:conic-gradient(from 160deg at 78% 0%,transparent 0deg,rgba(207,241,238,.14) 6deg,transparent 13deg,transparent 22deg,rgba(207,241,238,.10) 27deg,transparent 35deg,transparent 46deg,rgba(207,241,238,.12) 51deg,transparent 58deg,transparent 360deg);
+  -webkit-mask-image:linear-gradient(#000,transparent 78%);mask-image:linear-gradient(#000,transparent 78%)}
+.layer.c .rays{transform-origin:56% -4%;opacity:.4;
+  background:conic-gradient(from 150deg at 56% -4%,transparent 0deg,rgba(255,255,255,.12) 7deg,transparent 15deg,transparent 26deg,rgba(255,255,255,.09) 33deg,transparent 41deg,transparent 52deg,rgba(255,255,255,.10) 58deg,transparent 66deg,transparent 360deg);
+  -webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%)}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.glint{position:absolute;width:46vmax;height:46vmax;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,rgba(207,241,238,.42),rgba(63,167,181,.14) 45%,transparent 70%);animation:flicker 5.5s ease-in-out infinite}
+.layer.a .glint{left:calc(24% - 23vmax);top:calc(4% - 23vmax)}
+.layer.b .glint{left:calc(78% - 23vmax);top:calc(0% - 23vmax)}
+.layer.c .glint{left:calc(56% - 23vmax);top:calc(-6% - 23vmax);opacity:.6}
+@keyframes flicker{0%,100%{opacity:.55;transform:scale(1)}35%{opacity:.9;transform:scale(1.06)}60%{opacity:.45;transform:scale(.97)}80%{opacity:.75;transform:scale(1.03)}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.shade{position:absolute;inset:0;pointer-events:none}
+.shade.bottom{background:linear-gradient(to top,rgba(4,20,31,.82),rgba(4,20,31,0) 55%)}
+.shade.left{background:linear-gradient(to right,rgba(4,20,31,.72),rgba(4,20,31,0) 62%);opacity:0}
+.shade.stop{background:rgba(4,20,31,.62);opacity:0}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(4,20,31,.55) 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.11;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style>
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="drift">
+    <div class="layer a" id="layerA"><div class="photo still" style="background-image:url(media/a-poster.jpg)"></div><video class="photo" src="media/a-web.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture tabindex="-1"></video><div class="glint"></div><div class="rays"></div></div>
+    <div class="layer b" id="layerB"><div class="photo still" style="background-image:url(media/b-poster.jpg)"></div><video class="photo" src="media/b-manta-web.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture tabindex="-1"></video><div class="glint"></div><div class="rays"></div></div>
+    <div class="layer c" id="layerC"><div class="photo still" style="background-image:url(media/c-poster.jpg)"></div><video class="photo" src="media/c-web.mp4" muted loop playsinline autoplay preload="auto" disablepictureinpicture tabindex="-1"></video><div class="glint"></div><div class="rays"></div></div>
+  </div>
+  <div class="shade bottom" id="shadeBottom"></div>
+  <div class="shade left" id="shadeLeft"></div>
+  <div class="shade stop" id="shadeStop"></div>
+  <canvas id="fx"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+</div>
+
+<!-- ============ Chrome: name, mode toggle, depth gauge ============ -->
+<style>
+.dlog{position:fixed;left:clamp(14px,calc(3.3vw - 6px),42px);top:clamp(14px,3.5vh,32px);z-index:8;display:flex;align-items:center;gap:12px;height:40px;padding:0 6px;
+  font:500 13px/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--light);background:none;border:0;border-radius:999px;cursor:pointer;white-space:nowrap}
+.dlog:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
+.dlog .dot{flex:none;width:9px;height:9px;border-radius:50%;background:#FFE9B8;
+  box-shadow:0 0 calc(6px + var(--glow,0)*14px) calc(1px + var(--glow,0)*4px) rgba(255,214,130,calc(.45 + var(--glow,0)*.4));animation:flicker 5.5s ease-in-out infinite}
+.dlog .txt{opacity:0;transform:translateX(-6px);transition:opacity .4s ease-out,transform .4s ease-out}
+.dlog.on .txt{opacity:1;transform:none}
+.dlog .txt{text-shadow:0 0 10px rgba(4,20,31,.85),0 0 3px rgba(4,20,31,.6)}
+body.is-read .dlog .txt{text-shadow:none}
+.dlog .where{color:rgba(207,241,238,.75)}
+.dlog .where::before{content:"·";margin:0 .6em}
+.dlog .where:empty{display:none}
+@media (max-width:720px){.dlog .where .long{display:none}}
+.toggle{position:fixed;right:clamp(20px,3.3vw,48px);top:clamp(14px,3.5vh,32px);z-index:8;display:flex;padding:4px;border:1px solid rgba(207,241,238,.45);border-radius:999px;
+  background:rgba(4,20,31,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.toggle button{font:500 13px/1 var(--mono);letter-spacing:.04em;color:var(--light);background:none;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.toggle button:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
+.toggle a{font:500 13px/1 var(--mono);letter-spacing:.04em;color:inherit;text-decoration:none;border-radius:999px;padding:8px 12px;margin-left:2px;border-left:1px solid rgba(207,241,238,.35);border-radius:0 999px 999px 0}
+.toggle a:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
+body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
+.gauge{position:fixed;right:clamp(20px,3.3vw,48px);top:19%;height:62%;width:1px;background:rgba(207,241,238,.5);z-index:6;transition:opacity .24s linear}
+.gauge i{position:absolute;right:0;width:8px;height:1px;background:rgba(207,241,238,.6)}
+.gauge span{position:absolute;right:16px;transform:translateY(-50%);font:500 10px/1 var(--mono);color:rgba(207,241,238,.7);white-space:nowrap}
+.gauge b{position:absolute;right:-5px;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--buoy);top:0}
+.gauge span,.gauge em,.bn,.rows span,.picker button{font-family:var(--serif)!important;font-variant-numeric:tabular-nums}
+.gauge em{position:absolute;right:50px;transform:translateY(-50%);font:500 11px/1 var(--mono);font-style:normal;color:var(--buoy);top:100%;white-space:nowrap}
+@media (max-width:720px){.gauge{display:none}}
+</style>
+<button type="button" class="dlog on" id="dlog" aria-label="Back to the start"><span class="dot" aria-hidden="true"></span><span class="txt"><span id="depthNow">−1,000 m</span><span class="where" id="where"></span></span></button>
+<div class="toggle" role="group" aria-label="Viewing mode">
+  <button type="button" id="btnDive" aria-pressed="true">Rise</button>
+  <button type="button" id="btnRead" aria-pressed="false">Read</button>
+  <a id="lang" href="index-rise-zh.html" data-to="index-rise-zh.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+</div>
+<div class="gauge" id="gauge" aria-hidden="true">
+  <i style="top:0"></i><span style="top:0">0 m</span>
+  <i style="top:25%"></i><span style="top:25%">−250</span>
+  <i style="top:50%"></i><span style="top:50%">−500</span>
+  <i style="top:75%"></i><span style="top:75%">−750</span>
+  <i style="top:100%"></i><span style="top:100%">−1,000</span>
+  <b id="marker"></b>
+</div>
+
+<!-- ============ 01 Surface: no copy, then who is diving ============ -->
+<style>
+.dive{transition:opacity .24s linear}
+.s1{position:fixed;left:clamp(20px,3.3vw,48px);bottom:clamp(40px,7vh,64px);z-index:3;max-width:min(760px,88vw);will-change:opacity,transform}
+.kicker{font:500 13px/1 var(--mono);letter-spacing:.16em;color:var(--light);margin:0 0 18px}
+.kicker b{font-weight:500;color:var(--buoy)}
+.lede{font:300 clamp(16px,1.35vw,20px)/1.5 var(--body);color:#fff;margin:0 0 28px;max-width:600px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.cta button{font:500 13px/1 var(--mono);letter-spacing:.05em;color:#fff;background:rgba(4,20,31,.35);border:1px solid rgba(207,241,238,.55);border-radius:999px;padding:13px 18px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cta button:hover{border-color:#fff}
+.cta button.go-work{background:var(--buoy);border-color:var(--buoy);color:var(--ink)}
+.cta button.go-work:hover{background:#fff;border-color:#fff}
+.cta button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.draft{font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--buoy);margin:0 0 12px}
+.s1 h1{font:300 clamp(52px,9.2vw,140px)/.94 var(--serif);letter-spacing:-.015em;margin:0 0 26px -.04em;color:#fff}
+.hint{font:500 13px/1 var(--mono);letter-spacing:.06em;color:rgba(207,241,238,.8);margin:0;display:inline-flex;gap:10px}
+.hint span{display:inline-block;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.s1{opacity:1;visibility:visible}
+.s1 .line{font:300 clamp(20px,2vw,30px)/1.3 var(--serif);color:#fff;margin:0 0 14px}
+.down{position:fixed;left:50%;bottom:clamp(28px,6vh,56px);z-index:3;width:44px;height:44px;margin-left:-22px;display:grid;place-items:center;
+  color:#fff;background:rgba(4,20,31,.28);border:1px solid rgba(255,255,255,.6);border-radius:50%;cursor:pointer;font-size:18px;will-change:opacity}
+.down span{display:inline-block;animation:nudge 2.4s ease-in-out infinite}
+.down:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+<div class="dive">
+<section class="s1" id="s1">
+  <p class="kicker"><b>PORTFOLIO</b> · UI/UX DESIGNER</p>
+  <h1>YinChe Hung</h1>
+  <p class="line">Projects lie in the deep. I dig until they shine.</p>
+  <p class="lede">Industrial designer turned design engineer. 3 years designing manufacturing systems for engineers and plant managers in the CSC (China Steel) group; now designing and building web apps for Taiwan's national sports teams.</p>
+  <div class="cta">
+    <button type="button" class="go-work" id="heroWork">Selected work · 06 <span aria-hidden="true">↓</span></button>
+    <button type="button" id="heroRead">Read the plain version</button>
+  </div>
+</section>
+
+<!-- ============ 02 Descending ============ -->
+<style>
+.s2{position:fixed;inset:0;z-index:3;pointer-events:none}
+.hero{position:absolute;left:6.67%;top:31%;width:min(760px,56vw)}
+.rise{opacity:0;transform:translateY(12px);transition:opacity .42s cubic-bezier(.2,.8,.2,1),transform .42s cubic-bezier(.2,.8,.2,1)}
+.on .rise{opacity:1;transform:none}
+.on .rise:nth-child(2){transition-delay:.06s}.on .rise:nth-child(3){transition-delay:.12s}
+.s2.on .tags.rise:not(.show){opacity:0;transform:translateY(12px)}
+.eyebrow{font:500 14px/1.2 var(--mono);letter-spacing:.12em;margin:0 0 28px;color:var(--light)}
+.hero h2{font:300 clamp(36px,4.7vw,70px)/1.12 var(--serif);margin:0 0 34px;color:#fff;letter-spacing:-.005em}
+.ln{display:block;opacity:0;transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+.ln.in{opacity:1;transform:none}
+.ln.dim{opacity:.5}
+.hero,.proof,.s3head,.case{text-shadow:0 1px 16px rgba(4,20,31,.6),0 0 2px rgba(4,20,31,.35)}
+.tags.rise{transition-delay:0s!important}
+.tags.rise.show{opacity:1;transform:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font:500 13px/1 var(--mono);letter-spacing:.02em;padding:8px 13px;border:1px solid rgba(207,241,238,.55);border-radius:999px;color:var(--light);background:rgba(4,20,31,.18)}
+.proof{position:absolute;width:280px;opacity:0;filter:blur(7px);transform:translate3d(calc(var(--mx)*var(--k,6px)),calc(var(--my)*var(--k,6px)),0);
+  transition:opacity .9s ease-out,filter .9s ease-out}
+.proof.in{opacity:1;filter:blur(0)}
+.proof.in.dim{opacity:.55}
+.proof strong{display:block;font:300 clamp(30px,2.9vw,42px)/1.1 var(--serif);color:#fff;white-space:nowrap}
+.proof p{font:500 12px/1.45 var(--mono);letter-spacing:.03em;margin:6px 0 0;color:rgba(207,241,238,.85)}
+.p1{left:65.5%;top:36.5%;--k:5px}.p2{left:72.5%;top:52%;--k:9px}.p3{left:63.5%;top:67.5%;--k:13px}
+@media (max-width:900px){
+  .hero{left:20px;right:20px;width:auto;top:16%}
+  .proof{position:static;width:auto;margin:0 0 18px;transform:none}
+  .proofs{position:absolute;left:20px;right:20px;bottom:11%}
+  .proof strong{font-size:28px}
+}
+</style>
+<section class="s2" id="s2">
+  <div class="hero">
+    <p class="eyebrow rise">YINCHE HUNG · UI/UX DESIGNER</p>
+    <h2><span class="ln">Research the work.</span><span class="ln">Design for every role.</span><span class="ln">Build it until it ships.</span></h2>
+    <ul class="tags rise" id="heroTags"><li>Design Engineer</li><li>Manufacturing systems</li><li>Sports science</li></ul>
+  </div>
+  <div class="proofs">
+    <div class="proof p1"><strong>1 week → 2 min</strong><p>for plant managers to see production status</p></div>
+    <div class="proof p2"><strong>~50 enterprises</strong><p>use the carbon platform I designed reporting for</p></div>
+    <div class="proof p3"><strong>3 web apps</strong><p>at the National Sports Science Center · 2 live</p></div>
+  </div>
+</section>
+
+<!-- ============ 03 Six boards on the seabed, lit by the lamp ============ -->
+<style>
+.s3{position:fixed;inset:0;z-index:4;pointer-events:none}
+.lamp{position:fixed;left:0;top:0;z-index:3;width:76vmin;height:76vmin;margin:-38vmin 0 0 -38vmin;border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:transform,opacity;
+  background:radial-gradient(closest-side,rgba(255,226,160,.42),rgba(255,206,120,.16) 42%,transparent 72%)}
+.s3head{position:absolute;left:6.67%;top:13%;width:min(470px,80vw)}
+.s3head .k{font:500 14px/1.2 var(--mono);letter-spacing:.12em;margin:0 0 18px;color:var(--light)}
+.s3head h2{font:300 clamp(28px,2.9vw,42px)/1.14 var(--serif);margin:0;color:#fff}
+.boards{position:absolute;inset:0;perspective:1500px;--bw:clamp(200px,23.6vw,400px)}
+.board{position:absolute;left:0;top:0;width:var(--bw);font-size:calc(var(--bw)/21.25);opacity:0;will-change:transform,opacity,filter;transform-style:preserve-3d}
+.bob{animation:bob var(--d,6s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes bob{from{transform:translate3d(0,-6px,0) rotate(-.4deg)}to{transform:translate3d(0,6px,0) rotate(.5deg)}}
+.face{aspect-ratio:340/228;background:var(--paper);color:var(--ink);border-radius:.95em;padding:1em;display:flex;flex-direction:column;gap:.65em;
+  box-shadow:var(--sx,-.45em) .56em 0 rgba(4,20,31,.55)}
+.bt{display:flex;align-items:baseline;gap:.6em}
+.bn{font:500 .78em/1 var(--mono);color:var(--buoy)}
+.bname{font:700 1.3em/1.15 var(--serif);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* long names take two lines instead of being cut */
+.shot{flex:1;background:#E0DED7;border-radius:.6em;padding:.9em;display:grid;grid-template-columns:24% 1fr;grid-template-rows:1fr 1fr;gap:.6em;position:relative}
+.shot i{background:#C9C7C0;border-radius:.3em}
+.shot i:first-child{grid-row:1/3}
+.shot.pic{display:block;padding:0;background:#E0DED7 50% 50%/cover no-repeat}
+.shot.txt{display:flex;flex-direction:column;justify-content:center;gap:.45em;background:var(--deep);color:var(--light)}
+.shot.txt b{font:300 1.3em/1.1 var(--serif)}
+.shot.txt em{font:500 .5em/1.3 var(--mono);font-style:normal;letter-spacing:.12em;opacity:.8}
+.board.live{pointer-events:auto;cursor:pointer}
+.board:focus-visible{outline:none}
+.board:focus-visible .face{outline:2px solid var(--buoy);outline-offset:3px}
+.flag{position:absolute;left:.3em;top:-1.9em;font:500 11px/1 var(--mono);letter-spacing:.1em;color:var(--buoy);opacity:var(--flag,0);white-space:nowrap}
+</style>
+<div class="lamp" id="lamp" aria-hidden="true"></div>
+<section class="s3" id="s3">
+  <div class="s3head">
+    <p class="k rise">SELECTED WORK · 06</p>
+  </div>
+  <div class="boards" id="boards">
+    <div class="board" style="--d:6.2s;--dl:-1s"><span class="flag">IN FOCUS</span><div class="bob"><div class="face"><div class="bt"><span class="bn">01</span><span class="bname">Manufacturing dashboards</span></div><div class="shot pic" role="img" aria-label="Login screen of the EzoV data visualization platform" style="background-image:url(../assets/shots/ezov.jpg)"></div></div></div></div>
+    <div class="board" style="--d:5.4s;--dl:-3s;--sx:.45em"><div class="bob"><div class="face"><div class="bt"><span class="bn">02</span><span class="bname">Carbon management</span></div><div class="shot pic" role="img" aria-label="Login screen of the carbon management platform" style="background-image:url(../assets/shots/ezonz.jpg)"></div></div></div></div>
+    <div class="board" style="--d:7s;--dl:-2s"><div class="bob"><div class="face"><div class="bt"><span class="bn">03</span><span class="bname">Production scheduling</span></div><div class="shot pic" role="img" aria-label="Rolling-mill scheduling proposal: the scheduled list with a rolling-temperature chart beside it, data blurred" style="background-image:url(../assets/shots/scheduling/b-rolling-temp.jpg)"></div></div></div></div>
+    <div class="board" style="--d:5.8s;--dl:-4s;--sx:.45em"><div class="bob"><div class="face"><div class="bt"><span class="bn">04</span><span class="bname">MoveMatrix</span></div><div class="shot pic" role="img" aria-label="MoveMatrix login screen" style="background-image:url(../assets/shots/movematrix-dark.jpg)"></div></div></div></div>
+    <div class="board" style="--d:6.6s;--dl:-.5s"><div class="bob"><div class="face"><div class="bt"><span class="bn">05</span><span class="bname">Event platform</span></div><div class="shot pic" role="img" aria-label="Event platform home page" style="background-image:url(../assets/shots/event.jpg)"></div></div></div></div>
+    <div class="board" style="--d:7.4s;--dl:-2.6s;--sx:.45em"><div class="bob"><div class="face"><div class="bt"><span class="bn">06</span><span class="bname">Youth Football Profile Platform</span></div><div class="shot pic" role="img" aria-label="Home page of the Youth Football Profile Platform" style="background-image:url(../assets/shots/football.jpg)"></div></div></div></div>
+  </div>
+</section>
+
+<!-- ============ 04 One project in focus ============ -->
+<style>
+.s4{position:fixed;inset:0;z-index:5;pointer-events:none}
+.case{position:absolute;left:52.8%;top:27.5%;width:min(520px,40vw)}
+.step{opacity:0;transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+.step.in{opacity:1;transform:none}
+.case .k{font:500 14px/1.2 var(--mono);letter-spacing:.12em;margin:0 0 26px;color:var(--light)}
+.case h2{font:300 clamp(30px,3.5vw,52px)/1.08 var(--serif);margin:0 0 30px;color:#fff}
+.case h3{font:500 12px/1 var(--mono);letter-spacing:.12em;margin:0 0 10px;color:rgba(207,241,238,.8)}
+.case h3.way{color:var(--buoy)}
+.case p{font:300 clamp(16px,1.3vw,19px)/1.5 var(--body);margin:0 0 28px;color:#fff;max-width:480px}
+.case .more{font:500 14px/1.4 var(--mono);letter-spacing:.04em;margin:0;color:var(--light)}
+.case .more a{color:#fff;pointer-events:auto;text-underline-offset:3px}
+.case .more a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.case p.note{font:400 13px/1.5 var(--body);margin:-18px 0 28px;color:rgba(207,241,238,.85)}
+.picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:30px;pointer-events:auto}
+.picker span{font:500 11px/1 var(--mono);letter-spacing:.1em;color:rgba(207,241,238,.75);margin-right:6px}
+.picker button{font:500 13px/1 var(--mono);letter-spacing:.04em;color:var(--light);background:rgba(4,20,31,.3);border:1px solid rgba(207,241,238,.5);border-radius:999px;padding:9px 13px;cursor:pointer}
+.picker button:hover{border-color:#fff;color:#fff}
+.picker button[aria-pressed="true"]{background:var(--buoy);border-color:var(--buoy);color:var(--ink)}
+.picker button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.swap{transition:opacity .22s linear}
+.swapping .swap{opacity:0}
+.end{position:fixed;left:clamp(20px,3.3vw,48px);bottom:clamp(20px,4vh,36px);z-index:6;font:500 11px/1.5 var(--mono);letter-spacing:.05em;color:rgba(207,241,238,.75);opacity:0;transition:opacity .4s linear;margin:0}
+.end.in{opacity:1}
+@media (max-width:900px){
+  .case{left:20px;right:20px;width:auto;top:auto;bottom:9%}
+  .case h2{font-size:28px;margin-bottom:16px}.case p{font-size:15px;margin-bottom:14px}.case .k{margin-bottom:12px}
+  .end{display:none}
+  .picker{margin-top:14px}
+  .s3head{left:20px;top:11%}
+}
+</style>
+<section class="s4" id="s4">
+  <div class="case">
+    <div class="swap">
+    <div class="step" id="st1"><p class="k" id="cK">01 / LIVE · 2022–2025 · INFOCHAMP SYSTEMS</p><h2 id="cH">A week of Excel reporting, read in two minutes.</h2></div>
+    <div class="step" id="st2"><h3 id="cL1">BURIED</h3><p id="cT">Plant managers waited a week for Excel reports before they could see production status.</p><p class="note" id="cN" hidden></p></div>
+    <div class="step" id="st3"><h3 class="way" id="cL2">THE LIGHT</h3><p id="cW">A live dashboard they read in two minutes — then turned into a reusable template.</p><p class="more" id="cM"></p></div>
+    </div>
+    <div class="picker step" id="picker" role="group" aria-label="Choose a project"><span>PROJECT</span></div>
+  </div>
+</section>
+</div>
+
+<!-- scroll length -->
+<div id="track" style="height:900vh"></div>
+
+<!-- ============ After the projects: the rest of the homepage ============ -->
+<div class="topband" aria-hidden="true"></div>
+<div class="after" id="after">
+  <section id="bring" data-label="What I bring">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What I bring</h2>
+        <small>FOUR STRENGTHS · WITH EVIDENCE</small>
+      </div>
+      <div class="bring">
+        <div class="cap">
+          <span class="n">01</span>
+          <h3>Builder</h3>
+          <p>From interviews to production. I talk to the people who'll use it, design it, and write the front end until it's live.</p>
+          <div class="ev"><span>PROOF</span><a href="#case-movematrix">MoveMatrix</a> · <a href="#case-event">Event platform</a> · <a href="#case-football">Youth Football Profile Platform</a> <em>(in development)</em></div>
+        </div>
+        <div class="cap">
+          <span class="n">02</span>
+          <h3>Project management</h3>
+          <p>I led enterprise clients on a carbon management platform: tracking custom requirements, running on-site training, and coaching their carbon inventories after completing ISO 14064-1 Lead Verifier training.</p>
+          <div class="ev"><span>PROOF</span><a href="#case-ezonz">Carbon management platform</a> — ~50 enterprise clients; 13 on-site training and consulting sessions in 2024</div>
+        </div>
+        <div class="cap">
+          <span class="n">03</span>
+          <h3>Systems thinking</h3>
+          <p>One system, many roles, one consistent design language.</p>
+          <div class="ev"><span>PROOF</span><a href="../works/dashboards/index.html">Manufacturing dashboards</a> · <a href="#case-scheduling">Production scheduling</a></div>
+        </div>
+        <div class="cap">
+          <span class="n">04</span>
+          <h3>Judgment &amp; taste</h3>
+          <p>AI handles execution. The direction, the story and the feeling are mine.</p>
+          <div class="ev"><span>PROOF</span><a href="#case-movematrix">MoveMatrix login stage</a> · <a href="#ai">How I work with AI</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="ai" data-label="How I work with AI">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How I work with AI</h2>
+        <small>SINCE 2025</small>
+      </div>
+      <div class="ai">
+        <h3>The thinking is mine.</h3>
+        <div class="ai-body">
+          <p>I map the constraints, find the stakeholders, interview them, and pitch the concept to the people who asked for it. Then I work with AI to build it out — and review everything it produces against my own standards for detail and interface direction.</p>
+          <p>I test by using the screens myself, to feel how each interaction responds, and have AI run automated tests to check the features. Some of what it produces is always wrong; my job is to catch it and set the direction again. Personal data never goes into an AI tool.</p>
+          <p>After a few projects, I rebuild my workflow so AI speeds up the routine work — saving time I put back into the parts that matter most.</p>
+          <p class="tools"><b>TOOLS</b>Claude Code · Lovable · Gemini · ChatGPT · Figma · Adobe Creative Cloud</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="learning" data-label="Now learning">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Now learning</h2>
+        <small>IN PROGRESS</small>
+      </div>
+      <div class="learn">
+        <div class="cap">
+          <span class="status">IN PROGRESS</span>
+          <h3>Backend engineering program, Hexschool (2026)</h3>
+          <p>JavaScript, Node.js (in progress), cloud deployment with Linux, Docker, CI/CD and Nginx (in progress). Enterprise capstone starting next.</p>
+        </div>
+        <div class="cap">
+          <span class="status">IN PROGRESS</span>
+          <h3>PhD, Industrial Technology Education, National Kaohsiung Normal University</h3>
+        </div>
+        <div class="cap lab">
+          <span class="n">LAB PROJECT</span>
+          <h3>Stellar Archive</h3>
+          <p>A space-voyage world for browsing AI skills and prompts: each prompt is a planet, grouped into galaxies. Explorers browse, filter and save; creators manage content.</p>
+          <p>Front end built solo; back end built with classmates — I owned the front-end/back-end integration.</p>
+          <div class="stack-list">React 19 · Vite · three.js · GSAP · canvas force-directed star map<br>Node.js · Express · PostgreSQL · JWT · Docker</div>
+          <!-- TODO: no public URL yet — add a "Live" link only after redeploying -->
+          <div class="ev"><a href="https://github.com/injrhung/stellarskill" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="earlier" data-label="Earlier work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Earlier work</h2>
+        <small>2017 – 2021</small>
+      </div>
+      <div class="earlier">
+        <a href="../works/aqu-portfolio/index.html" target="_blank" class="card">
+          <div class="thumb t-aqu">
+            <svg viewBox="0 0 280 210" width="100%" height="100%" preserveAspectRatio="none" opacity=".55" aria-hidden="true">
+              <path d="M0,158 C70,138 140,178 210,158 C245,148 265,158 280,153" fill="none" stroke="#2AC3B8" stroke-width="1.5"/>
+              <path d="M0,178 C70,160 140,198 210,178 C245,168 265,178 280,173" fill="none" stroke="#35A8D7" stroke-width="1.5" opacity=".6"/>
+            </svg>
+            <div class="stack"><div class="wm">Kessil Cor</div><div class="sub">SMART AQUARIUM</div></div>
+          </div>
+          <div class="body">
+            <h3 class="title">Kessil Cor</h3>
+            <div class="more">
+              <p class="note">Smart aquarium controller. Industrial designer, also leading the app UI/UX.</p>
+            </div>
+            <div class="foot"><span>2017–2018 · Global Fiberoptics</span><span class="go">↗</span></div>
+          </div>
+        </a>
+
+        <a href="../works/bentogo/index.html" target="_blank" class="card">
+          <div class="thumb t-bento">
+            <div class="stack">
+              <div class="bento-badge"><div><span style="background:#F1AB51"></span><span style="background:#CABD97"></span><span style="background:#9B8673"></span><span style="background:#FF8A3D"></span></div></div>
+              <div class="bento-word">BentoGo</div>
+            </div>
+          </div>
+          <div class="body">
+            <h3 class="title">BentoGo</h3>
+            <div class="more">
+              <p class="note">Food-delivery back office for lunch-box shops. Master's thesis in human factors &amp; interaction design.</p>
+            </div>
+            <div class="foot"><span>NCKU</span><span class="go">↗</span></div>
+          </div>
+        </a>
+
+        <a href="../works/ad-admin/index.html" target="_blank" class="card">
+          <div class="thumb t-ad">
+            <div class="ad-bar"><div class="ad-mark"><div></div></div><span>Screenable</span></div>
+            <div class="ad-cards"><i style="height:38%"></i><i style="height:54%"></i><i style="height:30%"></i></div>
+          </div>
+          <div class="body">
+            <h3 class="title">Screenable</h3>
+            <div class="more">
+              <p class="note">UI design for an outdoor interactive-advertising dashboard.</p>
+            </div>
+            <div class="foot"><span>2021 · Kiel, Germany</span><span class="go">↗</span></div>
+          </div>
+        </a>
+
+        <div class="card" tabindex="0">
+          <div class="thumb t-tele">
+            <div class="badges"><span class="badge wip">IN PROGRESS</span></div>
+            <div class="stack"><div class="wm">TeleCAN</div></div>
+          </div>
+          <div class="body">
+            <h3 class="title">TeleCAN</h3>
+            <div class="more">
+              <p class="note">TRANS-ACTION competition, top 20.</p>
+            </div>
+            <div class="foot"><span>2019</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="experience" data-label="Experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Experience</h2>
+        <small>ABOUT</small>
+      </div>
+      <div class="exp">
+        <div class="exp-row">
+          <span class="yr">2025.04 – now</span>
+          <div><h3>National Sports Science Center (TISS)</h3><p>Research Assistant — UI/UX design and front-end / full-stack development for national-team systems</p><p>Cross-disciplinary work with sports scientists, coaches and athletes; sole owner of UI/UX design and front-end development.</p></div>
+          <span class="tag">UI/UX · FRONT END</span>
+        </div>
+        <div class="exp-row">
+          <span class="yr">2022.04 – 2025.04</span>
+          <div><h3>InfoChamp Systems (CSC group)</h3><p>Design Engineer — manufacturing dashboards, carbon management, scheduling, design systems; trainer and carbon-inventory consultant</p><p>Worked with front-end and back-end engineers to build internal systems, and served as PM on the dashboards project.</p></div>
+          <span class="tag">SYSTEM DESIGN</span>
+        </div>
+        <div class="exp-row">
+          <span class="yr">2021.06 – 2021.09</span>
+          <div><h3>Screenable (Kiel, Germany)</h3><p>UX Designer (Internship)</p></div>
+          <span class="tag">UI DESIGN</span>
+        </div>
+        <div class="exp-row">
+          <span class="yr">2017.04 – 2018.06</span>
+          <div><h3>Global Fiberoptics Inc.</h3><p>Industrial Designer</p><p>Worked with optical, mechanical, electrical and thermal engineering teams on product and interface design.</p></div>
+          <span class="tag">INDUSTRIAL DESIGN</span>
+        </div>
+      </div>
+      <div class="edu">
+        <h3>EDUCATION</h3>
+        <ul>
+          <li>PhD student, Industrial Technology Education <span>· National Kaohsiung Normal University</span></li>
+          <li>MS Industrial Design <span>· NCKU (Human Factors &amp; Interaction Design)</span></li>
+          <li>Exchange student, Interface Design <span>· Muthesius Kunsthochschule Kiel (10 months)</span></li>
+          <li>BS Industrial Design <span>· NTUT</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <footer class="contact" id="contact" data-label="Contact">
+    <div class="wrap">
+      <h2>Let's make complex systems<br>easy to use.</h2>
+      <p>Open to conversations about roles and collaboration.</p>
+      <div class="links">
+        <a href="mailto:injrhung@gmail.com" class="primary">injrhung@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yinchedesign" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.behance.net/YinChe" target="_blank" rel="noopener">Behance ↗</a>
+      </div>
+      <div class="copy"><span>© YinChe Hung</span><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+</div>
+
+<style>
+/* ---------- after the projects: the homepage sections scroll up over the water ---------- */
+.dive,.gauge{opacity:var(--surf,1)}
+/* behind the dive log and the toggle, so the sections never run under them */
+.topband{position:fixed;top:0;left:0;right:0;height:96px;z-index:7;pointer-events:none;opacity:var(--band,0);
+  background:linear-gradient(to bottom,rgba(4,20,31,.96) 55%,rgba(4,20,31,0))}
+body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to bottom,var(--paper) 72%,rgba(244,241,234,0))}
+.after{position:relative;z-index:6;color:var(--light);font-family:var(--body);font-weight:300;padding-top:46vh;
+  background:linear-gradient(to bottom,rgba(4,20,31,0) 0,rgba(4,20,31,.85) 22vh,var(--abyss) 40vh)}
+.after .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,6.67vw,96px)}
+.after a{color:inherit;text-decoration:none}
+.after section{padding:0 0 clamp(56px,8vw,104px);scroll-margin-top:88px}
+.after .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid rgba(207,241,238,.18)}
+.after .sec-head h2{margin:0;font:400 clamp(26px,2.6vw,34px)/1.15 var(--serif);color:#fff}
+.after .sec-head small{font:500 11px/1 var(--mono);letter-spacing:.16em;color:rgba(207,241,238,.6)}
+.after .bring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.after .cap{border:1px solid rgba(207,241,238,.14);border-radius:16px;background:rgba(207,241,238,.04);padding:22px;display:flex;flex-direction:column;gap:10px}
+.after .cap .n{font:500 11px/1 var(--mono);letter-spacing:.12em;color:var(--buoy)}
+.after .cap h3{margin:0;font:500 17px/1.4 var(--body);color:#fff}
+.after .cap p{margin:0;font-size:14px;line-height:1.75;color:rgba(207,241,238,.72)}
+.after .ev{margin-top:auto;padding-top:12px;border-top:1px solid rgba(207,241,238,.14);font-size:13px;line-height:1.7;color:rgba(207,241,238,.85)}
+.after .ev span{display:block;margin-bottom:6px;font:500 10.5px/1 var(--mono);letter-spacing:.12em;color:rgba(207,241,238,.55)}
+.after .ev a{border-bottom:1px solid rgba(207,241,238,.35)}
+.after .ev a:hover{color:#fff;border-color:#fff}
+.after .ev em{font-style:normal;color:rgba(207,241,238,.55)}
+.after .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.after .ai h3{margin:0;font:300 clamp(30px,3.6vw,48px)/1.12 var(--serif);color:#fff}
+.after .ai p{margin:18px 0 0;font-size:15.5px;line-height:1.85;color:rgba(207,241,238,.78)}
+.after .ai-body p:first-child{margin-top:0}
+.after .ai .tools{font-size:13px;line-height:1.8;padding-top:14px;border-top:1px solid rgba(207,241,238,.14)}
+.after .ai .tools b{display:block;margin-bottom:6px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--buoy)}
+.after .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.after .learn .cap h3{font-size:16px;line-height:1.45}
+.after .stack-list{font:500 12px/1.7 var(--mono);color:rgba(207,241,238,.6)}
+.after .status{display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--buoy)}
+.after .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--buoy)}
+.after .lab{background:linear-gradient(160deg,#15122B,#0B0A14);border-color:rgba(237,233,247,.12)}
+.after .lab .n{color:#FFB547}
+.after .earlier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.after .card{position:relative;display:flex;flex-direction:column;border:1px solid rgba(207,241,238,.14);border-radius:16px;background:rgba(207,241,238,.04);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.after a.card:hover{transform:translateY(-6px);border-color:rgba(207,241,238,.4)}
+.after .card:focus-visible{outline:2px solid var(--buoy);outline-offset:3px}
+.after .thumb{position:relative;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.after .thumb .wm{font:600 clamp(24px,2.6vw,34px)/1 var(--serif);letter-spacing:.02em}
+.after .thumb .sub{font:500 10px/1 var(--mono);letter-spacing:.16em;margin-top:10px;opacity:.7}
+.after .thumb .stack{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.after .badges{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px}
+.after .badge{font:500 10px/1 var(--mono);letter-spacing:.12em;padding:6px 9px;border-radius:999px;background:#fff;color:#736D62}
+.after .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.after .title{font:500 15.5px/1.4 var(--body);color:#fff}
+.after .more{display:flex;flex-direction:column;gap:8px}
+.after .note{margin:0;font-size:13px;line-height:1.7;color:rgba(207,241,238,.7)}
+.after .foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(207,241,238,.55)}
+.after .go{color:#fff}
+.after .t-aqu{background:linear-gradient(180deg,#071626 0%,#0B2340 70%,#0D2A4A 100%);color:#fff}
+.after .t-aqu svg{position:absolute;inset:0}
+.after .t-bento{background:linear-gradient(165deg,#FFF9F1 0%,#F5F3F1 70%)}
+.after .bento-badge{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#F1AB51,#FF8A3D);display:grid;place-items:center;box-shadow:0 8px 20px rgba(255,138,61,.28)}
+.after .bento-badge div{width:24px;height:24px;background:#fff;border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px}
+.after .bento-badge span{border-radius:2px}
+.after .bento-word{font:700 17px/1 var(--serif);color:#1F6E6E;margin-top:10px}
+.after .t-ad{flex-direction:column;align-items:stretch;justify-content:flex-start;background:#EEF0F8}
+.after .ad-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#fff;box-shadow:0 1px 0 rgba(27,31,46,.06)}
+.after .ad-mark{width:18px;height:18px;border-radius:5px;background:#3355E8;display:grid;place-items:center}
+.after .ad-mark div{width:8px;height:8px;border-radius:2px;background:#2BC6B4;transform:rotate(45deg)}
+.after .ad-bar span{font:700 11px var(--body);color:#1B1F2E}
+.after .ad-cards{flex:1;display:flex;align-items:center;justify-content:center;gap:10px}
+.after .ad-cards i{width:26%;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(27,31,46,.08)}
+.after .t-tele{background:linear-gradient(160deg,#E9F2EE,#D5E6DE);color:#245442}
+.after .exp-row{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:24px;padding:20px 0;border-bottom:1px solid rgba(207,241,238,.14);align-items:baseline}
+.after .exp-row .yr{font:500 13px/1.6 var(--serif);font-variant-numeric:tabular-nums;color:rgba(207,241,238,.6)}
+.after .exp-row h3{margin:0;font:500 16.5px/1.4 var(--body);color:#fff}
+.after .exp-row p{margin:4px 0 0;font-size:14px;line-height:1.7;color:rgba(207,241,238,.72)}
+.after .exp-row p + p{margin-top:6px}
+.after .exp-row .tag{font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--buoy);white-space:nowrap}
+.after .edu{margin-top:36px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px}
+.after .edu h3{margin:0;font:500 12.5px/1.6 var(--mono);letter-spacing:.08em;color:rgba(207,241,238,.6)}
+.after .edu ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px;line-height:1.6;color:#fff}
+.after .edu li span{color:rgba(207,241,238,.6)}
+.after .contact{background:#020B12;border-top:1px solid rgba(207,241,238,.1);scroll-margin-top:0}
+.after .contact .wrap{padding-top:clamp(64px,9vw,112px);padding-bottom:40px}
+.after .contact h2{margin:0;font:300 clamp(34px,5vw,64px)/1.1 var(--serif);color:#fff}
+.after .contact p{margin:16px 0 0;font-size:15.5px;color:rgba(207,241,238,.7)}
+.after .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.after .links a{border:1px solid rgba(207,241,238,.3);padding:13px 22px;border-radius:999px;font:500 14px/1 var(--mono);letter-spacing:.03em;color:#fff;max-width:100%;transition:background-color .2s,border-color .2s}
+.after .links a:hover{background:rgba(207,241,238,.08);border-color:#fff}
+.after .links a.primary{background:var(--buoy);border-color:var(--buoy);color:var(--ink)}
+.after .copy{margin-top:64px;padding-top:20px;border-top:1px solid rgba(207,241,238,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(207,241,238,.5)}
+.after .copy a:hover{color:#fff}
+.after a:focus-visible{outline:2px solid var(--buoy);outline-offset:3px}
+@media (max-width:1040px){
+  .after .bring,.after .learn{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .after .learn .lab{grid-column:1 / -1}
+}
+@media (max-width:960px){
+  .after .earlier{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .after .ai{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:700px){
+  .after .bring,.after .learn{grid-template-columns:1fr}
+  .after .exp-row,.after .edu{grid-template-columns:1fr;gap:4px}
+  .after .exp-row .tag{white-space:normal}
+}
+@media (max-width:460px){.after .earlier{grid-template-columns:1fr}}
+</style>
+
+<!-- ============ Read mode ============ -->
+<style>
+.read{position:fixed;inset:0;z-index:6;overflow:auto;background:var(--paper);color:var(--ink);opacity:0;visibility:hidden;transition:opacity .24s linear,visibility 0s .24s}
+body.is-read .read{opacity:1;visibility:visible;transition:opacity .24s linear}
+body.is-read .stage,body.is-read .dive,body.is-read .gauge{opacity:0;pointer-events:none}
+body.is-read .dlog{color:var(--ink)}
+body.is-read .dlog .where{display:none}
+body.is-read .down,body.is-read .lamp{display:none}
+body.is-read .toggle{border-color:rgba(11,27,36,.4);background:rgba(244,241,234,.7)}
+body.is-read .toggle button{color:var(--ink)}
+body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.read-col{padding:132px 6.67% 80px;max-width:1440px}
+.read .eyebrow{color:var(--ink);margin-bottom:36px}
+.read h2{font:300 clamp(32px,3.6vw,52px)/1.1 var(--serif);max-width:860px;margin:0 0 40px}
+.read-proofs{display:flex;flex-wrap:wrap;gap:28px 56px;margin:0 0 44px}
+.read-proofs strong{display:block;font:300 34px/1.15 var(--serif)}
+.read-proofs p{font:500 12px/1.4 var(--mono);letter-spacing:.03em;margin:4px 0 0;color:rgba(11,27,36,.75)}
+.read .tags li{border-color:rgba(11,27,36,.45);color:var(--ink);background:none}
+.rows{list-style:none;margin:56px 0 0;padding:0;border-top:1px solid rgba(11,27,36,.2)}
+.rows li{display:grid;grid-template-columns:48px 1fr;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(11,27,36,.2)}
+.rows span{font:500 13px/1 var(--mono);color:var(--buoy)}
+.rows b{font:300 24px/1.2 var(--serif)}
+.rows li{display:block;padding:0}
+.row-go{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:baseline;gap:0 12px;padding:18px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.row-go i{font-style:normal;font:500 16px/1 var(--mono);color:rgba(11,27,36,.45);transition:transform .2s,color .2s}
+.row-go:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.row-go:hover i{color:var(--buoy);transform:translateX(4px)}
+.row-go:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
+.read-sec{margin-top:64px}
+.read-sec h3{margin:0 0 14px;font:500 12px/1 var(--mono);letter-spacing:.14em;color:rgba(11,27,36,.6)}
+.read-exp{list-style:none;margin:0;padding:0;border-top:1px solid rgba(11,27,36,.2)}
+.read-exp li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid rgba(11,27,36,.2)}
+.read-exp .yr{font:500 13px/1.5 var(--serif);font-variant-numeric:tabular-nums;color:rgba(11,27,36,.6)}
+.read-exp b{font:500 16px/1.4 var(--body)}
+.read-exp em{grid-column:2;font-style:normal;font-size:14px;line-height:1.6;color:rgba(11,27,36,.75)}
+.read-links{display:flex;flex-wrap:wrap;gap:10px}
+.read-links a{border:1px solid rgba(11,27,36,.35);border-radius:999px;padding:12px 18px;font:500 14px/1 var(--mono);color:var(--ink);text-decoration:none}
+.read-links a:hover{border-color:var(--ink)}
+.read-links a.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.read-links a:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
+@media (max-width:700px){.read-exp li{grid-template-columns:1fr}.read-exp em{grid-column:1}}
+</style>
+<main class="read" id="read" aria-hidden="true">
+  <div class="read-col">
+    <p class="eyebrow">YINCHE HUNG · UI/UX DESIGNER</p>
+    <h2>Research the work.<br>Design for every role.<br>Build it until it ships.</h2>
+    <div class="read-proofs">
+      <div><strong>1 week → 2 min</strong><p>plant managers see production status</p></div>
+      <div><strong>~50 enterprises</strong><p>on the carbon management platform</p></div>
+      <div><strong>3 web apps</strong><p>National Sports Science Center</p></div>
+    </div>
+    <ul class="tags"><li>Design Engineer</li><li>Manufacturing systems</li><li>Sports science</li></ul>
+    <ol class="rows">
+      <li><button type="button" class="row-go" data-i="0" aria-label="Open project 01: Manufacturing dashboards (EzoV)"><span>01</span><b>Manufacturing dashboards (EzoV)</b><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" class="row-go" data-i="1" aria-label="Open project 02: Carbon management platform (EzoNZ)"><span>02</span><b>Carbon management platform (EzoNZ)</b><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" class="row-go" data-i="2" aria-label="Open project 03: Production scheduling"><span>03</span><b>Production scheduling</b><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" class="row-go" data-i="3" aria-label="Open project 04: MoveMatrix"><span>04</span><b>MoveMatrix</b><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" class="row-go" data-i="4" aria-label="Open project 05: Event platform"><span>05</span><b>Event platform</b><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" class="row-go" data-i="5" aria-label="Open project 06: Youth Football Profile Platform"><span>06</span><b>Youth Football Profile Platform</b><i aria-hidden="true">→</i></button></li>
+    </ol>
+    <div class="read-sec">
+      <h3>EXPERIENCE</h3>
+      <ul class="read-exp">
+        <li><span class="yr">2025.04 – now</span><b>National Sports Science Center (TISS)</b><em>Research Assistant — UI/UX design and front-end / full-stack development for national-team systems</em></li>
+        <li><span class="yr">2022.04 – 2025.04</span><b>InfoChamp Systems (CSC group)</b><em>Design Engineer — manufacturing dashboards, carbon management, scheduling, design systems; trainer and carbon-inventory consultant</em></li>
+        <li><span class="yr">2021.06 – 2021.09</span><b>Screenable (Kiel, Germany)</b><em>UX Designer (Internship)</em></li>
+        <li><span class="yr">2017.04 – 2018.06</span><b>Global Fiberoptics Inc.</b><em>Industrial Designer</em></li>
+      </ul>
+    </div>
+    <div class="read-sec">
+      <h3>CONTACT</h3>
+      <p class="read-links">
+        <a href="mailto:injrhung@gmail.com" class="primary">injrhung@gmail.com</a>
+        <a href="https://www.linkedin.com/in/yinchedesign" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.behance.net/YinChe" target="_blank" rel="noopener">Behance ↗</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, body=document.body;
+  var $=function(id){return document.getElementById(id)};
+  var layerA=$('layerA'), layerB=$('layerB'), layerC=$('layerC'), s1=$('s1'), s2=$('s2'), s3=$('s3');
+  var shadeBottom=$('shadeBottom'), shadeLeft=$('shadeLeft'), shadeStop=$('shadeStop'), marker=$('marker'), dlog=$('dlog'), depthNow=$('depthNow'), where=$('where'), lamp=$('lamp');
+  var proofs=[].slice.call(document.querySelectorAll('.proof'));
+  var lines=[].slice.call(document.querySelectorAll('.ln')), heroTags=$('heroTags');
+  var boardEls=[].slice.call(document.querySelectorAll('.board'));
+  var st1=$('st1'), st2=$('st2'), st3=$('st3'), picker=$('picker'), caseEl=document.querySelector('.case');
+  var focus=0, wgt=[1,0,0,0,0,0], swapping=false, hover=-1;
+  var covered=false, afterSecs=[].slice.call(document.querySelectorAll('.after [data-label]'));
+  var lx=-999, ly=-999, tgx=0, tgy=0, px=0, py=0, hasPointer=false, ptrMoved=false, lampOn=0;   // lamp: where it is, where it is going, the pointer
+  /* project copy: taken from the selected-work cards on the current homepage (../index.html) */
+  var WORK='THE WORK', PAR='PARALLEL';
+  var CASES=[
+    {k:'01 / LIVE · 2022–2025 · INFOCHAMP SYSTEMS',h:'A week of Excel reporting, read in two minutes.',
+     l1:'BURIED',t:'Plant managers waited a week for Excel reports before they could see production status.',
+     l2:'THE LIGHT',w:'A live dashboard they read in two minutes — then turned into a reusable template.',
+     m:'Research · Design · Code · PM',go:'Read case study →',href:'../works/dashboards/index.html'},
+    {k:'02 / LIVE · 2022–2025 · INFOCHAMP SYSTEMS',h:'Carbon management platform (EzoNZ)',
+     l1:WORK,t:'Designed the five-step reporting flow for a carbon management platform used by ~50 enterprises.',
+     n:'After completing ISO 14064-1 Lead Verifier training, I ran 13 on-site training and coaching sessions in 2024.',
+     l2:PAR,w:'Complex data-entry workflows across many teams',
+     m:'Research · Design · PM',go:'Read in case study →',href:'../works/dashboards/index.html#related'},
+    {k:'03 / W7 LIVE · PROPOSAL · 2022–2024 · INFOCHAMP SYSTEMS',h:'Production scheduling',
+     l1:WORK,t:'Scheduling rules drawn as interfaces: the cover and visual design system for a live steel-scheduling tool, and two proposals where schedulers drag, compare and choose.',
+     n:'W7 is a live system — I designed its cover and visual design system. ProSchedule and the rolling-mill dynamic scheduling screens are proposals and were not built.',
+     l2:PAR,w:'Engineers\' daily high-density tools',
+     m:'Design',go:'Read case study →',href:'../works/scheduling/index.html'},
+    {k:'04 / USED AT 2026 ASIAN GAMES · 2025– · NATIONAL SPORTS SCIENCE CENTER',h:'MoveMatrix',
+     l1:WORK,t:'A move-library and battle-planning tool for Taiwan\'s national breaking team, used at international competition.',
+     n:'UI/UX and front end; back end by a colleague.',
+     l2:PAR,w:'Research with users under pressure; different roles, different views',
+     m:'Research · Design · Code',go:'Read case study →',href:'../works/movematrix/index.html'},
+    {k:'05 / LIVE · 2025– · NATIONAL SPORTS SCIENCE CENTER',h:'Event platform',
+     l1:WORK,t:'Designed and built solo, from requirements to production.',
+     l2:PAR,w:'Rapid prototype → shipped product',
+     m:'Design · Code',go:'Visit live site ↗',href:'https://event.tiss.app/',ext:true},
+    {k:'06 / IN DEVELOPMENT · 2026– · NATIONAL SPORTS SCIENCE CENTER',h:'Youth Football Profile Platform',
+     l1:WORK,t:'One record for every young player: identity, fitness tests and match history in one place, with a different view for each of six roles.',
+     l2:PAR,w:'One data platform, different views for different roles',
+     m:'Design · Code · PM',go:'Read case study →',href:'../works/football/index.html'}
+  ];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  /* ---------- background videos: play only the layers that can be seen ---------- */
+  var vids=[layerA,layerB,layerC].map(function(l){return l.querySelector('video')});
+  function syncVideos(){
+    var halt=document.hidden||covered||body.classList.contains('is-read');
+    var oB=parseFloat(layerB.style.opacity)||0, oC=parseFloat(layerC.style.opacity)||0;
+    var seen=[oB<1&&oC<1, oB>0&&oC<1, oC>0];             // a sits under b, b under c: fully covered = not seen
+    vids.forEach(function(v,i){
+      if(!v) return;
+      if(!halt&&seen[i]){ if(v.paused){var pr=v.play(); if(pr&&pr.catch) pr.catch(function(e){if(e&&e.name==='NotAllowedError') setBlocked(true)})} }
+      else v.pause();                                    // also on an idle video: cancels the pending autoplay
+    });
+  }
+  /* autoplay refused (e.g. Safari in Low Power Mode): the poster photo stays up, so bring back the light effects
+     that were made for the photos, and start the videos on the first click / tap / key press */
+  var blocked=false;
+  function setBlocked(b){
+    if(blocked===b) return;
+    blocked=b;
+    root.classList.toggle('light-fx',b||LIGHT_FX);
+  }
+  function unlock(){
+    if(!blocked) return;
+    var left=vids.length, done=function(){if(--left<=0) syncVideos()};
+    vids.forEach(function(v){                           // a gesture frees only the videos played during it, so touch all three
+      var pr=v.play();
+      if(pr&&pr.then) pr.then(function(){setBlocked(false);done()},done); else done();
+    });
+  }
+  ['pointerdown','touchend','click','keydown'].forEach(function(t){window.addEventListener(t,unlock,true)});
+  vids.forEach(function(v){v.addEventListener('playing',function(){setBlocked(false);v.classList.add('on')})});
+  if(reduce.addEventListener) reduce.addEventListener('change',syncVideos); else if(reduce.addListener) reduce.addListener(syncVideos);
+  var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
+  var span=function(p,a,b){return clamp((p-a)/(b-a),0,1)};
+  var ease=function(t){return t*t*(3-2*t)};
+  var mix=function(a,b,t){return a+(b-a)*t};
+
+  /* boards: centre x/y as fraction of viewport, scale, depth, 3D turn, resting blur + opacity, rise speed, entry delay */
+  /* 3 × 2 grid (2 × 3 on phones): positions are worked out from the viewport in gridAt(); here only a light tilt per board and the entry order */
+  var B=[
+    {z:0,rx:4,ry:-5,rz:0,bl:0,op:1,k:1,d:0},
+    {z:0,rx:4,ry:0, rz:0,bl:0,op:1,k:1,d:.08},
+    {z:0,rx:4,ry:5, rz:0,bl:0,op:1,k:1,d:.16},
+    {z:0,rx:4,ry:-5,rz:0,bl:0,op:1,k:1,d:.24},
+    {z:0,rx:4,ry:0, rz:0,bl:0,op:1,k:1,d:.32},
+    {z:0,rx:4,ry:5, rz:0,bl:0,op:1,k:1,d:.40}
+  ];
+  var s3head=document.querySelector('.s3head');
+  function gridAt(bw){
+    var cols=W<700?2:3, rows=Math.ceil(B.length/cols), gap=Math.max(14,W*.022);
+    var top=s3head.offsetTop+s3head.offsetHeight+58, bot=H*.95;   // room for the IN FOCUS label and the slow upward drift
+    var availW=W*(W<900?.9:.78), availH=Math.max(120,bot-top);
+    var gs=Math.min(1.05,(availW-(cols-1)*gap)/(cols*bw),(availH-(rows-1)*gap)/(rows*bw*.67));
+    var cw=bw*gs, ch=bw*.67*gs, x0=W/2-(cols*cw+(cols-1)*gap)/2, y0=top+(availH-(rows*ch+(rows-1)*gap))/2;
+    return B.map(function(b,i){var c=i%cols, r=Math.floor(i/cols); return {x:x0+cw/2+c*(cw+gap), y:y0+ch/2+r*(ch+gap), s:gs}});
+  }
+  var boardPos=[];
+
+  /* ---------- scroll → scene ---------- */
+  var p=0, lastY=window.scrollY, scrollPush=0, W=0, H=0, quiet=0;
+  var track=$('track');
+  function trackMax(){return Math.max(1,track.offsetTop+track.offsetHeight-window.innerHeight)}
+  function progress(){
+    var max=trackMax();
+    return clamp(window.scrollY/max,0,1);
+  }
+  function applyScroll(){
+    p=progress();
+    var narrow=W<900;
+    /* surface → mid → deep: the light falls away */
+    var lift1=ease(span(p,.08,.17)), lift2=ease(span(p,.40,.52));
+    layerB.style.opacity=lift1.toFixed(3);
+    layerC.style.opacity=lift2.toFixed(3);
+    syncVideos();
+    layerA.style.setProperty('--rise',(lift1*46).toFixed(1)+'px');           // rising: the water slides down past the lens
+    layerB.style.setProperty('--rise',((lift1-1)*38+lift2*46).toFixed(1)+'px');
+    layerC.style.setProperty('--rise',((lift2-1)*38).toFixed(1)+'px');
+    /* 01: the page opens in the deep with the name already up; it lifts away as the dive starts */
+    var into=1, out=span(p,.095,.135), show1=into*(1-out);
+    shadeBottom.style.opacity=Math.max(show1*.95,.25*lift1).toFixed(3);
+    s1.style.opacity=show1.toFixed(3);
+    s1.style.transform='translate3d(0,'+((1-into)*24-out*36).toFixed(1)+'px,0)';
+    s1.style.visibility=show1<=0?'hidden':'visible';
+    /* 02: one line + its number per beat on the way down; earlier beats dim until all three have landed */
+    var in2=p>.14&&p<.39;
+    s2.classList.toggle('on',in2);
+    var beat=!in2?0:(p>.255?3:(p>.20?2:1)), all=p>.305;
+    for(var q=0;q<3;q++){
+      var shown=beat>q, dim=shown&&!all&&beat>q+1;
+      lines[q].classList.toggle('in',shown); lines[q].classList.toggle('dim',dim);
+      proofs[q].classList.toggle('in',shown); proofs[q].classList.toggle('dim',dim);
+    }
+    heroTags.classList.toggle('show',in2&&all);
+
+    /* 03: six boards come into view on the seabed, dark until the lamp reaches them; 04: the lamp settles on one */
+    var t3=span(p,.50,.72), t4=ease(span(p,.76,.90)), hold=span(p,.50,1);
+    s3.classList.toggle('on',p>.50&&p<.77);
+    var leftIn=ease(span(p,.13,.19))*(1-ease(span(p,.38,.44)));
+    var left3=ease(span(p,.50,.56))*(1-t4)*.7;
+    shadeLeft.style.opacity=Math.max(leftIn,left3).toFixed(3);
+    shadeStop.style.opacity=Math.max(t4,ease(span(p,.13,.19))*.5+lift2*.08).toFixed(3);   // darker as we go down: keeps the copy readable over the bright patches of the footage, and          // the seabed is dark before the lamp arrives
+    layerC.style.filter=t4>0?'blur('+(t4*5).toFixed(1)+'px)':'none';
+    quiet=t4;
+    lampOn=ease(span(p,.52,.62));
+    var lr=Math.max(W,H)*.30;
+    var bw=boardEls[0].offsetWidth;
+    var grid=gridAt(bw);
+    var fx=narrow?.5:.245, fy=narrow?.30:.565, fs=narrow?Math.min(1.25,(W-48)/bw):1.6;
+    if(narrow&&t4>0){                                           // phone: the chosen board sits in the gap between the top bar and the copy, never under it
+      var gapTop=76, gap=caseEl.getBoundingClientRect().top-18-gapTop;
+      fs=clamp(Math.min(fs,gap/(bw*.67)),.45,1.25); fy=(gapTop+Math.max(gap,bw*.67*fs)/2)/H;
+    }
+    for(var i=0;i<B.length;i++){
+      var b=B[i], el=boardEls[i], f=t4*wgt[i], df=t4*(1-wgt[i]);     // f: this board is the chosen one; df: it is one of the others
+      var local=ease(clamp((t3-b.d*.8)/(1-b.d*.8)*1.25,0,1));
+      var x=grid[i].x, y=grid[i].y, s=grid[i].s, ry=b.ry, rx=b.rx, rz=b.rz, z=b.z;
+      var riseY=(1-local)*H*(.55+.5*b.k) - hold*46*b.k;       // comes up from the deep, then keeps drifting
+      var blur=b.bl+(1-local)*9, op=b.op*clamp(local*1.6,0,1);
+      x=mix(x,fx*W,f); y=mix(y,fy*H,f); s=mix(s,fs,f); z=mix(z,40,f);
+      ry=mix(ry,narrow?6:17,f); rz=mix(rz,-1,f); rx=mix(rx,3,f);
+      riseY=riseY*(1-f)-df*70*b.k;
+      blur=blur*(1-f)+df*7; op=mix(op,1,f)*(1-df*(narrow?1:.72));
+      if(hover===i&&df>.3){blur*=.3;op=Math.min(1,op+.4)}       // the others wake up under the pointer
+      var dl=Math.sqrt((x-lx)*(x-lx)+(y+riseY-ly)*(y+riseY-ly)), lit=Math.max(f,ease(clamp(1-dl/lr,0,1))*lampOn);   // how much of the lamp falls on this board
+      var br=mix(.3,1,lit), sa=mix(.35,1,lit);
+      if(i===0) el.style.setProperty('--flag',(local>=.98?1-t4:0).toFixed(2));
+      el.style.setProperty('--cap',f.toFixed(2));
+      el.style.opacity=op.toFixed(3);
+      el.style.zIndex=f>.4?5:'';
+      el.classList.toggle('live',op>.22);
+      el.tabIndex=op>.22?0:-1;
+      el.style.filter=(blur>.15?'blur('+blur.toFixed(1)+'px) ':'')+(br<.995?'brightness('+br.toFixed(3)+') saturate('+sa.toFixed(3)+')':'')||'none';
+      el.style.transform='translate3d(calc('+(x-bw/2).toFixed(1)+'px + var(--mx)*-8px),calc('+(y-bw*.335+riseY).toFixed(1)+'px + var(--my)*-5px),'+z.toFixed(0)+'px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+s.toFixed(3)+')';
+      boardPos[i]={x:x,y:y+riseY,w:bw*s,h:bw*s*.67,on:op>.35&&f<.5};
+    }
+    st1.classList.toggle('in',p>.845);
+    st2.classList.toggle('in',p>.885);
+    st3.classList.toggle('in',p>.925);
+    picker.classList.toggle('in',p>.90);
+    picker.style.pointerEvents=p>.90?'auto':'none';
+
+    /* the lamp follows the pointer over the seabed, then settles on the chosen board */
+    var fp=boardPos[focus], onPtr=hasPointer&&!narrow;
+    tgx=onPtr?mix(px,fp.x,t4):fp.x; tgy=onPtr?mix(py,fp.y,t4):fp.y;
+    if(lx<-900||reduce.matches){lx=tgx;ly=tgy}
+    lamp.style.opacity=(lampOn*(1-t4*.35)).toFixed(3);
+    lamp.style.transform='translate3d('+lx.toFixed(1)+'px,'+ly.toFixed(1)+'px,0)';
+
+    /* dive log (top left) + gauge: rising from −1,000 m in the deep to 0 m at the surface */
+    var depth=1000-Math.round(60*span(p,.004,.10)+440*ease(span(p,.10,.40))+500*ease(span(p,.40,.56)));
+    marker.style.top=(depth/10).toFixed(2)+'%';
+    var isRead=body.classList.contains('is-read');
+    depthNow.textContent=isRead?'YinChe Hung':(depth?'−'+depth.toLocaleString('en-US')+' m':'0 m');
+    var place=(W<480&&p<.77)?'':p<.135?'The deep':p<.44?'Rising':p<.77?'Surface<span class="long"> · six projects</span>':('0'+(focus+1))+'<span class="long"> '+NAMES[focus]+'</span>';
+    if(where._v!==place){where._v=place; where.innerHTML=place}
+    dlog.classList.add('on');
+    dlog.style.setProperty('--glow',span(p,.10,.56).toFixed(2));
+    var tm=trackMax(), past=clamp((window.scrollY-tm)/(H*.5),0,1);
+    root.style.setProperty('--surf',(1-past).toFixed(3));
+    root.style.setProperty('--band',clamp((window.scrollY-tm-H*.35)/(H*.2),0,1).toFixed(3));
+    var cov=window.scrollY>tm+H*.9;
+    if(cov!==covered){covered=cov; if(cov) stop(); else start(); syncVideos()}
+    if(past>.5){                                               // the dive log names the section in view
+      var lab='';
+      for(var a=0;a<afterSecs.length;a++){ if(afterSecs[a].getBoundingClientRect().top<H*.45) lab=afterSecs[a].getAttribute('data-label') }
+      if(lab){ lab=lab.replace(/&/g,'&amp;').replace(/</g,'&lt;'); if(where._v!==lab){where._v=lab; where.innerHTML=lab} }
+    }
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY; scrollPush+=(y-lastY); lastY=y;
+    if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;applyScroll()})}
+  },{passive:true});
+  window.addEventListener('resize',function(){resize();applyScroll()});
+
+  /* ---------- 04: pick a project (click a board or a number) ---------- */
+  var chips=[];
+  var NAMES=boardEls.map(function(el){return el.querySelector('.bname').textContent});
+  function fillCase(i){
+    var c=CASES[i], m=$('cM'), n=$('cN');
+    $('cK').textContent=c.k;$('cH').textContent=c.h;$('cL1').textContent=c.l1;$('cT').textContent=c.t;$('cL2').textContent=c.l2;$('cW').textContent=c.w;
+    n.textContent=c.n||''; n.hidden=!c.n;
+    m.textContent=c.m+(c.go?' · ':'');
+    if(c.go){
+      var g=document.createElement(c.href?'a':'span'); g.textContent=c.go;
+      if(c.href){g.href=c.href; if(c.ext){g.target='_blank';g.rel='noopener'}}
+      m.appendChild(g);
+    }
+  }
+  fillCase(0);
+  var twFrom=wgt.slice(), twT0=0;
+  function tween(now){
+    var t=clamp((now-twT0)/720,0,1), e=1-Math.pow(1-t,3);      // time-based, so it lands on time even on a slow frame rate
+    for(var i=0;i<wgt.length;i++) wgt[i]=mix(twFrom[i],i===focus?1:0,e);
+    applyScroll();
+    if(t<1) requestAnimationFrame(tween);
+  }
+  function pick(i){
+    if(i!==focus){
+      focus=i;
+      chips.forEach(function(c,j){c.setAttribute('aria-pressed',String(j===i))});
+      caseEl.classList.add('swapping');
+      setTimeout(function(){fillCase(i);caseEl.classList.remove('swapping')},230);
+      where._v=null;
+      if(reduce.matches){for(var j=0;j<wgt.length;j++)wgt[j]=j===i?1:0;applyScroll()} else {twFrom=wgt.slice();twT0=performance.now();requestAnimationFrame(tween)}
+    }
+    var max=trackMax();
+    if(p<.93||window.scrollY>max+2) window.scrollTo({top:max*.965,behavior:reduce.matches?'auto':'smooth'});   // from 03, go to the case
+  }
+  boardEls.forEach(function(el,i){
+    var nm=el.querySelector('.bname').textContent;
+    el.setAttribute('role','button'); el.setAttribute('aria-label','Open project '+('0'+(i+1))+': '+nm);
+    el.addEventListener('click',function(){pick(i)});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}});
+    el.addEventListener('pointerenter',function(){hover=i;applyScroll()});
+    el.addEventListener('pointerleave',function(){if(hover===i){hover=-1;applyScroll()}});
+    var c=document.createElement('button'); c.type='button'; c.textContent='0'+(i+1);
+    c.setAttribute('aria-pressed',String(i===0)); c.setAttribute('aria-label','Project 0'+(i+1)+': '+nm);
+    c.addEventListener('click',function(){pick(i)});
+    picker.appendChild(c); chips.push(c);
+  });
+
+
+  /* ---------- after the projects: homepage sections ---------- */
+  var CASE_IDX={'#case-dashboards':0,'#case-ezonz':1,'#case-scheduling':2,'#case-movematrix':3,'#case-event':4,'#case-football':5};
+  [].forEach.call(document.querySelectorAll('.after a[href^="#"]'),function(a){
+    var h=a.getAttribute('href');
+    if(h in CASE_IDX) a.addEventListener('click',function(e){e.preventDefault();pick(CASE_IDX[h])});      // proof links open that project on the seabed
+    else if(h==='#top') a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'})});
+  });
+
+  /* ---------- Dive ↔ Read ---------- */
+  var btnDive=$('btnDive'), btnRead=$('btnRead'), read=$('read');
+  function setMode(isRead){
+    body.classList.toggle('is-read',isRead);
+    btnDive.setAttribute('aria-pressed',String(!isRead));
+    btnRead.setAttribute('aria-pressed',String(isRead));
+    read.setAttribute('aria-hidden',String(!isRead));
+    body.style.overflow=isRead?'hidden':'';
+    if(isRead) stop(); else start();
+    syncVideos(); applyScroll();
+  }
+  btnDive.addEventListener('click',function(){setMode(false)});
+  [].forEach.call(document.querySelectorAll('.row-go'),function(b){                   // read mode: a project opens it in the rise view
+    b.addEventListener('click',function(){setMode(false); pick(Number(b.getAttribute('data-i')))});
+  });
+  btnRead.addEventListener('click',function(){setMode(true)});
+  $('heroRead').addEventListener('click',function(){setMode(true)});
+  $('lang').addEventListener('click',function(){this.href=this.getAttribute('data-to')+'?p='+p.toFixed(3)});       // the other language opens at the same depth
+  dlog.addEventListener('click',function(){                                     // the dive log: back to the surface
+    if(body.classList.contains('is-read')) setMode(false);
+    window.scrollTo({top:0,behavior:reduce.matches?'auto':'smooth'});
+  });
+  $('heroWork').addEventListener('click',function(){
+    var max=trackMax();
+    window.scrollTo({top:max*.62,behavior:reduce.matches?'auto':'smooth'});      // 03: the six boards
+  });
+
+  /* ---------- canvas: bubbles along both edges, trails under boards, drifting particles ---------- */
+  var cv=$('fx'), ctx=cv.getContext('2d'), dpr=1;
+  var bubbles=[], motes=[], running=false, raf=0, last=0;
+  var mx=0,my=0,tx=0,ty=0;
+  var rnd=function(a,b){return a+Math.random()*(b-a)};
+  var baseCount=function(){return W<720?18:44};
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2); W=window.innerWidth; H=window.innerHeight;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function newBubble(fromBottom,x,y){
+    var small=Math.random()<.72, r=small?rnd(1.2,4.5):rnd(5,13);
+    var left=Math.random()<.5, band=Math.min(W*.13,190);
+    var bx=(x!=null)?x:(left?rnd(-6,band):W-rnd(-6,band));
+    return {x:bx,y:(y!=null)?y:(fromBottom?H+rnd(10,120):rnd(0,H)),r:r,
+      v:rnd(26,44)+r*7,amp:rnd(3,11)+r*.6,ph:rnd(0,6.28),w:rnd(.8,1.8),
+      a:r>8?rnd(.18,.32):rnd(.35,.7),burst:x!=null,vx:x!=null?rnd(-26,26):0};
+  }
+  function newMote(){return {x:rnd(0,W),y:rnd(0,H),r:rnd(.4,1.7),a:rnd(.12,.5),vx:rnd(-5,5),vy:rnd(-7,3),z:rnd(.3,1)}}
+  function seed(){
+    var n=baseCount(), m=W<720?36:80;
+    bubbles=[]; motes=[];
+    for(var i=0;i<n;i++) bubbles.push(newBubble(false));
+    for(var j=0;j<m;j++) motes.push(newMote());
+  }
+  function drawBubble(b,ox){
+    var x=b.x+Math.sin(b.ph)*b.amp+ox, y=b.y, r=b.r;
+    var g=ctx.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);
+    g.addColorStop(0,'rgba(255,255,255,'+(b.a*.10)+')');
+    g.addColorStop(.72,'rgba(207,241,238,'+(b.a*.06)+')');
+    g.addColorStop(1,'rgba(207,241,238,'+(b.a*.55)+')');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
+    ctx.strokeStyle='rgba(235,250,250,'+(b.a*.8)+')'; ctx.lineWidth=r>8?1.4:.8; ctx.stroke();
+    if(r>2.2){ctx.fillStyle='rgba(255,255,255,'+(b.a*.9)+')';ctx.beginPath();ctx.ellipse(x-r*.38,y-r*.42,r*.2,r*.11,-.7,0,6.2832);ctx.fill()}
+  }
+  function frame(t){
+    if(!running) return;
+    var dt=Math.min(.05,(t-last)/1000||0); last=t;
+    mx+=(tx-mx)*.06; my+=(ty-my)*.06;
+    root.style.setProperty('--mx',mx.toFixed(3)); root.style.setProperty('--my',my.toFixed(3));
+    var push=scrollPush; scrollPush=0;                // scrolling = rising: things slide down past the lens
+    if(p>.5&&(ptrMoved||Math.abs(tgx-lx)>.4||Math.abs(tgy-ly)>.4)){ptrMoved=false; lx+=(tgx-lx)*.14; ly+=(tgy-ly)*.14; applyScroll()}   // the lamp trails the pointer
+    ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=1-quiet*.45;                      // 04: bubbles thin out behind the copy
+    for(var j=0;j<motes.length;j++){
+      var m=motes[j];
+      m.x+=m.vx*dt; m.y+=m.vy*dt+push*.22*m.z;
+      if(m.y<-4){m.y=H+4;m.x=rnd(0,W)} if(m.y>H+4){m.y=-4;m.x=rnd(0,W)}
+      if(m.x<-4)m.x=W+4; if(m.x>W+4)m.x=-4;
+      ctx.fillStyle='rgba(207,241,238,'+m.a+')';
+      ctx.beginPath(); ctx.arc(m.x+mx*-14*m.z,m.y+my*-10*m.z,m.r,0,6.2832); ctx.fill();
+    }
+    for(var i=bubbles.length-1;i>=0;i--){
+      var b=bubbles[i];
+      b.ph+=b.w*dt; b.y-=b.v*dt; b.y+=push*.35; b.x+=b.vx*dt; b.vx*=.97;
+      if(b.y<-b.r-20){ if(b.burst||bubbles.length>baseCount()) bubbles.splice(i,1); else bubbles[i]=newBubble(true); continue }
+      if(b.y>H+160){ if(b.burst){bubbles.splice(i,1);continue} b.y=H+rnd(10,80) }
+      drawBubble(b,mx*-(8+b.r*2.2));
+    }
+    ctx.globalAlpha=1;
+    if(Math.abs(push)>26&&bubbles.length<120){           // fast scroll shakes loose a few more
+      var k=Math.min(4,Math.floor(Math.abs(push)/26));
+      while(k--) bubbles.push(newBubble(true));
+    }
+    if(p>.5&&bubbles.length<130&&Math.random()<.22){     // a thin trail under each board
+      var bp=boardPos[Math.floor(Math.random()*boardPos.length)];
+      if(bp&&bp.on&&bp.y<H+40){
+        var tb=newBubble(false,bp.x+rnd(-bp.w*.3,bp.w*.3),bp.y+bp.h*.5+rnd(4,26));
+        tb.r=rnd(1,4.2)*Math.max(.6,bp.w/340); tb.vx=rnd(-6,6); tb.v=rnd(22,46); tb.a=rnd(.3,.6); bubbles.push(tb);
+      }
+    }
+    raf=requestAnimationFrame(frame);
+  }
+  function start(){
+    if(running||covered||reduce.matches||document.hidden||body.classList.contains('is-read')) return;
+    running=true; last=performance.now(); raf=requestAnimationFrame(frame);
+  }
+  function stop(){running=false; cancelAnimationFrame(raf)}
+  document.addEventListener('visibilitychange',function(){document.hidden?stop():start(); syncVideos()});
+  window.addEventListener('pointermove',function(e){tx=(e.clientX/W-.5)*2;ty=(e.clientY/H-.5)*2;
+    if(e.pointerType==='mouse'){px=e.clientX;py=e.clientY;hasPointer=true;ptrMoved=true}},{passive:true});
+  window.addEventListener('pointerdown',function(e){
+    if(!running||e.target.closest('.toggle,.picker,.dlog,.down,.cta')) return;
+    for(var i=0;i<12;i++){var b=newBubble(false,e.clientX+rnd(-10,10),e.clientY+rnd(-8,8));b.r=rnd(1.2,6);b.v=rnd(40,120);b.a=rnd(.4,.75);bubbles.push(b)}
+  },{passive:true});
+
+  /* ---------- go ---------- */
+  if('scrollRestoration' in history) history.scrollRestoration='manual';   // a refresh always opens at the start, not where the last visit stopped
+  resize(); seed(); applyScroll();
+  var jump=/[?&]p=([\d.]+)/.exec(location.search);                              // review aid: index-rise.html?p=0.6 opens at that point of the dive
+  if(jump){root.style.scrollBehavior='auto'; window.scrollTo(0,trackMax()*clamp(Number(jump[1]),0,1)); applyScroll()}
+  if(reduce.matches) setMode(true); else start();
+})();
+</script>
+</body>
+</html>
