@@ -46,6 +46,8 @@
   .brand{display:flex;flex-direction:column;line-height:1.15}
   .brand .nm{font-weight:700;font-size:15px}
   .brand .rl{font-size:9px;letter-spacing:.16em;color:var(--muted);font-family:var(--mono)}
+  .brand .nm span{display:inline-block}
+  .exp-row p + p{margin-top:6px}
   nav{display:flex;gap:28px}
   nav a{font-size:14px;opacity:.7;transition:opacity .2s}
   nav a:hover{opacity:1}
@@ -247,6 +249,11 @@
   @media (max-width:460px){
     .earlier{grid-template-columns:1fr}
     nav a.hide-sm{display:none}
+    .brand{min-width:0}
+    .brand .nm{font-size:12px;line-height:1.3}
+    nav{flex-shrink:0;gap:14px}
+    nav a{white-space:nowrap}
+    .brand .rl{display:none}
     .btn{padding:14px 20px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -266,13 +273,13 @@
   <header id="top">
     <div class="wrap">
       <a href="#hero" class="brand">
-        <span class="nm">YinChe Hung</span>
+        <span class="nm"><span>Projects lie in the deep.</span> <span>I dig until they shine.</span></span>
         <span class="rl">UI/UX DESIGNER</span>
       </a>
       <nav aria-label="Primary">
         <a href="#work">Work</a>
         <a href="#ai" class="hide-sm">AI</a>
-        <a href="#experience">Experience</a>
+        <a href="#experience" class="hide-sm">Experience</a>
         <a href="#contact">Contact</a>
         <a href="zh/index.html" lang="zh-Hant" hreflang="zh-Hant" class="lang">中文</a>
       </nav>
@@ -606,12 +613,12 @@
       <div class="exp">
         <div class="exp-row">
           <span class="yr">2025.04 – now</span>
-          <div><h3>National Sports Science Center (TISS)</h3><p>Research Assistant — UI/UX design and front-end / full-stack development for national-team systems</p></div>
+          <div><h3>National Sports Science Center (TISS)</h3><p>Research Assistant — UI/UX design and front-end / full-stack development for national-team systems</p><p>Cross-disciplinary work with sports scientists, coaches and athletes; sole owner of UI/UX design and front-end development.</p></div>
           <span class="tag">UI/UX · FRONT END</span>
         </div>
         <div class="exp-row">
           <span class="yr">2022.04 – 2025.04</span>
-          <div><h3>InfoChamp Systems (CSC group)</h3><p>Design Engineer — manufacturing dashboards, carbon management, scheduling, design systems; trainer and carbon-inventory consultant</p></div>
+          <div><h3>InfoChamp Systems (CSC group)</h3><p>Design Engineer — manufacturing dashboards, carbon management, scheduling, design systems; trainer and carbon-inventory consultant</p><p>Worked with front-end and back-end engineers to build internal systems, and served as PM on the dashboards project.</p></div>
           <span class="tag">SYSTEM DESIGN</span>
         </div>
         <div class="exp-row">
@@ -621,7 +628,7 @@
         </div>
         <div class="exp-row">
           <span class="yr">2017.04 – 2018.06</span>
-          <div><h3>Global Fiberoptics Inc.</h3><p>Industrial Designer</p></div>
+          <div><h3>Global Fiberoptics Inc.</h3><p>Industrial Designer</p><p>Worked with optical, mechanical, electrical and thermal engineering teams on product and interface design.</p></div>
           <span class="tag">INDUSTRIAL DESIGN</span>
         </div>
       </div>
@@ -686,6 +693,33 @@ document.querySelectorAll('.feat .card').forEach(function(c){
   c.addEventListener('pointerenter',lock); c.addEventListener('focus',lock);
   c.addEventListener('pointerleave',free); c.addEventListener('blur',free);
 });
+</script>
+<script>
+/* Language switch keeps your place: carry the current section and how far into it you are, then restore it on the other page */
+(function(){
+  var secs = document.querySelectorAll('main section[id], footer[id]');
+  var lang = document.querySelector('nav a.lang');
+  if (lang) lang.addEventListener('click', function(e){
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || window.scrollY < 8) return;
+    var cur = null, r;
+    for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top <= 80) cur = secs[i]; }
+    if (!cur) return;
+    r = cur.getBoundingClientRect();
+    e.preventDefault();
+    location.href = lang.getAttribute('href') + '?at=' + cur.id + ':' + Math.max(0, (80 - r.top) / r.height).toFixed(4);
+  });
+  var m = /[?&]at=([\w-]+):([\d.]+)/.exec(location.search);
+  if (!m) return;
+  var el = document.getElementById(m[1]);
+  function restore(){
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    window.scrollTo({top: window.scrollY + r.top - 80 + r.height * Number(m[2]), behavior: 'instant'});
+  }
+  restore();
+  window.addEventListener('load', restore);
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch (err) {}
+})();
 </script>
 </body>
 </html>
