@@ -29,6 +29,15 @@
   .am-coupon-row{background:#fff}
   .am-coupon-row.selected{background:#F4F6FE}
   .am-coupon-row:hover{background:#F8F9FD !important}
+
+  /* narrower than 1024px (the width its header needs): the desktop prototype keeps its width and slides sideways inside its own box;
+     the page itself never scrolls sideways, and the language / back buttons sit in a strip at the top left */
+  @media (max-width:1023px){
+    body{padding-top:60px}
+    .am-top{top:12px;left:12px;right:auto;bottom:auto}
+    .am-proto-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .am-proto{min-width:1024px;min-height:calc(100vh - 60px)!important}
+  }
 </style>
 </head>
 <body>
@@ -38,9 +47,11 @@
   <a href="../../index.html#work" class="am-back">← All work</a>
 </div>
 
-<div style="min-height:100vh; display:flex; flex-direction:column;">
+<div class="am-proto-scroll">
+<div class="am-proto" style="min-height:100vh; display:flex; flex-direction:column;">
   <div id="headerRoot"></div>
   <div id="mainRoot"></div>
+</div>
 </div>
 
 <div id="toastRoot"></div>
