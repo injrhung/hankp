@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeleCAN — 智慧公共垃圾桶與清運平台 · 洪胤哲</title>
+<meta name="description" content="TeleCAN：2019 年的團隊專案。用影像辨識判斷回收是否正確的智慧公共垃圾桶，加上管理人員的網頁後台與清潔人員的手機 App。跨界超越競賽前 20 強。">
+<link rel="alternate" hreflang="en" href="../../../works/telecan/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/case.css">
+<style>
+/* Page-only styles. Variables come from assets/case.css. */
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,'Noto Sans TC',monospace}
+body{font-family:'Noto Sans TC',system-ui,sans-serif}
+h1,h2,h3,p,li,dd,figcaption{text-wrap:pretty}
+.top-r{display:flex;align-items:center;gap:10px}
+.top-r .lang{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.meta.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---------- figures: pages from the 2019 portfolio, each opens full size ---------- */
+.shot{margin:28px 0 0}
+.shot:first-child{margin-top:0}
+.shot a{display:block;border-radius:12px}
+.shot img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cover{margin:36px 0 0}
+.cover img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.shots-note{margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+@media (max-width:860px){
+  .meta.three{grid-template-columns:1fr}
+  .meta.three div{border-right:0;border-top:1px solid var(--line)}
+  .meta.three div:first-child{border-top:0}
+}
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="brand">
+        <span class="nm">洪胤哲</span>
+        <span class="rl">UI/UX 設計師</span>
+      </a>
+      <div class="top-r">
+        <a href="../../../works/telecan/index.html" lang="en" hreflang="en" class="lang">EN</a>
+        <a href="../../index.html#earlier" class="back">← 全部作品</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <div class="eyebrow"><span>早期作品</span><span class="pill">2019</span></div>
+        <h1>TeleCAN — 智慧公共垃圾桶與清運平台</h1>
+        <p class="lede">Recycle accurately and monitor entirely. 垃圾桶判斷回收是否正確；平台告訴清潔人員哪些垃圾桶滿了、該走哪條路線。</p>
+        <dl class="meta three">
+          <div><dt>專案</dt><dd>2019 年創業學程的團隊專案，三人團隊。</dd></div>
+          <div><dt>競賽</dt><dd>2019 TRANS-ACTION 跨界超越競賽前 20 強。</dd></div>
+          <div><dt>範圍</dt><dd>垃圾桶硬體、管理人員的網頁後台、清潔人員的手機 App。</dd></div>
+        </dl>
+        <figure class="cover">
+          <img src="../../../assets/shots/telecan/mockup.jpg" alt="TeleCAN 的兩個介面：桌機螢幕上是管理人員的網頁後台，顯示緊急垃圾桶與垃圾量圖表；手機上是清潔人員的 App，在地圖上顯示垃圾桶" width="1312" height="887">
+        </figure>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">01</span><h2>概念</h2></div>
+        <div>
+          <div class="prose">
+            <p>智慧公共垃圾桶加上清運平台。透過人工智慧與影像辨識判斷回收是否正確，正確掃描即可獲得附近商家的優惠，提高回收意願、減少廢棄物。</p>
+            <p>對清潔人員，垃圾桶遠端回報垃圾量，透過資料分析運算最佳清運路線，減少工作負荷。</p>
+          </div>
+          <figure class="shot">
+            <a href="../../../assets/shots/telecan/p33.jpg" aria-label="開啟原尺寸圖片：概念">
+              <img src="../../../assets/shots/telecan/p33.jpg" alt="TeleCAN 標誌與概念：兩個智慧垃圾桶（一般垃圾與回收）、0 到 100% 的垃圾量刻度，以及串連各垃圾桶的清運路線地圖" loading="lazy" width="2000" height="1414">
+            </a>
+            <figcaption>圖上的「Trash Data 90%」是概念示意，不是實測結果。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">02</span><h2>從訪談到設計概念</h2></div>
+        <div>
+          <div class="prose">
+            <p>我們先觀察公共垃圾桶的環境與現況：活動後被垃圾淹沒的垃圾桶，以及超過負載量的垃圾桶。接著訪談掃地班長與隊員、清運人員、清潔隊隊長和台南市民。三個訪談結果：</p>
+            <ul>
+              <li>某些活動或地點造成垃圾量暴增。</li>
+              <li>無法即時掌握垃圾量，須時常巡邏，造成人力負擔。</li>
+              <li>垃圾桶不能有效分類，造成廢棄物增加。</li>
+            </ul>
+            <p>設計分成三個部分：垃圾桶硬體、電腦版網頁和手機版 App，滿足不同的使用者需求。</p>
+          </div>
+          <figure class="shot">
+            <a href="../../../assets/shots/telecan/p35.jpg" aria-label="開啟原尺寸圖片：訪談與設計概念">
+              <img src="../../../assets/shots/telecan/p35.jpg" alt="依主題分組的訪談便利貼、三個訪談結果、產品目標，以及設計三個部分與各自使用者的示意圖" loading="lazy" width="2000" height="1414">
+            </a>
+            <figcaption>訪談紀錄、訪談結果、產品目標與設計的三個部分。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">03</span><h2>裝置功能</h2></div>
+        <div>
+          <div class="prose">
+            <ul>
+              <li><b>太陽能板</b>：儲存電力。</li>
+              <li><b>紅外線感測</b>：偵測桶內垃圾量。</li>
+              <li><b>紅外線感測＋相機</b>：感測後啟動相機，進行影像辨識。</li>
+              <li><b>旋轉軸</b>：更換垃圾袋。</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <a href="../../../assets/shots/telecan/p42.jpg" aria-label="開啟原尺寸圖片：裝置功能">
+              <img src="../../../assets/shots/telecan/p42.jpg" alt="垃圾桶渲染圖與各部位標示：太陽能板、紅外線感測、相機與旋轉軸" loading="lazy" width="2000" height="1414">
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">04</span><h2>使用情境</h2></div>
+        <div>
+          <div class="prose">
+            <p>使用者把物品拿到垃圾桶前，由影像辨識與運算判斷。</p>
+            <ul>
+              <li><b>分類正確</b>：掃描螢幕上的 QR code 賺取點數。</li>
+              <li><b>分類錯誤</b>：發出聲音和表情，警告使用者。</li>
+            </ul>
+            <p>整個系統的兩個目標：Monitor Entirely、Recycle Accurately。</p>
+          </div>
+          <figure class="shot">
+            <a href="../../../assets/shots/telecan/p41.jpg" aria-label="開啟原尺寸圖片：使用情境">
+              <img src="../../../assets/shots/telecan/p41.jpg" alt="使用情境流程：把物品拿到垃圾桶前進行辨識；分類正確會出現可賺取點數的 QR code，分類錯誤則發出警告聲並顯示表情" loading="lazy" width="2000" height="1414">
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>管理人員網頁版</h2></div>
+        <div>
+          <div class="prose">
+            <h3>首頁</h3>
+            <ul>
+              <li>須立即處理的垃圾桶。</li>
+              <li>垃圾量統計：總量、垃圾量、回收量。</li>
+              <li>回收正確率：紀錄與區域正確率排名。</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <a href="../../../assets/shots/telecan/p36.jpg" aria-label="開啟原尺寸圖片：筆電上的網頁後台">
+              <img src="../../../assets/shots/telecan/p36.jpg" alt="筆電上的管理人員網頁後台" loading="lazy" width="2000" height="1414">
+            </a>
+          </figure>
+          <figure class="shot">
+            <a href="../../../assets/shots/telecan/p37.jpg" aria-label="開啟原尺寸圖片：網頁後台首頁與標註">
+              <img src="../../../assets/shots/telecan/p37.jpg" alt="後台首頁與各區塊標註：緊急垃圾桶、垃圾量統計、回收正確率與區域排名" loading="lazy" width="2000" height="1414">
+            </a>
+            <figcaption>首頁與各區塊的標註。</figcaption>
+          </figure>
+          <div class="prose" style="margin-top:36px">
+            <h3>管理頁</h3>
+            <ul>
+              <li><b>人員管理</b>：每位清潔人員的平均每日工作量與每日清運工作。</li>
+              <li><b>區域管理</b>：各區的回收正確率、垃圾桶排名與區域內垃圾桶。</li>
+              <li><b>垃圾桶管理</b>：所有垃圾桶的列表。</li>
+              <li><b>垃圾桶詳情</b>：單一垃圾桶的回收正確率與垃圾量變化。</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <a href="../../../assets/shots/telecan/p39.jpg" aria-label="開啟原尺寸圖片：管理頁">
+              <img src="../../../assets/shots/telecan/p39.jpg" alt="四個後台頁面：人員管理、區域管理、垃圾桶管理與垃圾桶詳情" loading="lazy" width="2000" height="1414">
+            </a>
+            <figcaption>人員、區域、垃圾桶管理與單一垃圾桶詳情。畫面上的姓名與數字都是範例資料。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>清潔人員手機版</h2></div>
+        <div>
+          <div class="prose">
+            <ul>
+              <li><b>所有負責垃圾桶</b>：地圖顯示每個負責的垃圾桶，並統計各垃圾量級距的數量。</li>
+              <li><b>本日清運路線</b>：以地圖與列表顯示規劃好的路線，含清運量統計與垃圾桶狀況。</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <a href="../../../assets/shots/telecan/p38.jpg" aria-label="開啟原尺寸圖片：三支手機上的 App">
+              <img src="../../../assets/shots/telecan/p38.jpg" alt="三支手機分別顯示 App 啟動畫面、負責垃圾桶地圖與本日清運路線" loading="lazy" width="2000" height="1414">
+            </a>
+          </figure>
+          <figure class="shot">
+            <a href="../../../assets/shots/telecan/p40.jpg" aria-label="開啟原尺寸圖片：App 畫面">
+              <img src="../../../assets/shots/telecan/p40.jpg" alt="所有負責垃圾桶與本日清運路線的 App 畫面，含地圖與列表" loading="lazy" width="2000" height="1414">
+            </a>
+          </figure>
+          <p class="shots-note">圖片取自我 2019 年的作品集。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <div><small>返回</small><a href="../../index.html#earlier">← 全部早期作品</a></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span>© 洪胤哲</span><a href="mailto:injrhung@gmail.com">injrhung@gmail.com</a></div>
+  </footer>
+
+</body>
+</html>
