@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AQU+ 智慧海水魚缸監控系統｜案例研究</title>
-<meta name="description" content="AQU+ — 硬體裝置＋Web 監控後台的 UI/UX 專題，涵蓋研究、資訊架構、Wireframe 到高保真設計與互動 Demo。">
+<title>AQU+ Smart Saltwater Aquarium Monitoring · YinChe Hung</title>
+<meta name="description" content="AQU+ — a UI/UX project for a hardware device plus a web monitoring console, from research and information architecture through wireframes to high-fidelity design and an interactive demo.">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="zh-Hant" href="../../zh/works/aqu-portfolio/index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -17,6 +19,7 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
 
 .aqu-back{position:fixed;top:20px;left:20px;z-index:50;display:inline-flex;align-items:center;gap:6px;background:rgba(11,35,64,.55);backdrop-filter:blur(6px);color:#DCE9F2;font-size:13px;font-weight:500;padding:9px 16px 9px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.12);text-decoration:none;}
 .aqu-back:hover{background:rgba(11,35,64,.8);color:#2AC3B8;text-decoration:none;}
+.aqu-top{position:fixed;top:20px;left:20px;z-index:50;display:flex;align-items:center;gap:8px}.aqu-top .aqu-back{position:static}.aqu-top .aqu-lang{font-weight:700;padding:9px 14px}
 
 .aqu-btn-primary{background:#2AC3B8;color:#06222B;border:none;border-radius:10px;padding:16px 34px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:1px;}
 .aqu-btn-primary:hover{background:#5FDCD2;}
@@ -42,7 +45,10 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
 </head>
 <body>
 
-<a href="../../index.html#work" class="aqu-back">← 作品集</a>
+<div class="aqu-top">
+  <a href="../../index.html#work" class="aqu-back">← All work</a>
+  <a href="../../zh/works/aqu-portfolio/index.html" lang="zh-Hant" hreflang="zh-Hant" class="aqu-back aqu-lang">中文</a>
+</div>
 
 <!-- ============ 1. HERO ============ -->
 <section id="hero" style="position:relative;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#071626 0%,#0B2340 70%,#0D2A4A 100%);overflow:hidden;padding:80px 24px;">
@@ -55,38 +61,38 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
     </svg>
   </div>
   <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px;max-width:760px;">
-    <div style="font-size:13px;letter-spacing:4px;color:#5FA8C9;font-weight:500;">2017–2018 · 美商大地光纖 · 硬體裝置 ＋ WEB 監控後台</div>
+    <div style="font-size:13px;letter-spacing:3px;color:#5FA8C9;font-weight:500;">2017–2018 · GLOBAL FIBEROPTICS · HARDWARE DEVICE + WEB MONITORING CONSOLE</div>
     <div style="font-size:84px;font-weight:700;letter-spacing:2px;color:#FFFFFF;line-height:1;">AQU<span style="color:#2AC3B8;">+</span></div>
-    <div style="font-size:26px;color:#DCE9F2;font-weight:500;letter-spacing:1px;line-height:1.6;">智慧海水魚缸監控系統<br><span style="font-size:17px;color:#8FB3C9;font-weight:400;">讓每一缸海水，都在你的掌握之中——即時水質、影像與警報，一個後台搞定。</span></div>
+    <div style="font-size:26px;color:#DCE9F2;font-weight:500;letter-spacing:1px;line-height:1.6;">Smart saltwater aquarium monitoring system<br><span style="font-size:17px;color:#8FB3C9;font-weight:400;">Every tank of saltwater, always within your reach — live water quality, video and alerts, all in one console.</span></div>
     <div style="display:flex;gap:16px;margin-top:8px;">
-      <button id="btnGoDemo" class="aqu-btn-primary">體驗介面 Demo</button>
-      <button id="btnGoProcess" class="aqu-btn-secondary">設計流程</button>
+      <button id="btnGoDemo" class="aqu-btn-primary">Try the interface demo</button>
+      <button id="btnGoProcess" class="aqu-btn-secondary">Design process</button>
     </div>
   </div>
 </section>
 
-<!-- ============ 2. 設計流程 ============ -->
+<!-- ============ 2. Design process ============ -->
 <section id="process" style="background:#F4F6F8;padding:96px 24px 80px;">
   <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:88px;">
 
-    <!-- 01 研究與痛點 -->
+    <!-- 01 Research and pain points -->
     <div style="display:flex;flex-direction:column;gap:28px;">
-      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">01</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">研究與痛點</h2></div>
+      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">01</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">Research and pain points</h2></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
         <div style="background:#FFFFFF;border-radius:14px;padding:28px;box-shadow:0 1px 4px rgba(11,35,64,.06);display:flex;flex-direction:column;gap:12px;">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2AC3B8" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v6"></path><circle cx="12" cy="14" r="7"></circle><path d="M12 11v3l2 2"></path></svg>
-          <div style="font-size:17px;font-weight:700;color:#0B2340;">水質變化快、容錯低</div>
-          <div style="font-size:14px;color:#54677A;line-height:1.8;">海水缸生態脆弱，水溫、pH、鹽度在數小時內劇烈變化就可能造成生物死亡，人工量測跟不上變化速度。</div>
+          <div style="font-size:17px;font-weight:700;color:#0B2340;">Water quality changes fast, with little margin for error</div>
+          <div style="font-size:14px;color:#54677A;line-height:1.8;">A saltwater tank is a fragile ecosystem. A sharp swing in temperature, pH or salinity within a few hours can kill livestock, and manual testing cannot keep up.</div>
         </div>
         <div style="background:#FFFFFF;border-radius:14px;padding:28px;box-shadow:0 1px 4px rgba(11,35,64,.06);display:flex;flex-direction:column;gap:12px;">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2AC3B8" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="3"></rect><path d="M9 18h6"></path></svg>
-          <div style="font-size:17px;font-weight:700;color:#0B2340;">外出無法掌握缸況</div>
-          <div style="font-size:14px;color:#54677A;line-height:1.8;">出差或旅行時完全看不到缸內狀態，只能拜託親友「看一眼」，等發現異常往往為時已晚。</div>
+          <div style="font-size:17px;font-weight:700;color:#0B2340;">No way to check the tank while away</div>
+          <div style="font-size:14px;color:#54677A;line-height:1.8;">On a business trip or a holiday the tank is completely out of sight. The only option is asking family or friends to “take a look”, and by the time a problem is noticed it is often too late.</div>
         </div>
         <div style="background:#FFFFFF;border-radius:14px;padding:28px;box-shadow:0 1px 4px rgba(11,35,64,.06);display:flex;flex-direction:column;gap:12px;">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2AC3B8" stroke-width="1.6" stroke-linecap="round"><path d="M8 3h8l3 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7z"></path><path d="M9 11h6M9 15h6"></path></svg>
-          <div style="font-size:17px;font-weight:700;color:#0B2340;">人工紀錄繁瑣易漏</div>
-          <div style="font-size:14px;color:#54677A;line-height:1.8;">玩家多以紙本或試算表記錄水質，格式不一、常常忘記，長期趨勢難以回顧與比對。</div>
+          <div style="font-size:17px;font-weight:700;color:#0B2340;">Manual logging is tedious and easy to miss</div>
+          <div style="font-size:14px;color:#54677A;line-height:1.8;">Most hobbyists log water quality on paper or in spreadsheets. Formats vary and entries get forgotten, so long-term trends are hard to review and compare.</div>
         </div>
       </div>
     </div>
@@ -96,52 +102,52 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
       <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">02</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">Persona</h2></div>
       <div style="background:#FFFFFF;border-radius:16px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:36px;display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:start;">
         <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
-          <div style="width:110px;height:110px;border-radius:50%;background:repeating-linear-gradient(45deg,#E3EDF3,#E3EDF3 6px,#D3E2EB 6px,#D3E2EB 12px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:11px;color:#7A94A8;">人物照片</div>
-          <div><div style="font-size:20px;font-weight:700;color:#0B2340;">阿凱・32 歲</div><div style="font-size:13px;color:#54677A;margin-top:4px;">軟體工程師｜海水缸資歷 3 年</div></div>
-          <div style="font-size:13px;color:#2AC3B8;background:rgba(42,195,184,.1);border-radius:20px;padding:6px 14px;">「我不怕花錢養缸，我怕的是回家看到白化。」</div>
+          <div style="width:110px;height:110px;border-radius:50%;background:repeating-linear-gradient(45deg,#E3EDF3,#E3EDF3 6px,#D3E2EB 6px,#D3E2EB 12px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:11px;color:#7A94A8;">Persona photo</div>
+          <div><div style="font-size:20px;font-weight:700;color:#0B2340;">A-Kai · 32</div><div style="font-size:13px;color:#54677A;margin-top:4px;">Software engineer | 3 years keeping saltwater tanks</div></div>
+          <div style="font-size:13px;color:#2AC3B8;background:rgba(42,195,184,.1);border-radius:20px;padding:6px 14px;">“I don’t mind spending money on the tank. What I’m afraid of is coming home to bleaching.”</div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <div style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:1px;">目標 GOALS</div>
-            <div style="font-size:14px;color:#37475A;line-height:2;">・隨時掌握水質數據與缸內即時影像<br>・異常第一時間收到警報並知道嚴重程度<br>・餵食與紀錄自動化，減少日常瑣事</div>
+            <div style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:1px;">GOALS</div>
+            <div style="font-size:14px;color:#37475A;line-height:2;">· See water-quality data and live video of the tank at any time<br>· Get an alert the moment something is wrong, and know how serious it is<br>· Automate feeding and logging to cut daily chores</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <div style="font-size:14px;font-weight:700;color:#E45B5B;letter-spacing:1px;">痛點 PAINS</div>
-            <div style="font-size:14px;color:#37475A;line-height:2;">・出差 3 天曾因加溫棒故障損失整缸珊瑚<br>・試紙量測步驟多，平日下班沒力氣做<br>・現有設備 App 各自為政，資料無法整合</div>
+            <div style="font-size:14px;font-weight:700;color:#E45B5B;letter-spacing:1px;">PAINS</div>
+            <div style="font-size:14px;color:#37475A;line-height:2;">· Once lost a whole tank of coral to a heater failure during a 3-day business trip<br>· Test strips take many steps — no energy for them after work on weekdays<br>· Each device has its own app, so the data cannot be combined</div>
           </div>
           <div style="grid-column:1/-1;display:flex;flex-direction:column;gap:10px;border-top:1px solid #EDF2F6;padding-top:20px;">
-            <div style="font-size:14px;font-weight:700;color:#54677A;letter-spacing:1px;">使用情境 SCENARIO</div>
-            <div style="font-size:14px;color:#37475A;line-height:1.9;">平日通勤時打開後台快速掃一眼四項水質；週末檢視週趨勢決定是否換水；出差時依賴警報推播與即時影像確認缸況。</div>
+            <div style="font-size:14px;font-weight:700;color:#54677A;letter-spacing:1px;">SCENARIO</div>
+            <div style="font-size:14px;color:#37475A;line-height:1.9;">On the weekday commute, opens the console for a quick look at the four water readings. On weekends, reviews the weekly trend to decide whether to change the water. On business trips, relies on push alerts and live video to check the tank.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 03 資訊架構 -->
+    <!-- 03 Information architecture -->
     <div style="display:flex;flex-direction:column;gap:28px;">
-      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">03</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">資訊架構</h2></div>
+      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">03</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">Information architecture</h2></div>
       <div style="background:#FFFFFF;border-radius:16px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:40px 28px;display:flex;flex-direction:column;align-items:center;gap:0;">
-        <div style="background:#0B2340;color:#FFFFFF;font-size:15px;font-weight:700;border-radius:10px;padding:12px 28px;letter-spacing:1px;">AQU+ Web 監控後台</div>
+        <div style="background:#0B2340;color:#FFFFFF;font-size:15px;font-weight:700;border-radius:10px;padding:12px 28px;letter-spacing:1px;">AQU+ web monitoring console</div>
         <div style="width:2px;height:22px;background:#C7D6E2;"></div>
         <div style="width:82%;height:2px;background:#C7D6E2;"></div>
         <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;width:100%;padding-top:0;">
-          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:rgba(42,195,184,.12);color:#0E7A72;border:1px solid rgba(42,195,184,.4);font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">總覽</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">即時卡片<br>趨勢摘要<br>警報摘要</div></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">水質數據</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">歷史趨勢<br>匯出報表<br>閾值設定</div></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">影像監控</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">即時串流<br>縮時回放<br>快照相簿</div></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">餵食管理</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">排程設定<br>手動餵食<br>餵食紀錄</div></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">警報紀錄</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">未處理清單<br>歷史警報<br>通知設定</div></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">設定</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">裝置管理<br>帳號權限<br>韌體更新</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:rgba(42,195,184,.12);color:#0E7A72;border:1px solid rgba(42,195,184,.4);font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">Overview</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">Live cards<br>Trend summary<br>Alert summary</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">Water quality</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">History trends<br>Export reports<br>Thresholds</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">Camera</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">Live stream<br>Time-lapse playback<br>Snapshot album</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">Feeding</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">Schedules<br>Manual feeding<br>Feeding log</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">Alerts</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">Unresolved list<br>Alert history<br>Notifications</div></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">Settings</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">Devices<br>Accounts and access<br>Firmware updates</div></div>
         </div>
       </div>
     </div>
 
     <!-- 04 Wireframe → Hi-Fi -->
     <div style="display:flex;flex-direction:column;gap:28px;">
-      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">04</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">Wireframe 到高保真</h2></div>
+      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">04</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">Wireframe to high fidelity</h2></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:stretch;">
         <div style="background:#FFFFFF;border-radius:14px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:22px;display:flex;flex-direction:column;gap:14px;">
-          <div style="font-size:13px;font-weight:700;color:#7A94A8;letter-spacing:1px;">STEP 1 · 手繪草圖</div>
-          <div style="flex:1;min-height:190px;border-radius:10px;background:repeating-linear-gradient(45deg,#F0F4F7,#F0F4F7 8px,#E6EDF2 8px,#E6EDF2 16px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:11.5px;color:#7A94A8;text-align:center;line-height:1.8;">手繪草圖掃描<br>（sketch photo）</div>
+          <div style="font-size:13px;font-weight:700;color:#7A94A8;letter-spacing:1px;">STEP 1 · HAND SKETCH</div>
+          <div style="flex:1;min-height:190px;border-radius:10px;background:repeating-linear-gradient(45deg,#F0F4F7,#F0F4F7 8px,#E6EDF2 8px,#E6EDF2 16px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:11.5px;color:#7A94A8;text-align:center;line-height:1.8;">Hand sketch scan<br>(sketch photo)</div>
         </div>
         <div style="background:#FFFFFF;border-radius:14px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:22px;display:flex;flex-direction:column;gap:14px;">
           <div style="font-size:13px;font-weight:700;color:#7A94A8;letter-spacing:1px;">STEP 2 · WIREFRAME</div>
@@ -164,38 +170,38 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
               <div style="display:flex;gap:8px;height:40px;"><div style="flex:1;background:#FFFFFF;border-radius:6px;"></div><div style="flex:1;background:#FFFFFF;border-radius:6px;"></div></div>
             </div>
           </div>
-          <div style="font-size:13px;color:#54677A;line-height:1.8;">導入色彩與狀態系統：深藍導覽降低長時間監看疲勞，青色數據圖表建立品牌識別。</div>
+          <div style="font-size:13px;color:#54677A;line-height:1.8;">Color and a status system come in: dark navy navigation eases fatigue over long monitoring sessions, and teal data charts build the brand identity.</div>
         </div>
       </div>
     </div>
 
-    <!-- 05 設計系統 -->
+    <!-- 05 Design system -->
     <div style="display:flex;flex-direction:column;gap:28px;">
-      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">05</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">設計系統</h2></div>
+      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">05</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">Design system</h2></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
         <div style="background:#FFFFFF;border-radius:14px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:28px;display:flex;flex-direction:column;gap:18px;">
-          <div style="font-size:14px;font-weight:700;color:#0B2340;letter-spacing:1px;">色彩 COLOR</div>
+          <div style="font-size:14px;font-weight:700;color:#0B2340;letter-spacing:1px;">COLOR</div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <div style="display:flex;flex-direction:column;gap:6px;"><div style="width:88px;height:56px;border-radius:8px;background:#0B2340;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;color:#54677A;">#0B2340<br>主色・深海軍藍</div></div>
-            <div style="display:flex;flex-direction:column;gap:6px;"><div style="width:88px;height:56px;border-radius:8px;background:#2AC3B8;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;color:#54677A;">#2AC3B8<br>強調・青綠水藍</div></div>
-            <div style="display:flex;flex-direction:column;gap:6px;"><div style="width:88px;height:56px;border-radius:8px;background:#F4F6F8;border:1px solid #E2EAF0;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;color:#54677A;">#F4F6F8<br>底色・霧灰白</div></div>
+            <div style="display:flex;flex-direction:column;gap:6px;"><div style="width:88px;height:56px;border-radius:8px;background:#0B2340;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;color:#54677A;">#0B2340<br>Primary · deep navy</div></div>
+            <div style="display:flex;flex-direction:column;gap:6px;"><div style="width:88px;height:56px;border-radius:8px;background:#2AC3B8;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;color:#54677A;">#2AC3B8<br>Accent · aqua teal</div></div>
+            <div style="display:flex;flex-direction:column;gap:6px;"><div style="width:88px;height:56px;border-radius:8px;background:#F4F6F8;border:1px solid #E2EAF0;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;color:#54677A;">#F4F6F8<br>Background · mist gray-white</div></div>
           </div>
           <div style="display:flex;gap:12px;">
-            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#37475A;"><span style="width:14px;height:14px;border-radius:50%;background:#34C77B;"></span>正常 #34C77B</div>
-            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#37475A;"><span style="width:14px;height:14px;border-radius:50%;background:#F5B940;"></span>注意 #F5B940</div>
-            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#37475A;"><span style="width:14px;height:14px;border-radius:50%;background:#E45B5B;"></span>危險 #E45B5B</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#37475A;"><span style="width:14px;height:14px;border-radius:50%;background:#34C77B;"></span>Normal #34C77B</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#37475A;"><span style="width:14px;height:14px;border-radius:50%;background:#F5B940;"></span>Caution #F5B940</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#37475A;"><span style="width:14px;height:14px;border-radius:50%;background:#E45B5B;"></span>Danger #E45B5B</div>
           </div>
         </div>
         <div style="background:#FFFFFF;border-radius:14px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:28px;display:flex;flex-direction:column;gap:18px;">
-          <div style="font-size:14px;font-weight:700;color:#0B2340;letter-spacing:1px;">字體 TYPE</div>
+          <div style="font-size:14px;font-weight:700;color:#0B2340;letter-spacing:1px;">TYPE</div>
           <div style="display:flex;flex-direction:column;gap:10px;">
-            <div style="font-size:26px;font-weight:700;color:#0B2340;">水質即時監控 <span style="color:#7A94A8;font-size:13px;font-weight:400;">PingFang TC / Noto Sans TC · Bold 26</span></div>
-            <div style="font-size:15px;color:#37475A;">介面內文使用 15px，行高 1.8，確保長時間閱讀舒適。<span style="color:#7A94A8;font-size:13px;">Regular 15</span></div>
-            <div style="font-family:'Roboto',sans-serif;font-size:30px;font-weight:500;color:#0B2340;">25.5°C · pH 8.10 <span style="color:#7A94A8;font-size:13px;font-weight:400;">Roboto Medium · 數字與英文</span></div>
+            <div style="font-size:26px;font-weight:700;color:#0B2340;"><span lang="zh-Hant">水質即時監控</span> <span style="color:#7A94A8;font-size:13px;font-weight:400;">PingFang TC / Noto Sans TC · Bold 26</span></div>
+            <div style="font-size:15px;color:#37475A;">Interface body text is 15px with a line height of 1.8, for comfortable reading over long sessions. <span style="color:#7A94A8;font-size:13px;">Regular 15</span></div>
+            <div style="font-family:'Roboto',sans-serif;font-size:30px;font-weight:500;color:#0B2340;">25.5°C · pH 8.10 <span style="color:#7A94A8;font-size:13px;font-weight:400;">Roboto Medium · numerals and Latin</span></div>
           </div>
         </div>
         <div style="grid-column:1/-1;background:#FFFFFF;border-radius:14px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:28px;display:flex;flex-direction:column;gap:18px;">
-          <div style="font-size:14px;font-weight:700;color:#0B2340;letter-spacing:1px;">圖標與元件 ICON &amp; COMPONENT</div>
+          <div style="font-size:14px;font-weight:700;color:#0B2340;letter-spacing:1px;">ICON &amp; COMPONENT</div>
           <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;">
             <div style="display:flex;gap:18px;align-items:center;">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#37475A" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M3 10h18M8 21h8"></path></svg>
@@ -205,12 +211,12 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#37475A" stroke-width="1.6" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6z"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg>
             </div>
             <div style="width:1px;height:36px;background:#E2EAF0;"></div>
-            <button style="background:#2AC3B8;color:#06222B;border:none;border-radius:8px;padding:10px 22px;font-size:14px;font-weight:700;font-family:inherit;cursor:default;">主要按鈕</button>
-            <button style="background:#FFFFFF;color:#0B2340;border:1px solid #C7D6E2;border-radius:8px;padding:10px 22px;font-size:14px;font-weight:500;font-family:inherit;cursor:default;">次要按鈕</button>
+            <button style="background:#2AC3B8;color:#06222B;border:none;border-radius:8px;padding:10px 22px;font-size:14px;font-weight:700;font-family:inherit;cursor:default;">Primary button</button>
+            <button style="background:#FFFFFF;color:#0B2340;border:1px solid #C7D6E2;border-radius:8px;padding:10px 22px;font-size:14px;font-weight:500;font-family:inherit;cursor:default;">Secondary button</button>
             <div style="width:46px;height:26px;border-radius:13px;background:#2AC3B8;position:relative;"><div style="position:absolute;top:3px;left:23px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);"></div></div>
-            <span style="background:rgba(52,199,123,.12);color:#1E8A55;font-size:12.5px;font-weight:700;border-radius:14px;padding:5px 14px;">● 正常</span>
-            <span style="background:rgba(245,185,64,.15);color:#A8770B;font-size:12.5px;font-weight:700;border-radius:14px;padding:5px 14px;">● 注意</span>
-            <span style="background:rgba(228,91,91,.12);color:#C23A3A;font-size:12.5px;font-weight:700;border-radius:14px;padding:5px 14px;">● 危險</span>
+            <span style="background:rgba(52,199,123,.12);color:#1E8A55;font-size:12.5px;font-weight:700;border-radius:14px;padding:5px 14px;">● Normal</span>
+            <span style="background:rgba(245,185,64,.15);color:#A8770B;font-size:12.5px;font-weight:700;border-radius:14px;padding:5px 14px;">● Caution</span>
+            <span style="background:rgba(228,91,91,.12);color:#C23A3A;font-size:12.5px;font-weight:700;border-radius:14px;padding:5px 14px;">● Danger</span>
           </div>
         </div>
       </div>
@@ -218,75 +224,75 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
   </div>
 </section>
 
-<!-- ============ 3. 互動 DEMO ============ -->
+<!-- ============ 3. Interactive demo ============ -->
 <section id="demo" style="background:#071626;padding:96px 24px;">
   <div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:32px;">
     <div style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;">
       <div style="font-size:13px;letter-spacing:3px;color:#5FA8C9;font-weight:500;">INTERACTIVE DEMO</div>
-      <h2 style="margin:0;font-size:32px;color:#FFFFFF;font-weight:700;">監控後台・互動模擬</h2>
-      <p style="margin:0;font-size:14px;color:#8FB3C9;line-height:1.8;max-width:560px;">數據即時模擬跳動；當數值超標，卡片會轉為黃／紅並自動新增警報。也可以按「模擬異常」立即體驗警報流程。</p>
+      <h2 style="margin:0;font-size:32px;color:#FFFFFF;font-weight:700;">Monitoring console · interactive simulation</h2>
+      <p style="margin:0;font-size:14px;color:#8FB3C9;line-height:1.8;max-width:560px;">Readings are simulated live. When a value goes out of range, its card turns yellow or red and an alert is added automatically. You can also press “Simulate anomaly” to try the alert flow right away.</p>
     </div>
 
     <div style="background:#0B2340;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid #16385C;display:flex;min-height:640px;">
-      <!-- 側邊欄 -->
+      <!-- Sidebar -->
       <div style="width:216px;flex:none;background:#0B2340;display:flex;flex-direction:column;padding:24px 14px;gap:4px;">
         <div style="font-size:24px;font-weight:700;color:#FFFFFF;padding:0 12px 22px;">AQU<span style="color:#2AC3B8;">+</span></div>
-        <div class="aqu-nav-item active" data-nav="overview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg>總覽</div>
-        <div class="aqu-nav-item" data-nav="water"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"></path></svg>水質數據</div>
-        <div class="aqu-nav-item" data-nav="camera"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="M16 10l6-3v10l-6-3"></path></svg>影像監控</div>
-        <div class="aqu-nav-item" data-nav="feed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v8M8 12h8"></path></svg>餵食管理</div>
-        <div class="aqu-nav-item" data-nav="alarm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6z"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg>警報紀錄<span id="alarmBadge" style="margin-left:auto;background:#E45B5B;color:#FFFFFF;font-size:11px;font-weight:700;border-radius:10px;padding:1px 7px;font-family:'Roboto',sans-serif;">1</span></div>
-        <div class="aqu-nav-item" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"></path></svg>設定</div>
+        <div class="aqu-nav-item active" data-nav="overview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg>Overview</div>
+        <div class="aqu-nav-item" data-nav="water"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"></path></svg>Water quality</div>
+        <div class="aqu-nav-item" data-nav="camera"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="M16 10l6-3v10l-6-3"></path></svg>Camera</div>
+        <div class="aqu-nav-item" data-nav="feed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v8M8 12h8"></path></svg>Feeding</div>
+        <div class="aqu-nav-item" data-nav="alarm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6z"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg>Alerts<span id="alarmBadge" style="margin-left:auto;background:#E45B5B;color:#FFFFFF;font-size:11px;font-weight:700;border-radius:10px;padding:1px 7px;font-family:'Roboto',sans-serif;">1</span></div>
+        <div class="aqu-nav-item" data-nav="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"></path></svg>Settings</div>
         <div style="margin-top:auto;padding:14px;border-radius:10px;background:rgba(42,195,184,.08);border:1px solid rgba(42,195,184,.2);display:flex;align-items:center;gap:10px;">
           <span style="width:8px;height:8px;border-radius:50%;background:#34C77B;animation:aquPulse 2s infinite;flex:none;"></span>
-          <div style="font-size:12px;color:#8FB3C9;line-height:1.5;">AQU+ Cam 01<br><span style="color:#DCE9F2;">裝置連線中</span></div>
+          <div style="font-size:12px;color:#8FB3C9;line-height:1.5;">AQU+ Cam 01<br><span style="color:#DCE9F2;">Device connected</span></div>
         </div>
       </div>
 
-      <!-- 主區 -->
+      <!-- Main area -->
       <div style="flex:1;background:#F1F4F7;display:flex;flex-direction:column;padding:26px 28px;gap:20px;min-width:0;">
         <div style="display:flex;align-items:center;gap:14px;">
-          <div id="pageTitle" style="font-size:20px;font-weight:700;color:#0B2340;">總覽</div>
-          <div style="font-size:12.5px;color:#7A94A8;">主缸 90cm・軟體珊瑚缸</div>
+          <div id="pageTitle" style="font-size:20px;font-weight:700;color:#0B2340;">Overview</div>
+          <div style="font-size:12.5px;color:#7A94A8;">Main tank 90cm · soft coral tank</div>
           <div style="margin-left:auto;display:flex;align-items:center;gap:14px;">
-            <button id="btnAnomaly" class="aqu-anomaly-btn">⚡ 模擬異常</button>
-            <div style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:#54677A;"><span style="width:8px;height:8px;border-radius:50%;background:#34C77B;animation:aquPulse 2s infinite;"></span>即時更新 <span id="lastUpdateTime">--:--:--</span></div>
+            <button id="btnAnomaly" class="aqu-anomaly-btn">⚡ Simulate anomaly</button>
+            <div style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:#54677A;"><span style="width:8px;height:8px;border-radius:50%;background:#34C77B;animation:aquPulse 2s infinite;"></span>Live update <span id="lastUpdateTime">--:--:--</span></div>
           </div>
         </div>
 
-        <!-- 四張即時卡片 -->
+        <!-- Four live cards -->
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
           <div class="metric-card" id="metric-temp" style="border:1.5px solid #fff;border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:background .4s,border-color .4s;">
-            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13.5px;font-weight:700;color:#37475A;">水溫</span><span class="metric-pill" style="margin-left:auto;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap;">正常</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13.5px;font-weight:700;color:#37475A;">Water temp</span><span class="metric-pill" style="margin-left:auto;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap;">Normal</span></div>
             <div style="font-family:'Roboto',sans-serif;font-size:32px;font-weight:500;color:#0B2340;line-height:1;"><span class="metric-value">25.5</span><span style="font-size:15px;color:#7A94A8;font-weight:400;"> °C</span></div>
-            <div style="font-size:11.5px;color:#7A94A8;">正常範圍 24.5–26.5°C</div>
+            <div style="font-size:11.5px;color:#7A94A8;">Normal range 24.5–26.5°C</div>
           </div>
           <div class="metric-card" id="metric-ph" style="border:1.5px solid #fff;border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:background .4s,border-color .4s;">
-            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13.5px;font-weight:700;color:#37475A;">pH 值</span><span class="metric-pill" style="margin-left:auto;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap;">正常</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13.5px;font-weight:700;color:#37475A;">pH</span><span class="metric-pill" style="margin-left:auto;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap;">Normal</span></div>
             <div style="font-family:'Roboto',sans-serif;font-size:32px;font-weight:500;color:#0B2340;line-height:1;"><span class="metric-value">8.10</span><span style="font-size:15px;color:#7A94A8;font-weight:400;"></span></div>
-            <div style="font-size:11.5px;color:#7A94A8;">正常範圍 7.90–8.35</div>
+            <div style="font-size:11.5px;color:#7A94A8;">Normal range 7.90–8.35</div>
           </div>
           <div class="metric-card" id="metric-sal" style="border:1.5px solid #fff;border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:background .4s,border-color .4s;">
-            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13.5px;font-weight:700;color:#37475A;">鹽度</span><span class="metric-pill" style="margin-left:auto;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap;">正常</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13.5px;font-weight:700;color:#37475A;">Salinity</span><span class="metric-pill" style="margin-left:auto;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap;">Normal</span></div>
             <div style="font-family:'Roboto',sans-serif;font-size:32px;font-weight:500;color:#0B2340;line-height:1;"><span class="metric-value">1.023</span><span style="font-size:15px;color:#7A94A8;font-weight:400;"> sg</span></div>
-            <div style="font-size:11.5px;color:#7A94A8;">正常範圍 1.020–1.026</div>
+            <div style="font-size:11.5px;color:#7A94A8;">Normal range 1.020–1.026</div>
           </div>
           <div class="metric-card" id="metric-level" style="border:1.5px solid #fff;border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:background .4s,border-color .4s;">
-            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13.5px;font-weight:700;color:#37475A;">水位</span><span class="metric-pill" style="margin-left:auto;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap;">正常</span></div>
+            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13.5px;font-weight:700;color:#37475A;">Water level</span><span class="metric-pill" style="margin-left:auto;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap;">Normal</span></div>
             <div style="font-family:'Roboto',sans-serif;font-size:32px;font-weight:500;color:#0B2340;line-height:1;"><span class="metric-value">92</span><span style="font-size:15px;color:#7A94A8;font-weight:400;"> %</span></div>
-            <div style="font-size:11.5px;color:#7A94A8;">正常範圍 ≥ 85%</div>
+            <div style="font-size:11.5px;color:#7A94A8;">Normal range ≥ 85%</div>
           </div>
         </div>
 
-        <!-- 趨勢圖 + 影像 -->
+        <!-- Trend chart + camera -->
         <div style="display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:stretch;">
           <div style="background:#FFFFFF;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 3px rgba(11,35,64,.05);min-width:0;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="font-size:15px;font-weight:700;color:#0B2340;">水溫趨勢</div>
+              <div style="font-size:15px;font-weight:700;color:#0B2340;">Water temp trend</div>
               <div style="margin-left:auto;display:flex;background:#F1F4F7;border-radius:8px;padding:3px;gap:2px;">
-                <button class="range-btn active" data-range="day">日</button>
-                <button class="range-btn" data-range="week">週</button>
-                <button class="range-btn" data-range="month">月</button>
+                <button class="range-btn active" data-range="day">Day</button>
+                <button class="range-btn" data-range="week">Week</button>
+                <button class="range-btn" data-range="month">Month</button>
               </div>
             </div>
             <div style="display:flex;gap:10px;flex:1;min-height:190px;">
@@ -303,53 +309,53 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
             <div id="xLabels" style="display:flex;justify-content:space-between;font-family:'Roboto',sans-serif;font-size:11px;color:#9AACBB;padding-left:38px;"></div>
           </div>
           <div style="background:#FFFFFF;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 3px rgba(11,35,64,.05);">
-            <div style="display:flex;align-items:center;"><div style="font-size:15px;font-weight:700;color:#0B2340;">影像監控</div><span style="margin-left:auto;background:#E45B5B;color:#FFFFFF;font-size:10.5px;font-weight:700;border-radius:4px;padding:3px 8px;letter-spacing:1px;font-family:'Roboto',sans-serif;">● LIVE</span></div>
-            <div style="flex:1;min-height:150px;border-radius:10px;background:repeating-linear-gradient(45deg,#0E2C4E,#0E2C4E 10px,#10325A 10px,#10325A 20px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:11px;color:#5FA8C9;text-align:center;line-height:1.9;">魚缸即時影像串流<br>（AQU+ Cam 硬體裝置）</div>
-            <div style="font-size:12px;color:#7A94A8;display:flex;justify-content:space-between;font-family:'Roboto',sans-serif;"><span>1080p · 30fps</span><span>快照 · 回放</span></div>
+            <div style="display:flex;align-items:center;"><div style="font-size:15px;font-weight:700;color:#0B2340;">Camera</div><span style="margin-left:auto;background:#E45B5B;color:#FFFFFF;font-size:10.5px;font-weight:700;border-radius:4px;padding:3px 8px;letter-spacing:1px;font-family:'Roboto',sans-serif;">● LIVE</span></div>
+            <div style="flex:1;min-height:150px;border-radius:10px;background:repeating-linear-gradient(45deg,#0E2C4E,#0E2C4E 10px,#10325A 10px,#10325A 20px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:11px;color:#5FA8C9;text-align:center;line-height:1.9;">Live tank video stream<br>(AQU+ Cam hardware device)</div>
+            <div style="font-size:12px;color:#7A94A8;display:flex;justify-content:space-between;font-family:'Roboto',sans-serif;"><span>1080p · 30fps</span><span>Snapshot · Playback</span></div>
           </div>
         </div>
 
-        <!-- 餵食排程 + 警報 -->
+        <!-- Feeding schedule + alerts -->
         <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start;">
           <div style="background:#FFFFFF;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 3px rgba(11,35,64,.05);">
-            <div style="font-size:15px;font-weight:700;color:#0B2340;padding-bottom:8px;">餵食排程</div>
+            <div style="font-size:15px;font-weight:700;color:#0B2340;padding-bottom:8px;">Feeding schedule</div>
             <div id="feedList"></div>
-            <div style="font-size:11.5px;color:#9AACBB;padding-top:10px;border-top:1px solid #F1F4F7;">下次餵食：<span id="nextFeedText" style="color:#2AC3B8;font-weight:700;"></span></div>
+            <div style="font-size:11.5px;color:#9AACBB;padding-top:10px;border-top:1px solid #F1F4F7;">Next feeding: <span id="nextFeedText" style="color:#2AC3B8;font-weight:700;"></span></div>
           </div>
           <div style="background:#FFFFFF;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 3px rgba(11,35,64,.05);min-width:0;">
-            <div style="display:flex;align-items:center;"><div style="font-size:15px;font-weight:700;color:#0B2340;">警報紀錄</div><span style="margin-left:auto;font-size:12px;color:#7A94A8;">未處理 <span id="unhandledCount" style="color:#E45B5B;font-weight:700;font-family:'Roboto',sans-serif;">1</span> 筆</span></div>
+            <div style="display:flex;align-items:center;"><div style="font-size:15px;font-weight:700;color:#0B2340;">Alerts</div><span style="margin-left:auto;font-size:12px;color:#7A94A8;"><span id="unhandledCount" style="color:#E45B5B;font-weight:700;font-family:'Roboto',sans-serif;">1</span> unresolved</span></div>
             <div id="alertsList" style="display:flex;flex-direction:column;gap:8px;max-height:238px;overflow-y:auto;"></div>
           </div>
         </div>
       </div>
     </div>
-    <div style="text-align:center;font-size:12.5px;color:#54748C;">＊本 Demo 以前端模擬感測器資料流；實際系統由 Arduino 感測模組經 MQTT 上傳雲端。</div>
+    <div style="text-align:center;font-size:12.5px;color:#54748C;">* This demo simulates the sensor data stream in the front end; in the real system, Arduino sensor modules upload to the cloud over MQTT.</div>
   </div>
 </section>
 
-<!-- ============ 4. 成果反思與聯絡 ============ -->
+<!-- ============ 4. Outcome and reflection ============ -->
 <section id="outcome" style="background:#0B2340;padding:96px 24px 72px;">
   <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:56px;">
     <div style="display:flex;flex-direction:column;gap:28px;">
-      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">06</span><h2 style="margin:0;font-size:30px;color:#FFFFFF;font-weight:700;">成果與反思</h2></div>
+      <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">06</span><h2 style="margin:0;font-size:30px;color:#FFFFFF;font-weight:700;">Outcome and reflection</h2></div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
         <div style="background:#0E2C4E;border:1px solid #16385C;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;">
-          <div style="font-family:'Roboto',sans-serif;font-size:34px;font-weight:700;color:#2AC3B8;">3 階</div>
-          <div style="font-size:15px;font-weight:700;color:#FFFFFF;">警報分級是關鍵決策</div>
-          <div style="font-size:13.5px;color:#8FB3C9;line-height:1.8;">早期版本所有異常都跳紅色，受測者很快麻痺。改為綠黃紅三階並區分推播策略後，信任感明顯提升。</div>
+          <div style="font-family:'Roboto',sans-serif;font-size:34px;font-weight:700;color:#2AC3B8;">3 levels</div>
+          <div style="font-size:15px;font-weight:700;color:#FFFFFF;">Alert levels were the key decision</div>
+          <div style="font-size:13.5px;color:#8FB3C9;line-height:1.8;">In early versions every anomaly showed red, and test participants quickly became numb to it. After moving to three levels — green, yellow and red — with a different push strategy for each, trust rose noticeably.</div>
         </div>
         <div style="background:#0E2C4E;border:1px solid #16385C;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;">
           <div style="font-family:'Roboto',sans-serif;font-size:34px;font-weight:700;color:#2AC3B8;">Next</div>
-          <div style="font-size:15px;font-weight:700;color:#FFFFFF;">未來規劃</div>
-          <div style="font-size:13.5px;color:#8FB3C9;line-height:1.8;">導入影像 AI 辨識魚隻健康狀態、開放多缸管理，並將硬體感測模組小型化以降低入手門檻。</div>
+          <div style="font-size:15px;font-weight:700;color:#FFFFFF;">What’s next</div>
+          <div style="font-size:13.5px;color:#8FB3C9;line-height:1.8;">Add image AI to recognize fish health, open up multi-tank management, and make the hardware sensor module smaller to lower the barrier to entry.</div>
         </div>
       </div>
     </div>
     <div style="border-top:1px solid #16385C;padding-top:40px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
       <div style="font-size:22px;font-weight:700;color:#FFFFFF;">AQU<span style="color:#2AC3B8;">+</span></div>
-      <div style="font-size:13px;color:#54748C;">2017–2018 · 美商大地光纖・硬體攝影裝置＋Web 監控後台</div>
+      <div style="font-size:13px;color:#54748C;">2017–2018 · Global Fiberoptics · hardware camera device + web monitoring console</div>
       <div style="margin-left:auto;display:flex;gap:24px;font-size:14px;">
-        <a href="#hero">回到頂部 ↑</a>
+        <a href="#hero">Back to top ↑</a>
       </div>
     </div>
   </div>
@@ -358,19 +364,19 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
 <script>
 (function(){
   var CFG = {
-    temp:  { label: '水溫',  unit: '°C', base: 25.5,  jit: 0.10,  dec: 1, normal: [24.5, 26.5],  danger: [23.8, 27.2],  rangeText: '24.5–26.5°C', spikePeak: 2.1 },
-    ph:    { label: 'pH 值', unit: '',   base: 8.10,  jit: 0.025, dec: 2, normal: [7.9, 8.35],   danger: [7.7, 8.5],    rangeText: '7.90–8.35',   spikePeak: 0.48 },
-    sal:   { label: '鹽度',  unit: 'sg', base: 1.023, jit: 0.0005,dec: 3, normal: [1.020, 1.026],danger: [1.018, 1.028],rangeText: '1.020–1.026', spikePeak: 0.006 },
-    level: { label: '水位',  unit: '%',  base: 92,    jit: 0.6,   dec: 0, normal: [85, 101],     danger: [78, 101],     rangeText: '≥ 85%',       spikePeak: -16 }
+    temp:  { label: 'Water temp',  unit: '°C', base: 25.5,  jit: 0.10,  dec: 1, normal: [24.5, 26.5],  danger: [23.8, 27.2],  rangeText: '24.5–26.5°C', spikePeak: 2.1 },
+    ph:    { label: 'pH', unit: '',   base: 8.10,  jit: 0.025, dec: 2, normal: [7.9, 8.35],   danger: [7.7, 8.5],    rangeText: '7.90–8.35',   spikePeak: 0.48 },
+    sal:   { label: 'Salinity',  unit: 'sg', base: 1.023, jit: 0.0005,dec: 3, normal: [1.020, 1.026],danger: [1.018, 1.028],rangeText: '1.020–1.026', spikePeak: 0.006 },
+    level: { label: 'Water level',  unit: '%',  base: 92,    jit: 0.6,   dec: 0, normal: [85, 101],     danger: [78, 101],     rangeText: '≥ 85%',       spikePeak: -16 }
   };
   var COLORS = {
-    normal: { bg: '#FFFFFF', border: '#FFFFFF', pillBg: 'rgba(52,199,123,.12)', pillColor: '#1E8A55', label: '正常', dot: '#34C77B' },
-    warn:   { bg: '#FFF9EC', border: '#F5B940', pillBg: 'rgba(245,185,64,.18)', pillColor: '#A8770B', label: '注意', dot: '#F5B940' },
-    danger: { bg: '#FDEFEF', border: '#E45B5B', pillBg: 'rgba(228,91,91,.14)',  pillColor: '#C23A3A', label: '危險', dot: '#E45B5B' }
+    normal: { bg: '#FFFFFF', border: '#FFFFFF', pillBg: 'rgba(52,199,123,.12)', pillColor: '#1E8A55', label: 'Normal', dot: '#34C77B' },
+    warn:   { bg: '#FFF9EC', border: '#F5B940', pillBg: 'rgba(245,185,64,.18)', pillColor: '#A8770B', label: 'Caution', dot: '#F5B940' },
+    danger: { bg: '#FDEFEF', border: '#E45B5B', pillBg: 'rgba(228,91,91,.14)',  pillColor: '#C23A3A', label: 'Danger', dot: '#E45B5B' }
   };
   var AUTO_ANOMALY = true, ANOMALY_RATE = 25, UPDATE_SECONDS = 2;
-  var NAV_TITLES = { overview:'總覽', water:'水質數據', camera:'影像監控', feed:'餵食管理', alarm:'警報紀錄', settings:'設定' };
-  var xLabelsMap = { day:['00:00','06:00','12:00','18:00','24:00'], week:['一','二','三','四','五','六','日'], month:['1日','8日','15日','22日','30日'] };
+  var NAV_TITLES = { overview:'Overview', water:'Water quality', camera:'Camera', feed:'Feeding', alarm:'Alerts', settings:'Settings' };
+  var xLabelsMap = { day:['00:00','06:00','12:00','18:00','24:00'], week:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], month:['1','8','15','22','30'] };
 
   var state = {
     range: 'day', active: 'overview',
@@ -378,13 +384,13 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
     prevStatus: { temp:'normal', ph:'normal', sal:'normal', level:'normal' },
     spike: null,
     alerts: [
-      { id:1, level:'warn', msg:'pH 值偏高 8.38（超出正常範圍）', time:'09:12:04', handled:false },
-      { id:2, level:'danger', msg:'水溫嚴重超標 27.4°C（加溫棒異常）', time:'昨日 22:47', handled:true }
+      { id:1, level:'warn', msg:'pH high 8.38 (outside normal range)', time:'09:12:04', handled:false },
+      { id:2, level:'danger', msg:'Water temp far out of range 27.4°C (heater fault)', time:'Yesterday 22:47', handled:true }
     ],
     feeds: [
-      { time:'08:00', label:'早間餵食', amount:'飼料 2 格・薄片', on:true },
-      { time:'14:00', label:'午間補餵', amount:'飼料 1 格・顆粒', on:false },
-      { time:'20:00', label:'晚間餵食', amount:'飼料 2 格・冷凍豐年蝦', on:true }
+      { time:'08:00', label:'Morning feeding', amount:'2 portions · flakes', on:true },
+      { time:'14:00', label:'Midday top-up', amount:'1 portion · pellets', on:false },
+      { time:'20:00', label:'Evening feeding', amount:'2 portions · frozen brine shrimp', on:true }
     ]
   };
 
@@ -423,8 +429,8 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
         '<span style="width:9px;height:9px;border-radius:50%;background:'+col.dot+';flex:none;"></span>' +
         '<div style="min-width:0;flex:1;"><div style="font-size:13px;font-weight:500;color:#0B2340;line-height:1.5;">'+a.msg+'</div><div style="font-size:11px;color:#9AACBB;font-family:\'Roboto\',sans-serif;">'+a.time+'</div></div>' +
         (a.handled
-          ? '<span style="font-size:12px;color:#34C77B;font-weight:700;white-space:nowrap;">✓ 已處理</span>'
-          : '<button class="aqu-mark-btn" data-id="'+a.id+'">標記已處理</button>');
+          ? '<span style="font-size:12px;color:#34C77B;font-weight:700;white-space:nowrap;">✓ Resolved</span>'
+          : '<button class="aqu-mark-btn" data-id="'+a.id+'">Mark resolved</button>');
       list.appendChild(row);
     });
     list.querySelectorAll('.aqu-mark-btn').forEach(function(btn){
@@ -460,7 +466,7 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
 
   function renderNextFeed(){
     var on = state.feeds.filter(function(f){ return f.on; });
-    document.getElementById('nextFeedText').textContent = on.length ? on[0].time+' '+on[0].label : '無啟用排程';
+    document.getElementById('nextFeedText').textContent = on.length ? on[0].time+' '+on[0].label : 'No active schedule';
   }
 
   var _series = null;
@@ -513,16 +519,16 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
       vals[key] = v;
       var st = statusOf(key, v);
       if(st!=='normal' && prevStatus[key]==='normal'){
-        var sev = st==='danger' ? '嚴重超標' : '超出正常範圍';
+        var sev = st==='danger' ? 'far out of range' : 'outside normal range';
         alerts = [{ id: Date.now()+Math.random(), level: st, handled:false,
-          msg: c.label+'異常 '+fmt(key,v)+(c.unit?' '+c.unit:'')+'（'+sev+'）',
-          time: new Date().toLocaleTimeString('zh-TW',{hour12:false}) }].concat(alerts).slice(0,8);
+          msg: c.label+' anomaly '+fmt(key,v)+(c.unit?' '+c.unit:'')+' ('+sev+')',
+          time: new Date().toLocaleTimeString('en-GB',{hour12:false}) }].concat(alerts).slice(0,8);
       }
       prevStatus[key] = st;
     });
     if(spike){ spike = spike.left<=1 ? null : Object.assign({}, spike, {left: spike.left-1}); }
     state.vals = vals; state.prevStatus = prevStatus; state.alerts = alerts; state.spike = spike;
-    document.getElementById('lastUpdateTime').textContent = new Date().toLocaleTimeString('zh-TW',{hour12:false});
+    document.getElementById('lastUpdateTime').textContent = new Date().toLocaleTimeString('en-GB',{hour12:false});
     renderMetrics();
     renderAlerts();
   }
@@ -552,7 +558,7 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
   renderFeeds();
   renderNextFeed();
   renderChart();
-  document.getElementById('lastUpdateTime').textContent = new Date().toLocaleTimeString('zh-TW',{hour12:false});
+  document.getElementById('lastUpdateTime').textContent = new Date().toLocaleTimeString('en-GB',{hour12:false});
   setInterval(step, UPDATE_SECONDS*1000);
 })();
 </script>
