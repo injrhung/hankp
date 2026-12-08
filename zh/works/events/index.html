@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運動科學活動平台 · 洪胤哲</title>
+<meta name="description" content="案例研究：國家運動科學中心的工作坊、論壇與講座，報名、報到、回饋都在同一個地方——從設計到開發一手完成。">
+<link rel="alternate" hreflang="en" href="../../../works/events/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/case.css">
+<style>
+/* Page-only styles. Variables come from assets/case.css. */
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,'Noto Sans TC',monospace}
+body{font-family:'Noto Sans TC',system-ui,sans-serif}
+.top-r{display:flex;align-items:center;gap:10px}
+.top-r .lang{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+h1,h2,h3,p,li,dd,figcaption{text-wrap:pretty}
+.nb{display:inline-block}
+.out b{font-family:'Barlow Condensed','Noto Sans TC',sans-serif}
+.outs.three .out b{font-size:clamp(22px,2.2vw,26px)}
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.meta.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- cards (how I worked / what it does) ---------- */
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cards li{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px}
+.cards h3{margin:0;font-size:16px;line-height:1.4}
+.cards p{margin:8px 0 0;font-size:14.5px;line-height:1.75;color:var(--muted)}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---------- scope: plan vs. shipped ---------- */
+.scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.scope div{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px}
+.scope div.add{border:2px solid var(--accent)}
+.scope b{display:block;font:700 40px/1 'Barlow Condensed','Noto Sans TC',sans-serif;color:var(--accent-ink)}
+.scope span{display:block;margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted)}
+
+/* ---------- screens ---------- */
+.shots{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.shots a{display:block;border-radius:12px}
+.shots-note{margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+@media (max-width:760px){
+  .cards.three,.scope{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .meta.two{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr;gap:24px}
+  .shots figure.phone{max-width:280px}
+}
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="brand">
+        <span class="nm">洪胤哲</span>
+        <span class="rl">UI/UX 設計師</span>
+      </a>
+      <div class="top-r">
+        <a href="../../../works/events/index.html" lang="en" hreflang="en" class="lang">EN</a>
+        <a href="../../index.html#work" class="back">← 全部作品</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <div class="eyebrow"><span>案例研究</span><span class="pill live">已上線</span></div>
+        <h1>TISS 運動科學活動平台——<span class="nb">報名、報到、回饋，</span><span class="nb">都在同一個地方</span></h1>
+        <dl class="meta two">
+          <div><dt>單位</dt><dd>國家運動科學中心（TISS）· <span class="nb">2025 年 12 月–2026 年 11 月</span> · <span class="nb">已上線：<a href="https://event.tiss.app/" target="_blank" rel="noopener">event.tiss.app ↗</a></span></dd></div>
+          <div><dt>角色</dt><dd>中心內部研究計畫的主持人。我自己設計並開發——研究、UI/UX、React 前端、Laravel API——使用 AI 程式工具（Lovable、Claude Code）。這個計畫沒有人事與設備預算；工具訂閱費是唯一的支出。</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">01</span><h2>問題</h2></div>
+        <div class="prose">
+          <p>每個部門各自舉辦工作坊、論壇與講座，各有各的表單與試算表。主辦人靠人工控管名額、辦理報到、彙整統計，不同活動之間什麼都無法比較。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">02</span><h2>我怎麼做</h2></div>
+        <div>
+          <ul class="cards three">
+            <li>
+              <h3>研究</h3>
+              <p>訪談 5 個人——主辦人、參加者與現場工作人員；畫出從找到活動到會後問卷的旅程。</p>
+            </li>
+            <li>
+              <h3>設計</h3>
+              <p>在 Figma 製作線框稿與高保真原型、建立 UI 元件庫，並用原型與真實畫面做易用性測試。</p>
+            </li>
+            <li>
+              <h3>開發</h3>
+              <p>分階段開發，有測試伺服器與正式伺服器，每次發布前跑自動化測試，並以 GitLab CI 部署。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">03</span><h2>它能做什麼</h2></div>
+        <div>
+          <ul class="cards">
+            <li>
+              <h3>參加者</h3>
+              <p>瀏覽並篩選活動，有沒有帳號都能報名（包含團體報名），收到 Email 確認信與提醒，以及個人的 QR 報到碼。手機與桌機都能使用。</p>
+            </li>
+            <li>
+              <h3>主辦人</h3>
+              <p>建立活動、設定名額與報名期間、審核報名、在入口掃描 QR code、補登紙本簽到表、匯出名單，並查看即時的報名與報到看板。</p>
+            </li>
+            <li>
+              <h3>問卷</h3>
+              <p>自訂題型、匿名作答、分數分布與平均、CSV 匯出。</p>
+            </li>
+            <li>
+              <h3>四種角色</h3>
+              <p>系統管理員、部門管理員、活動主辦人與會員，各有不同的權限。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">04</span><h2>範圍決策</h2></div>
+        <div>
+          <div class="prose">
+            <p>核定的計畫列了 22 項功能。上線了 18 項。有 4 項拿掉了，因為主辦人實際辦過活動後，從來沒有提出這些需求——例如問卷是在現場用 QR code 發放，而不是自動寄 Email。同時，依主辦人的回饋加了 20 項計畫裡沒有的功能：餐點偏好統計、同仁與一般民眾報名的區分、重寄通知信、補登紙本簽到、活動草稿與複製、部門層級的權限，以及 Email 驗證碼、登入頻率限制等資安工作。</p>
+          </div>
+          <div class="scope" aria-label="計畫中的功能與實際上線的對照">
+            <div><b>18 / 22</b><span>計畫中的功能已上線</span></div>
+            <div><b>4</b><span>拿掉——主辦人從來沒提出需求</span></div>
+            <div class="add"><b>+20</b><span>依主辦人的回饋新增</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>畫面</h2></div>
+        <div>
+          <div class="shots">
+            <figure>
+              <a href="../../../assets/shots/events/home.jpg" aria-label="開啟原尺寸圖片：公開首頁">
+                <img src="../../../assets/shots/events/home.jpg" alt="活動平台的公開首頁：上方是一場即將舉辦的工作坊的大幅橫幅，下方是近期活動列表，附篩選器與三種檢視方式" loading="lazy" width="1568" height="726">
+              </a>
+              <figcaption>公開首頁：精選活動，接著是近期活動，有卡片、海報與表格三種檢視。</figcaption>
+            </figure>
+            <figure class="phone">
+              <a href="../../../assets/shots/events/mobile-detail.jpg" aria-label="開啟原尺寸圖片：手機上的活動頁">
+                <img src="../../../assets/shots/events/mobile-detail.jpg" alt="手機上的活動頁：活動海報、標題、日期與地點，以及一顆滿版的報名按鈕" loading="lazy" width="387" height="816">
+              </a>
+              <figcaption>同一場活動在手機上的樣子，一顆按鈕就能報名。瀏覽次數與地址已模糊處理。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>品質</h2></div>
+        <div>
+          <div class="outs three">
+            <div class="out">
+              <b>294 + 85 測試</b>
+              <p>294 項後端測試（1,237 個斷言）與 85 項前端測試，上線前全數通過。</p>
+            </div>
+            <div class="out">
+              <b>35 個情境</b>
+              <p>35 個使用者驗收情境，涵蓋五種角色。</p>
+            </div>
+            <div class="out">
+              <b>首場正式活動</b>
+              <p>正式平台上的第一場活動，報名與現場報到都順利完成（2026 年 11 月）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">07</span><h2>接下來</h2></div>
+        <div class="prose">
+          <p>目前只存在於後端的管理畫面、共用的講者資料庫，以及繳費對帳——費用目前仍以銀行轉帳繳交、人工核對。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <div><small>返回</small><a href="../../index.html#work">← 全部精選作品</a></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span>© 洪胤哲</span><a href="mailto:injrhung@gmail.com">injrhung@gmail.com</a></div>
+  </footer>
+
+</body>
+</html>
