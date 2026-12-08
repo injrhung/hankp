@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青少年足球履歷平台 · 洪胤哲</title>
+<meta name="description" content="案例研究（開發中）：每位青少年足球員一份紀錄——與足球協會、運科人員一起設計，從提案做到可運作的系統。">
+<link rel="alternate" hreflang="en" href="../../../works/football/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/case.css">
+<style>
+/* Page-only styles. Variables come from assets/case.css. */
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,'Noto Sans TC',monospace}
+body{font-family:'Noto Sans TC',system-ui,sans-serif}
+.top-r{display:flex;align-items:center;gap:10px}
+.top-r .lang{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+h1,h2,h3,p,li,dd,figcaption{text-wrap:pretty}
+.nb{display:inline-block}
+.meta.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- who was in the room: three above, me in the middle, three below ---------- */
+.room{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.room li{grid-column:span 2;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px}
+.room li.me{grid-column:2 / span 4;position:relative;border:2px solid var(--accent);text-align:center}
+.room li.me::before,.room li.me::after{content:"";position:absolute;left:50%;width:2px;height:18px;margin-left:-1px;background:var(--accent)}
+.room li.me::before{bottom:100%;margin-bottom:2px}
+.room li.me::after{top:100%;margin-top:2px}
+.room h3{margin:0;font-size:15px;line-height:1.4}
+.room .me h3{font:700 26px/1.1 'Barlow Condensed','Noto Sans TC',sans-serif;letter-spacing:.02em;color:var(--accent-ink)}
+.room p{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:28px 0 0;padding:0;max-width:720px;display:grid;gap:0}
+.tl li{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:0 0 18px}
+.tl li::before{content:"";position:absolute;left:103px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl li::after{content:"";position:absolute;left:107px;top:18px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl time,.tl .d{font:600 11px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.tl span:last-child{padding-left:20px;font-size:15px;line-height:1.6}
+
+/* ---------- data-source diagram ---------- */
+.src{margin:28px 0 0}
+.src svg{display:block;width:100%;height:auto;max-width:720px}
+.src svg text{font-family:'Noto Sans TC',system-ui,sans-serif;fill:var(--fg)}
+.src .lbl{font:600 11px var(--mono);letter-spacing:.1em;fill:var(--muted)}
+.src .acc{fill:var(--accent-ink)}
+.src .src-m{display:none}
+
+/* ---------- six roles ---------- */
+.roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.roles li{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;display:flex;flex-direction:column}
+.roles h3{margin:0;font-size:15px;line-height:1.4}
+.roles p{margin:6px 0 14px;font-size:14px;line-height:1.65;color:var(--muted)}
+.roles figure{margin-top:auto}
+.roles img,.shots img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.roles a,.shots a{display:block;border-radius:10px}
+.roles figcaption{font-size:12.5px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.shots-note{margin:20px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+@media (max-width:600px){
+  .meta.two{grid-template-columns:1fr}
+  .room{gap:14px}
+  .room li,.room li.me{grid-column:1 / -1}
+  .room li.me::before,.room li.me::after{height:14px}
+  .tl li{grid-template-columns:1fr;gap:2px;padding-left:26px}
+  .tl li::before{left:0}
+  .tl li::after{left:4px}
+  .tl span:last-child{padding-left:0}
+  .src .src-d{display:none}
+  .src .src-m{display:block}
+  .roles,.shots{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="brand">
+        <span class="nm">洪胤哲</span>
+        <span class="rl">UI/UX 設計師</span>
+      </a>
+      <div class="top-r">
+        <a href="../../../works/football/index.html" lang="en" hreflang="en" class="lang">EN</a>
+        <a href="../../index.html#work" class="back">← 全部作品</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <div class="eyebrow"><span>案例研究</span><span class="pill">開發中</span></div>
+        <h1>青少年足球履歷平台——<span class="nb">每位青少年球員</span><span class="nb">一份紀錄</span></h1>
+        <dl class="meta two">
+          <div><dt>單位</dt><dd>國家運動科學中心（TISS），與中華民國足球協會合作 · <span class="nb">2026 年起</span> · <span class="nb">開發中</span></dd></div>
+          <div><dt>角色</dt><dd>由中心指派。我幾乎一個人把它從提案做到可運作的系統——產品管理、UI/UX、前端與後端。大部分的程式碼與規格文件由 AI 撰寫；我負責指揮與審查。</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">01</span><h2>問題</h2></div>
+        <div class="prose">
+          <p>一位青少年球員的身分、體能檢測結果與比賽經歷，散落在紙本表單、球隊名單，以及協會幾套互不相通的系統裡。球探沒有共同的標準來比較球員，教練重複輸入別處已經有的資料，也沒有人分得出哪些紀錄已經核對過。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">02</span><h2>有誰參與</h2></div>
+        <div>
+          <ul class="room">
+            <li>
+              <h3>足球協會</h3>
+              <p>維持以他們的註冊系統作為身分資料的來源；未成年人資料的同意</p>
+            </li>
+            <li>
+              <h3>協會的註冊系統廠商</h3>
+              <p>系統架構討論（2026 年 9 月）</p>
+            </li>
+            <li>
+              <h3>中心</h3>
+              <p>指派這個專案</p>
+            </li>
+            <li class="me">
+              <h3>我</h3>
+              <p>PM、UI/UX、前後端</p>
+            </li>
+            <li>
+              <h3>運科人員</h3>
+              <p>批次輸入體能檢測</p>
+            </li>
+            <li>
+              <h3>教練</h3>
+              <p>搜尋球員、建立球隊名單</p>
+            </li>
+            <li>
+              <h3>賽事記錄人員</h3>
+              <p>登錄出賽名單，不會把同名球員搞混</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">03</span><h2>與協會合作</h2></div>
+        <div>
+          <div class="prose">
+            <p>2026 年 7 月我到足球協會簡報提案，之後與協會、運科團隊開了大約 4–6 次會。早期的決定：聚焦在 U14 到 U18；「位置」設為選填，因為青少年球員的位置還沒定型；在協會的註冊系統加上資料同意條款；體能檢測以國家隊現行的檢測項目為基礎。</p>
+          </div>
+          <ol class="tl" aria-label="時間軸">
+            <li><time datetime="2026-07-01">2026/7/1</time><span>向協會簡報提案</span></li>
+            <li><span class="d">接著</span><span>欄位規格與紙本紀錄表</span></li>
+            <li><span class="d">接著</span><span>第二次工作會議</span></li>
+            <li><time datetime="2026-09-01">2026/9/1</time><span>與註冊系統廠商開會</span></li>
+            <li><time datetime="2026-09-03">2026/9/3</time><span>提案簡報</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">04</span><h2>決策一——<span class="nb">同一筆資料，</span><span class="nb">不讓任何人</span><span class="nb">輸入兩次</span></h2></div>
+        <div>
+          <div class="prose">
+            <p>最難的問題是：哪些資料歸誰。球員與教練的身分資料來自協會的註冊系統，唯讀。身高、體重、體能檢測、收藏清單與比賽紀錄，則在本系統建立。</p>
+            <p>比賽紀錄是轉折點：我們原本以為可以從協會同步，後來才知道協會並沒有儲存這些資料。所以我們設計了賽事記錄人員這個角色，依紙本比賽紀錄表登錄出賽名單、進球與紅黃牌——從資料庫挑選球員，而不是手打姓名，兩位同名的球員就不會被搞混。</p>
+          </div>
+
+          <figure class="src">
+            <!-- desktop: side by side -->
+            <svg class="src-d" viewBox="0 0 720 260" role="img" aria-labelledby="src-t">
+              <title id="src-t">資料從哪裡來。足協的註冊系統提供身分資料，唯讀，單向同步。本系統建立身高體重、體能檢測、收藏清單與比賽紀錄。比賽紀錄從同步改為人工登錄。</title>
+              <rect x="1" y="40" width="250" height="180" rx="14" fill="#FBF9F5" stroke="rgba(28,26,23,.25)" stroke-dasharray="5 4"/>
+              <text x="20" y="70" class="lbl">足協</text>
+              <text x="20" y="96" font-size="15" font-weight="700">註冊系統</text>
+              <rect x="20" y="120" width="212" height="44" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/>
+              <text x="34" y="147" font-size="14">身分資料（球員、教練）</text>
+              <text x="20" y="196" font-size="12.5" fill="#736D62">唯讀</text>
+
+              <line x1="258" y1="142" x2="452" y2="142" stroke="#B0822B" stroke-width="2"/>
+              <path d="M452 136 L464 142 L452 148 Z" fill="#B0822B"/>
+              <text x="361" y="130" font-size="12.5" text-anchor="middle" fill="#736D62">單向同步</text>
+              <text x="361" y="186" font-size="12.5" text-anchor="middle" class="acc" font-weight="700">比賽紀錄：</text>
+              <text x="361" y="204" font-size="12.5" text-anchor="middle" class="acc">從同步</text>
+              <text x="361" y="222" font-size="12.5" text-anchor="middle" class="acc">改為人工登錄</text>
+
+              <rect x="470" y="10" width="249" height="240" rx="14" fill="#FBF9F5" stroke="#B0822B" stroke-width="2"/>
+              <text x="489" y="40" class="lbl acc">本系統</text>
+              <text x="489" y="66" font-size="15" font-weight="700">在這裡建立</text>
+              <rect x="489" y="82" width="212" height="34" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="503" y="104" font-size="14">身高體重</text>
+              <rect x="489" y="122" width="212" height="34" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="503" y="144" font-size="14">體能檢測</text>
+              <rect x="489" y="162" width="212" height="34" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="503" y="184" font-size="14">收藏清單</text>
+              <rect x="489" y="202" width="212" height="34" rx="8" fill="#fff" stroke="#B0822B"/><text x="503" y="224" font-size="14">比賽紀錄</text>
+            </svg>
+            <!-- mobile: stacked -->
+            <svg class="src-m" viewBox="0 0 330 470" role="img" aria-labelledby="src-tm">
+              <title id="src-tm">資料從哪裡來。足協的註冊系統提供身分資料，唯讀，單向同步。本系統建立身高體重、體能檢測、收藏清單與比賽紀錄。比賽紀錄從同步改為人工登錄。</title>
+              <rect x="1" y="1" width="328" height="130" rx="14" fill="#FBF9F5" stroke="rgba(28,26,23,.25)" stroke-dasharray="5 4"/>
+              <text x="18" y="28" class="lbl">足協</text>
+              <text x="18" y="52" font-size="15" font-weight="700">註冊系統</text>
+              <rect x="18" y="66" width="292" height="36" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/>
+              <text x="32" y="89" font-size="14">身分資料（球員、教練）</text>
+              <text x="18" y="122" font-size="12.5" fill="#736D62">唯讀</text>
+
+              <line x1="60" y1="134" x2="60" y2="196" stroke="#B0822B" stroke-width="2"/>
+              <path d="M54 196 L60 208 L66 196 Z" fill="#B0822B"/>
+              <text x="76" y="160" font-size="12.5" fill="#736D62">單向同步</text>
+              <text x="76" y="182" font-size="12.5" class="acc" font-weight="700">比賽紀錄：</text>
+              <text x="76" y="199" font-size="12.5" class="acc">從同步改為人工登錄</text>
+
+              <rect x="1" y="212" width="328" height="256" rx="14" fill="#FBF9F5" stroke="#B0822B" stroke-width="2"/>
+              <text x="18" y="240" class="lbl acc">本系統</text>
+              <text x="18" y="264" font-size="15" font-weight="700">在這裡建立</text>
+              <rect x="18" y="278" width="292" height="36" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="32" y="301" font-size="14">身高體重</text>
+              <rect x="18" y="322" width="292" height="36" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="32" y="345" font-size="14">體能檢測</text>
+              <rect x="18" y="366" width="292" height="36" rx="8" fill="#fff" stroke="rgba(28,26,23,.13)"/><text x="32" y="389" font-size="14">收藏清單</text>
+              <rect x="18" y="410" width="292" height="36" rx="8" fill="#fff" stroke="#B0822B"/><text x="32" y="433" font-size="14">比賽紀錄</text>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>決策二——<span class="nb">六種角色，</span><span class="nb">六種視角</span></h2></div>
+        <div>
+          <ul class="roles">
+            <li>
+              <h3>一般民眾</h3>
+              <p>聯賽總覽、賽程與賽果，以運動雜誌的方式呈現。</p>
+              <!-- TEMPORARY: stand-in crop of the public league overview until a public-home screenshot (demo data, no youth photos) is ready -->
+              <figure>
+                <a href="../../../assets/shots/football/public-league-temp.jpg" aria-label="開啟原尺寸圖片：公開的聯賽賽果">
+                  <img src="../../../assets/shots/football/public-league-temp.jpg" alt="公開的聯賽賽果區塊：賽事層級、賽事與分組的篩選器，以及一場已結束的第一輪比賽，比數 1–2" loading="lazy" width="1022" height="212">
+                </a>
+                <figcaption>公開的聯賽總覽：依賽事與輪次呈現賽果（展示資料）。隊名已模糊處理。</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>球員</h3>
+              <p>唯讀的「數位護照」——體能雷達圖、成長趨勢、比賽經歷。</p>
+              <figure>
+                <a href="../../../assets/shots/football/passport-tests.jpg" aria-label="開啟原尺寸圖片：球員護照，體能檢測">
+                  <img src="../../../assets/shots/football/passport-tests.jpg" alt="球員護照視窗，以折線圖呈現一項體能檢測隨時間的變化" loading="lazy" width="1568" height="726">
+                </a>
+                <figcaption>球員護照：體能檢測的成長趨勢。姓名與編號已模糊處理。</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>教練</h3>
+              <p>搜尋全國資料庫，把球員存進球隊名單。</p>
+              <figure>
+                <a href="../../../assets/shots/football/coach-search.jpg" aria-label="開啟原尺寸圖片：教練搜尋">
+                  <img src="../../../assets/shots/football/coach-search.jpg" alt="教練搜尋：左邊是篩選器，右邊是球員表，列出位置、梯隊與檢測數值，每列都有收藏按鈕" loading="lazy" width="1568" height="726">
+                </a>
+                <figcaption>教練視角：搜尋球員，一鍵加入收藏清單。姓名與編號已模糊處理。</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>運科人員</h3>
+              <p>以試算表的方式為整支球隊批次輸入，可直接從 Excel 貼上，數值超出範圍時立即警示。</p>
+              <figure>
+                <a href="../../../assets/shots/football/sci-batch-entry.jpg" aria-label="開啟原尺寸圖片：批次輸入">
+                  <img src="../../../assets/shots/football/sci-batch-entry.jpg" alt="批次輸入：試算表樣式的表格，每項體能檢測一欄" loading="lazy" width="1568" height="772">
+                </a>
+                <figcaption>運科人員：試算表式的批次輸入——可從 Excel 貼上。</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>賽事記錄人員</h3>
+              <p>出賽名單、進球、紅黃牌與比數。</p>
+              <figure>
+                <a href="../../../assets/shots/football/match-record.jpg" aria-label="開啟原尺寸圖片：比賽紀錄">
+                  <img src="../../../assets/shots/football/match-record.jpg" alt="比賽紀錄：上方是比賽資訊與比數，下方是兩隊各一塊的出賽名單" loading="lazy" width="1568" height="772">
+                </a>
+                <figcaption>賽事記錄人員：出賽名單、進球、紅黃牌與比數（展示用比賽）。</figcaption>
+              </figure>
+            </li>
+            <li>
+              <h3>協會管理者</h3>
+              <p>依目標賽事、梯隊、位置與體能門檻篩選。</p>
+              <figure>
+                <a href="../../../assets/shots/football/assoc-filter.jpg" aria-label="開啟原尺寸圖片：協會篩選">
+                  <img src="../../../assets/shots/football/assoc-filter.jpg" alt="協會管理者視角：篩選面板有賽事、梯隊、位置與體能滑桿，旁邊是一張簡短的結果表" loading="lazy" width="1568" height="772">
+                </a>
+                <figcaption>協會管理者：依賽事、梯隊、位置與體能門檻篩選。姓名與編號已模糊處理。</figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <div class="shots">
+            <figure>
+              <a href="../../../assets/shots/football/passport-matches.jpg" aria-label="開啟原尺寸圖片：球員護照，比賽">
+                <img src="../../../assets/shots/football/passport-matches.jpg" alt="球員護照視窗，顯示生涯比賽數據表" loading="lazy" width="1568" height="726">
+              </a>
+              <figcaption>球員護照：生涯比賽數據。姓名與編號已模糊處理。</figcaption>
+            </figure>
+            <figure>
+              <a href="../../../assets/shots/football/coach-shortlist.jpg" aria-label="開啟原尺寸圖片：教練的收藏清單">
+                <img src="../../../assets/shots/football/coach-shortlist.jpg" alt="教練收藏的球員，每位都標上一個或多個收藏清單" loading="lazy" width="1568" height="726">
+              </a>
+              <figcaption>教練視角：收藏清單（先發候選、U16 觀察名單、傷後追蹤）。姓名與編號已模糊處理。</figcaption>
+            </figure>
+          </div>
+
+          <div class="prose" style="margin-top:28px">
+            <p>公開頁面採用雜誌風格，讓每位球員的紀錄讀起來像一篇封面故事；工作頁面則使用高密度表格，並守住一條規則：標題與裝飾絕不犧牲表格密度。提供淺色與深色主題，以及三個斷點（375／768／1440 px）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>目前進度</h2></div>
+        <div class="prose">
+          <p>為了與中心其他系統一致，後端從 Node 改寫成 Laravel，目前在測試伺服器上運作。運科與比賽紀錄頁面已經串接；教練、球員與協會頁面仍使用範例資料。協會資料同步還在等協會提供介面規格——這是專案目前最主要的卡關點。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <div><small>返回</small><a href="../../index.html#work">← 全部精選作品</a></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span>© 洪胤哲</span><a href="mailto:injrhung@gmail.com">injrhung@gmail.com</a></div>
+  </footer>
+
+</body>
+</html>
