@@ -56,8 +56,8 @@ video.photo::-webkit-media-controls,video.photo::-webkit-media-controls-start-pl
 .layer.c .photo{object-position:50% 10%;background-position:50% 10%}
 /* the still frame sits under each video; the video stays hidden until it is really playing, so Safari never shows its play button */
 .still{background-size:cover;background-repeat:no-repeat}
-video.photo{opacity:0;transition:opacity .4s linear}
-video.photo.on{opacity:1}
+video.photo{opacity:0}                                  /* no transition on the way out: a refused or stopped video is gone at once, play button and all */
+video.photo.on{opacity:1;transition:opacity .4s linear}
 .layer.b,.layer.c{opacity:0}
 html:not(.light-fx) .glint,html:not(.light-fx) .rays{display:none}
 .rays{position:absolute;inset:-20% -10% 0;mix-blend-mode:screen;pointer-events:none;opacity:.55;animation:sway 9s ease-in-out infinite alternate}
@@ -763,8 +763,8 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
     var seen=[oB<1&&oC<1, oB>0&&oC<1, oC>0];             // a sits under b, b under c: fully covered = not seen
     vids.forEach(function(v,i){
       if(!v) return;
-      if(!halt&&seen[i]){ if(v.paused){var pr=v.play(); if(pr&&pr.catch) pr.catch(function(e){if(e&&e.name==='NotAllowedError') setBlocked(true)})} }
-      else v.pause();                                    // also on an idle video: cancels the pending autoplay
+      if(!halt&&seen[i]){ v._held=false; if(v.paused){var pr=v.play(); if(pr&&pr.catch) pr.catch(function(e){if(e&&e.name==='NotAllowedError'){v.classList.remove('on'); setBlocked(true)}})} }
+      else {v._held=true; v.pause()}                     // also on an idle video: cancels the pending autoplay
     });
   }
   /* autoplay refused (e.g. Safari in Low Power Mode): the poster photo stays up, so bring back the light effects
@@ -779,12 +779,18 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
     if(!blocked) return;
     var left=vids.length, done=function(){if(--left<=0) syncVideos()};
     vids.forEach(function(v){                           // a gesture frees only the videos played during it, so touch all three
+      v._held=false;
       var pr=v.play();
       if(pr&&pr.then) pr.then(function(){setBlocked(false);done()},done); else done();
     });
   }
   ['pointerdown','touchend','click','keydown'].forEach(function(t){window.addEventListener(t,unlock,true)});
-  vids.forEach(function(v){v.addEventListener('playing',function(){setBlocked(false);v.classList.add('on')})});
+  vids.forEach(function(v){
+    v.addEventListener('playing',function(){if(v.paused) return; setBlocked(false);v.classList.add('on')});
+    /* a pause we did not ask for is the browser stopping the video (Low Power Mode, data saver): hide it again,
+       or Safari draws its play button over the still frame */
+    v.addEventListener('pause',function(){if(v._held||!v.paused) return; v.classList.remove('on'); setBlocked(true)});
+  });
   if(reduce.addEventListener) reduce.addEventListener('change',syncVideos); else if(reduce.addListener) reduce.addListener(syncVideos);
   var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
   var span=function(p,a,b){return clamp((p-a)/(b-a),0,1)};
@@ -858,7 +864,6 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
     layerC.style.filter=t4>0?'blur('+(t4*5).toFixed(1)+'px)':'none';
     quiet=t4;
     lampOn=ease(span(p,.52,.62));
-    var lr=Math.max(W,H)*.30;
     var bw=boardEls[0].offsetWidth;
     var grid=gridAt(bw);
     var fx=narrow?.5:.245, fy=narrow?.30:.565, fs=narrow?Math.min(1.25,(W-48)/bw):1.6;
@@ -877,15 +882,13 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
       riseY=riseY*(1-f)-df*70*b.k;
       blur=blur*(1-f)+df*7; op=mix(op,1,f)*(1-df*(narrow?1:.72));
       if(hover===i&&df>.3){blur*=.3;op=Math.min(1,op+.4)}       // the others wake up under the pointer
-      var dl=Math.sqrt((x-lx)*(x-lx)+(y+riseY-ly)*(y+riseY-ly)), lit=Math.max(f,ease(clamp(1-dl/lr,0,1))*lampOn);   // how much of the lamp falls on this board
-      var br=mix(.3,1,lit), sa=mix(.35,1,lit);
       if(i===0) el.style.setProperty('--flag',(local>=.98?1-t4:0).toFixed(2));
       el.style.setProperty('--cap',f.toFixed(2));
       el.style.opacity=op.toFixed(3);
       el.style.zIndex=f>.4?5:'';
       el.classList.toggle('live',op>.22);
       el.tabIndex=op>.22?0:-1;
-      el.style.filter=(blur>.15?'blur('+blur.toFixed(1)+'px) ':'')+(br<.995?'brightness('+br.toFixed(3)+') saturate('+sa.toFixed(3)+')':'')||'none';
+      el.style.filter=blur>.15?'blur('+blur.toFixed(1)+'px)':'none';   // all six at full brightness: the lamp is only a glow, it no longer dims the boards it is not on
       el.style.transform='translate3d(calc('+(x-bw/2).toFixed(1)+'px + var(--mx)*-8px),calc('+(y-bw*.335+riseY).toFixed(1)+'px + var(--my)*-5px),'+z.toFixed(0)+'px) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg) rotateZ('+rz.toFixed(2)+'deg) scale('+s.toFixed(3)+')';
       boardPos[i]={x:x,y:y+riseY,w:bw*s,h:bw*s*.67,on:op>.35&&f<.5};
     }
