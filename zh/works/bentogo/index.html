@@ -20,6 +20,27 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
 .bg-back{position:fixed;top:20px;left:20px;z-index:50;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);color:#1F6E6E;font-size:13px;font-weight:500;padding:9px 16px 9px 12px;border-radius:20px;border:1px solid rgba(31,110,110,.15);text-decoration:none;}
 .bg-back:hover{background:#fff;color:#FF8A3D;text-decoration:none;}
 .bg-top{position:fixed;top:20px;left:20px;z-index:50;display:flex;align-items:center;gap:8px}.bg-top .bg-back{position:static}.bg-top .bg-lang{font-weight:700;padding:9px 14px}
+
+/* ---- narrow screens ---- */
+.bg-stack>div,.bg-process>div,.bg-site>div,.bg-swatches>div{min-width:0}
+@media (max-width:720px){
+  .bg-stack,.bg-process{grid-template-columns:1fr!important}
+  .bg-process{gap:6px!important}
+  .bg-process>div:nth-child(even){transform:rotate(90deg)}
+  .bg-site{grid-template-columns:repeat(2,1fr)!important}
+  .bg-swatches{grid-template-columns:repeat(3,1fr)!important}
+  .bg-hero-icons{gap:24px!important}
+  .bg-hero-cta{flex-wrap:wrap}
+  .bg-hero h1{font-size:34px!important}
+}
+@media (max-width:420px){
+  .bg-swatches{grid-template-columns:repeat(2,1fr)!important}
+}
+@media (max-width:1000px){
+  /* the iPad prototype keeps its tablet layout and slides sideways inside its own box */
+  .bg-demo-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:64px;margin-bottom:-64px}
+  .bg-device{min-width:960px;box-sizing:border-box}
+}
 </style>
 </head>
 <body>
@@ -32,7 +53,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
 <div>
 
 <!-- ============ HERO ============ -->
-<section style="background:linear-gradient(165deg,#FFF9F1 0%,#F5F3F1 70%);padding:92px 24px 76px;text-align:center">
+<section class="bg-hero" style="background:linear-gradient(165deg,#FFF9F1 0%,#F5F3F1 70%);padding:92px 24px 76px;text-align:center">
   <div style="width:96px;height:96px;margin:0 auto;border-radius:24px;background:linear-gradient(135deg,#F1AB51,#FF8A3D);display:grid;place-items:center;box-shadow:0 14px 34px rgba(255,138,61,.32)">
     <div style="width:50px;height:50px;background:#fff;border-radius:11px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;padding:7px;box-sizing:border-box">
       <div style="background:#F1AB51;border-radius:3px"></div>
@@ -44,7 +65,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
   <div style="margin-top:18px;font:600 28px 'Barlow Condensed';letter-spacing:2px;color:#1F6E6E">BentoGo</div>
   <h1 style="margin:12px auto 0;max-width:780px;font:700 46px/1.35 'Noto Sans TC';color:#3B3B3B">大量訂單外送服務<br>後台管理系統</h1>
   <p style="margin:16px 0 0;font-size:18px;letter-spacing:8px;color:#FF8A3D;font-weight:500">智慧整合訂單　提供最佳路徑</p>
-  <div style="display:flex;justify-content:center;gap:56px;margin-top:44px">
+  <div class="bg-hero-icons" style="display:flex;justify-content:center;gap:56px;margin-top:44px">
     <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
       <div style="width:64px;height:64px;border-radius:50%;border:2px solid #FF8A3D;display:grid;place-items:center;font-size:24px;color:#FF8A3D;background:#fff">☰</div>
       <div style="font:600 15px 'Barlow Condensed';letter-spacing:1.5px;color:#9B8673">ORDERS</div>
@@ -58,7 +79,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
       <div style="font:600 15px 'Barlow Condensed';letter-spacing:1.5px;color:#9B8673">DELIVER</div>
     </div>
   </div>
-  <div style="margin-top:44px;display:flex;justify-content:center;gap:14px">
+  <div class="bg-hero-cta" style="margin-top:44px;display:flex;justify-content:center;gap:14px">
     <a href="https://www.behance.net" target="_blank" style="display:inline-block;padding:13px 30px;border-radius:999px;background:#1F6E6E;color:#fff;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:1px">View on Behance ↗</a>
     <button class="bg-scrolldemo" style="padding:13px 30px;border-radius:999px;border:2px solid #FF8A3D;background:transparent;color:#FF8A3D;font:500 14px 'Noto Sans TC';letter-spacing:1px;cursor:pointer">直接體驗原型 ↓</button>
   </div>
@@ -69,7 +90,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
 <section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
   <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">01 · OVERVIEW</div>
   <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">專案概要</h2>
-  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:26px;align-items:stretch">
+  <div class="bg-stack" style="display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:26px;align-items:stretch">
     <div style="background:#fff;border-radius:16px;padding:28px 30px;line-height:2">
       <p style="margin:0">Covid-19 疫情期間，台灣便當業者的外送需求大幅增加。然而現有外送平台<strong style="color:#3B3B3B">不符合大量訂餐的作業模式</strong>：外送載具無法承載大訂單、平台服務費高昂，都降低了業者的使用意願。</p>
       <p style="margin:14px 0 0">BentoGo 針對<strong style="color:#3B3B3B">大訂單、高峰時段</strong>的場景，為便當業者打造專屬的訂單整合與外送調度後台。</p>
@@ -90,7 +111,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
 <section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
   <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">02 · PROCESS</div>
   <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">設計流程</h2>
-  <div style="display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;gap:0;align-items:center;margin-top:26px">
+  <div class="bg-process" style="display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;gap:0;align-items:center;margin-top:26px">
     <div style="background:#fff;border-radius:14px;padding:20px;border-top:4px solid #F1AB51">
       <div style="font:700 17px 'Barlow Condensed';letter-spacing:1px;color:#3B3B3B">RESEARCH</div>
       <div style="font-size:13px;margin-top:8px;line-height:1.9">背景研究<br>↓<br>使用者旅程地圖</div>
@@ -117,7 +138,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
 <section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
   <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">03 · PROBLEM → SOLUTION</div>
   <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">問題描述與解決方法</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px">
+  <div class="bg-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:26px">
     <div style="background:#fff;border-radius:16px;padding:26px 28px;border-top:4px solid #FF827F">
       <div style="font-weight:700;color:#FF827F;font-size:16px;letter-spacing:2px">問題描述</div>
       <div style="display:flex;flex-direction:column;gap:14px;margin-top:18px">
@@ -203,7 +224,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
       </div>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px">
+  <div class="bg-stack" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px">
     <div style="background:#fff;border-radius:14px;padding:22px 24px;border-top:4px solid #FF827F">
       <div style="font-weight:700;color:#3B3B3B;font-size:15px">尖峰處理路線壓力大</div>
       <p style="margin:10px 0 0;font-size:13.5px;line-height:1.9">高峰時段訂單湧入，排單人員必須在極短時間內決定配送順序與路線。</p>
@@ -223,7 +244,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
 <section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
   <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">05 · CONCEPT</div>
   <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">新概念：整合三個系統</h2>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px">
+  <div class="bg-stack" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px">
     <div style="background:#fff;border-radius:16px;padding:24px 26px">
       <div style="font:600 13px 'Barlow Condensed';letter-spacing:2px;color:#9B8673">APP · 外送員</div>
       <div style="font-weight:700;font-size:17px;color:#3B3B3B;margin-top:8px">外送導航工具</div>
@@ -265,7 +286,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
   <div style="margin-top:26px;text-align:center">
     <div style="display:inline-block;background:linear-gradient(90deg,#F1AB51,#FF8A3D);color:#fff;font-weight:700;font-size:15px;padding:12px 34px;border-radius:12px">餐館訂單管理系統</div>
     <div style="width:2px;height:22px;background:#CABD97;margin:0 auto"></div>
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;text-align:left">
+    <div class="bg-site" style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;text-align:left">
       <div style="background:#fff;border-radius:12px;padding:16px 16px;border-top:3px solid #CABD97">
         <div style="font-weight:700;font-size:14px;color:#3B3B3B">登入頁</div>
         <div style="font-size:12.5px;margin-top:8px;line-height:1.9">帳號驗證</div>
@@ -294,7 +315,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
 <section style="max-width:1060px;margin:0 auto;padding:72px 24px 0">
   <div style="font:600 14px 'Barlow Condensed';letter-spacing:4px;color:#FF8A3D">07 · STYLE GUIDE</div>
   <h2 style="margin:8px 0 0;font:700 30px/1.3 'Noto Sans TC';color:#1F6E6E">Style Guide</h2>
-  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px">
+  <div class="bg-swatches" style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:26px">
     <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#F1AB51"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#F1AB51</div><div style="font-size:11.5px">主色橘 · 漸層起</div></div></div>
     <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#FF8A3D"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#FF8A3D</div><div style="font-size:11.5px">主色橘 · 強調</div></div></div>
     <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#FF827F"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#FF827F</div><div style="font-size:11.5px">警示／異常</div></div></div>
@@ -302,7 +323,7 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
     <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#9B8673"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#9B8673</div><div style="font-size:11.5px">輔助深棕</div></div></div>
     <div style="background:#fff;border-radius:12px;overflow:hidden"><div style="height:74px;background:#F5F3F1;border-bottom:1px solid #EEE"></div><div style="padding:10px 12px"><div style="font:600 13px 'Barlow Condensed';color:#3B3B3B">#F5F3F1</div><div style="font-size:11.5px">背景淺灰</div></div></div>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+  <div class="bg-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
     <div style="background:#fff;border-radius:14px;padding:24px 26px">
       <div style="font-size:12px;color:#9B8673;letter-spacing:2px">中文 · NOTO SANS TC（PINGFANGHK 替代）</div>
       <div style="margin-top:12px;font-size:26px;color:#3B3B3B;font-weight:700">智慧整合訂單</div>
@@ -336,11 +357,13 @@ a{color:#FF8A3D}a:hover{color:#F1AB51}
       <p style="margin:10px 0 0;font-size:13.5px">任意輸入帳密即可登入 ｜ 開啟「模擬高峰模式」體驗訂單湧入 ｜ 智能排序中的訂單卡可拖曳調整</p>
     </div>
 
-    <div style="background:#2B2B2E;border-radius:36px;padding:20px;box-shadow:0 30px 60px rgba(43,43,46,.28)">
+    <div class="bg-demo-scroll">
+    <div class="bg-device" style="background:#2B2B2E;border-radius:36px;padding:20px;box-shadow:0 30px 60px rgba(43,43,46,.28)">
       <div style="position:relative;background:#F5F3F1;border-radius:18px;height:800px;overflow:hidden">
         <div id="demoRoot" style="position:absolute;inset:0"></div>
         <div id="overlayRoot"></div>
       </div>
+    </div>
     </div>
     <div style="text-align:center;margin-top:22px;font-size:12.5px;color:#9B8673">BentoGo © 2026 ｜ 洪胤哲 YinChe, Hung ｜ 假資料為高雄在地模擬情境，僅供作品展示</div>
   </div>
