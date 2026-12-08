@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亮點互動｜戶外互動廣告後台管理系統</title>
+<meta name="description" content="亮點互動 — 戶外互動廣告後台管理系統原型。客戶總覽、廣告點地圖／卡片檢視、即時互動趨勢圖、檔期日曆、優惠券核銷追蹤。">
+<link rel="alternate" hreflang="en" href="../../../works/ad-admin/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#F4F5FB; font-family:'Noto Sans TC',system-ui,sans-serif; color:#1B1F2E; }
+  a { color:#3355E8; text-decoration:none; }
+  a:hover { color:#2440B8; }
+  @keyframes toastIn { from { opacity:0; transform:translate(-50%,8px); } to { opacity:1; transform:translate(-50%,0); } }
+  @keyframes pulseDot { 0%,100% { box-shadow:0 0 0 0 rgba(43,198,180,.45);} 50% { box-shadow:0 0 0 6px rgba(43,198,180,0);} }
+
+  .am-back{position:fixed;top:16px;right:20px;z-index:60;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);color:#3355E8;font-size:13px;font-weight:700;padding:9px 16px;border-radius:20px;border:1px solid rgba(51,85,232,.15);text-decoration:none;box-shadow:0 2px 10px rgba(27,31,46,.06);}
+  .am-back:hover{background:#fff;color:#2440B8;text-decoration:none;}
+  .am-top{position:fixed;bottom:20px;right:20px;z-index:60;display:flex;align-items:center;gap:8px}.am-top .am-back{position:static}.am-top .am-lang{font-weight:700;padding:9px 14px}
+
+  .am-hovercard{cursor:pointer}
+  .am-hovercard:hover{transform:translateY(-3px) !important;box-shadow:0 10px 24px rgba(27,31,46,.10) !important}
+  .am-action-item:hover{background:rgba(27,31,46,.05) !important}
+  .am-action-item.danger:hover{background:rgba(240,80,110,.08) !important}
+  .am-plusbtn:hover{border-color:#8A90A6 !important;color:#6B7188 !important}
+  .am-coupon-row{background:#fff}
+  .am-coupon-row.selected{background:#F4F6FE}
+  .am-coupon-row:hover{background:#F8F9FD !important}
+</style>
+</head>
+<body>
+
+<div class="am-top">
+  <a href="../../../works/ad-admin/index.html" lang="en" hreflang="en" class="am-back am-lang">EN</a>
+  <a href="../../index.html#work" class="am-back">← 作品集</a>
+</div>
+
+<div style="min-height:100vh; display:flex; flex-direction:column;">
+  <div id="headerRoot"></div>
+  <div id="mainRoot"></div>
+</div>
+
+<div id="toastRoot"></div>
+
+<script>
+(function(){
+  var PRIMARY = '#3355E8', TEAL = '#2BC6B4', REDC = '#F0506E';
+
+  var months = [
+    { label:'2026/07', festival:null },
+    { label:'2026/08', festival:{label:'父親節檔期',start:0,len:2} },
+    { label:'2026/09', festival:{label:'中秋檔期',start:2,len:2} },
+    { label:'2026/10', festival:{label:'百貨週年慶',start:1,len:4} },
+    { label:'2026/11', festival:{label:'雙 11 購物節',start:1,len:1} },
+    { label:'2026/12', festival:{label:'聖誕跨年檔期',start:3,len:2} },
+    { label:'2027/01', festival:{label:'年終慶',start:0,len:2} },
+    { label:'2027/02', festival:{label:'農曆年檔期',start:0,len:3} }
+  ];
+
+  var ganttSpots = [
+    { name:'西門町商圈 LED', type:'商圈' },
+    { name:'信義 星辰百貨外牆', type:'百貨' },
+    { name:'台北車站 M6 出口', type:'捷運' },
+    { name:'高雄 海港購物廣場', type:'百貨' },
+    { name:'台中草悟道', type:'商圈' },
+    { name:'板橋車站 B1', type:'捷運' },
+    { name:'忠孝東路 候車亭', type:'候車亭' },
+    { name:'新竹 竹光購物中心', type:'百貨' }
+  ];
+
+  var coupons = [
+    { name:'NT$50 折價券', client:'家家福超市', spot:'西門町商圈 LED', issued:3200, redeemed:2410, status:'進行中', valid:'2026/07/31', stores:['全台門市','線上商城'] },
+    { name:'拿鐵買一送一', client:'晨光咖啡', spot:'台北車站 M6 出口', issued:2600, redeemed:1820, status:'進行中', valid:'2026/07/14', stores:['台北車站門市','站前門市','南陽門市'] },
+    { name:'全館 9 折券', client:'美妍生活館', spot:'台中草悟道', issued:1800, redeemed:990, status:'進行中', valid:'2026/07/20', stores:['台中公益店','草悟道店'] },
+    { name:'滿千折百', client:'書頁生活', spot:'信義 星辰百貨外牆', issued:2100, redeemed:1470, status:'進行中', valid:'2026/08/10', stores:['信義店','松山店'] },
+    { name:'黑糖珍奶第二杯半價', client:'糖丸茶舖', spot:'高雄 海港購物廣場', issued:1500, redeemed:830, status:'排程中', valid:'2026/08/01', stores:['海港廣場店','高雄三多店'] },
+    { name:'運動襪加購價', client:'動森運動用品', spot:'板橋車站 B1', issued:1280, redeemed:341, status:'已結束', valid:'2026/06/30', stores:['板橋店','中和店'] }
+  ];
+
+  var clients = [
+    { name:'家家福超市', tileBg:'#EAF3EC', tileFg:'#1E7A3C', total:6, active:4, inactive:2 },
+    { name:'書頁生活', tileBg:'#F2EFE9', tileFg:'#4A4136', total:4, active:3, inactive:1 },
+    { name:'晨光咖啡', tileBg:'#FBF3E6', tileFg:'#8C5A17', total:5, active:3, inactive:2 },
+    { name:'美妍生活館', tileBg:'#FDEDF3', tileFg:'#C2317A', total:3, active:2, inactive:1 },
+    { name:'動森運動用品', tileBg:'#E8F1FB', tileFg:'#1B5FAF', total:4, active:2, inactive:2 },
+    { name:'大樂量販', tileBg:'#EBF0FA', tileFg:'#26479E', total:6, active:5, inactive:1 },
+    { name:'73°C 烘焙', tileBg:'#FDF0EA', tileFg:'#B0512A', total:2, active:1, inactive:1 },
+    { name:'糖丸茶舖', tileBg:'#F5EFE6', tileFg:'#6B4A1E', total:3, active:2, inactive:1 }
+  ];
+
+  var spotBase = [
+    { name:'西門町商圈 LED', type:'商圈', mx:'30%', my:'28%' },
+    { name:'信義 星辰百貨外牆', type:'百貨', mx:'62%', my:'24%' },
+    { name:'台北車站 M6 出口', type:'捷運', mx:'46%', my:'18%' },
+    { name:'高雄 海港購物廣場', type:'百貨', mx:'34%', my:'82%' },
+    { name:'台中草悟道', type:'商圈', mx:'40%', my:'52%' },
+    { name:'板橋車站 B1', type:'捷運', mx:'24%', my:'34%' }
+  ];
+
+  var typeStyles = {
+    '捷運': { fg:'#1B5FAF', bg:'#E8F1FB' },
+    '百貨': { fg:'#8C4FB8', bg:'#F4ECFB' },
+    '商圈': { fg:'#B0702A', bg:'#FBF3E6' },
+    '候車亭': { fg:'#1E7A3C', bg:'#EAF3EC' }
+  };
+
+  var state = {
+    view:'dashboard', clientIdx:0, spotIdx:0, mapMode:false, period:'day', fav:false,
+    typeFilter:'全部', clientFilter:'全部', monthIdx:0, couponIdx:0
+  };
+
+  function rnd(seed){ var x = Math.sin(seed*991.7)*10000; return x - Math.floor(x); }
+
+  function spotData(ci, si){
+    var seed = ci*17 + si*3 + 5;
+    var users = 90 + Math.round(rnd(seed)*220);
+    var cTotal = 60 + Math.round(rnd(seed+1)*140);
+    var cTaken = Math.round(cTotal*(0.25+rnd(seed+2)*0.6));
+    var t = (rnd(seed+3)-0.38)*22;
+    var statusPick = rnd(seed+4);
+    var status = si<4 ? '上檔中' : (statusPick>0.5 ? '已下檔' : '待上檔');
+    return { users:users, cTaken:cTaken, cTotal:cTotal, trendNum:t, trend:(t>=0?'+':'−')+Math.abs(t).toFixed(1)+'%', status:status };
+  }
+
+  function computeSpots(ci){
+    return spotBase.map(function(b,i){
+      var d = spotData(ci, i);
+      var ts = typeStyles[b.type];
+      return Object.assign({}, b, d, {
+        tagFg: ts.fg, tagBg: ts.bg,
+        couponsLabel: d.status==='待上檔' ? '—' : (d.cTaken+'/'+d.cTotal),
+        trendColor: d.trendNum>=0 ? TEAL : REDC,
+        dotColor: d.status==='上檔中' ? TEAL : (d.status==='待上檔' ? '#F5B32F' : '#C7CBDA')
+      });
+    });
+  }
+
+  function chartSeries(ci, si, period){
+    var n = period==='day'?13:period==='week'?7:12;
+    var seed = ci*31 + si*7 + (period==='day'?0:period==='week'?100:200);
+    var vals = [];
+    for(var i=0;i<n;i++){
+      var wave = Math.sin((i/(n-1))*Math.PI*1.9 + rnd(seed)*3);
+      vals.push(Math.max(2, Math.round(10 + wave*6 + rnd(seed+i)*6)));
+    }
+    return vals;
+  }
+
+  function buildPath(vals){
+    var x0=46, x1=742, y0=24, y1=258;
+    var max = Math.max.apply(null, vals) * 1.15;
+    var pts = vals.map(function(v,i){ return [ x0 + (i/(vals.length-1))*(x1-x0), y1 - (v/max)*(y1-y0) ]; });
+    var d = 'M '+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+    for(var i=1;i<pts.length;i++){
+      var p0=pts[i-1], p1=pts[i];
+      var cx=(p0[0]+p1[0])/2;
+      d += ' C '+cx.toFixed(1)+' '+p0[1].toFixed(1)+', '+cx.toFixed(1)+' '+p1[1].toFixed(1)+', '+p1[0].toFixed(1)+' '+p1[1].toFixed(1);
+    }
+    var area = d + ' L '+x1+' '+y1+' L '+x0+' '+y1+' Z';
+    var last = pts[pts.length-1];
+    return { line:d, area:area, lastX:last[0], lastY:last[1], max:max };
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    clearTimeout(toastTimer);
+    document.getElementById('toastRoot').innerHTML = '<div style="position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:#1B1F2E;color:#fff;font-size:14px;font-weight:500;border-radius:10px;padding:12px 24px;box-shadow:0 10px 30px rgba(27,31,46,.3);animation:toastIn .2s ease;z-index:100;">'+msg+'</div>';
+    toastTimer = setTimeout(function(){ document.getElementById('toastRoot').innerHTML=''; }, 2200);
+  }
+
+  function drawQR(canvas){
+    if(!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var N=21, cell=88/N;
+    var seed = state.clientIdx*13 + state.spotIdx*5;
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,88,88);
+    ctx.fillStyle='#1B1F2E';
+    for(var r=0;r<N;r++){
+      for(var c=0;c<N;c++){
+        var inFinder = (r<7&&c<7)||(r<7&&c>=N-7)||(r>=N-7&&c<7);
+        if(inFinder) continue;
+        if(rnd(seed+r*N+c) > 0.52) ctx.fillRect(c*cell, r*cell, cell, cell);
+      }
+    }
+    function finder(x,y){
+      ctx.fillStyle='#1B1F2E'; ctx.fillRect(x,y,7*cell,7*cell);
+      ctx.fillStyle='#fff'; ctx.fillRect(x+cell,y+cell,5*cell,5*cell);
+      ctx.fillStyle='#1B1F2E'; ctx.fillRect(x+2*cell,y+2*cell,3*cell,3*cell);
+    }
+    finder(0,0); finder((N-7)*cell,0); finder(0,(N-7)*cell);
+  }
+
+  function headerHTML(){
+    var activeTab = state.view==='schedule' ? '檔期' : state.view==='coupons' ? '核銷' : '總覽';
+    var tabsHTML = ['總覽','檔期','核銷','收藏'].map(function(label){
+      var active = label===activeTab;
+      return '<div class="am-navtab" data-label="'+label+'" style="position:relative; padding:24px clamp(7px,1.1vw,14px) 20px; font-size:15px; font-weight:'+(active?700:500)+'; color:'+(active?PRIMARY:'#6B7188')+'; cursor:pointer; user-select:none; white-space:nowrap;">'+label+'<div style="position:absolute; left:7px; right:7px; bottom:0; height:3px; border-radius:3px 3px 0 0; background:'+(active?PRIMARY:'transparent')+';"></div></div>';
+    }).join('');
+    return '' +
+    '<header style="background:#fff; height:68px; display:flex; align-items:center; gap:clamp(14px,2.5vw,36px); padding:0 clamp(20px,3vw,40px); box-shadow:0 1px 0 rgba(27,31,46,.06); position:sticky; top:0; z-index:50;">' +
+      '<div id="logoHome" style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:none;">' +
+        '<div style="width:30px; height:30px; border-radius:8px; background:'+PRIMARY+'; display:grid; place-items:center;"><div style="width:14px; height:14px; border-radius:4px; background:#2BC6B4; transform:rotate(45deg);"></div></div>' +
+        '<div style="font-size:19px; font-weight:900; letter-spacing:.04em; color:#1B1F2E;">亮點互動</div>' +
+      '</div>' +
+      '<nav style="display:flex; gap:8px; flex:1;">'+tabsHTML+'</nav>' +
+      '<div style="display:flex; align-items:center; gap:clamp(12px,1.8vw,22px); flex:none;">' +
+        '<div style="display:flex; align-items:center; gap:10px; background:#F4F5FB; border-radius:999px; padding:9px 18px; width:clamp(120px,16vw,220px); min-width:0; overflow:hidden;">' +
+          '<svg width="15" height="15" viewBox="0 0 15 15" style="flex:none;"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="#8A90A6" stroke-width="1.6"></circle><line x1="10.5" y1="10.5" x2="14" y2="14" stroke="#8A90A6" stroke-width="1.6" stroke-linecap="round"></line></svg>' +
+          '<span style="font-size:13.5px; color:#8A90A6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">搜尋客戶或廣告點…</span>' +
+        '</div>' +
+        '<div style="position:relative; cursor:pointer;">' +
+          '<svg width="20" height="21" viewBox="0 0 20 21"><path d="M10 2.5a5.5 5.5 0 0 1 5.5 5.5c0 3.4 1 4.8 1.8 5.6.4.4.1 1.4-.6 1.4H3.3c-.7 0-1-1-.6-1.4.8-.8 1.8-2.2 1.8-5.6A5.5 5.5 0 0 1 10 2.5Z" fill="none" stroke="#1B1F2E" stroke-width="1.6"></path><path d="M8 17.5a2 2 0 0 0 4 0" fill="none" stroke="#1B1F2E" stroke-width="1.6" stroke-linecap="round"></path></svg>' +
+          '<div style="position:absolute; top:-5px; right:-7px; min-width:16px; height:16px; border-radius:8px; background:#F0506E; color:#fff; font-size:10.5px; font-weight:700; display:grid; place-items:center; padding:0 4px;">3</div>' +
+        '</div>' +
+        '<div style="display:flex; align-items:center; gap:10px; cursor:pointer;">' +
+          '<div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#2BC6B4,#3355E8); color:#fff; font-size:14px; font-weight:700; display:grid; place-items:center;">安</div>' +
+          '<span style="font-size:14.5px; font-weight:700; color:#1B1F2E;">林安琪</span>' +
+        '</div>' +
+      '</div>' +
+    '</header>';
+  }
+
+  function dashboardHTML(){
+    var totalActive = clients.reduce(function(a,c){return a+c.active;},0);
+    var totalInactive = clients.reduce(function(a,c){return a+c.inactive;},0);
+    var cardsHTML = clients.map(function(c,i){
+      return '<article class="am-hovercard am-client-card" data-idx="'+i+'" style="background:#fff; border-radius:14px; padding:22px 22px 20px; box-shadow:0 2px 10px rgba(27,31,46,.05); cursor:pointer; transition:transform .15s, box-shadow .15s;">' +
+        '<div style="display:flex; justify-content:flex-end; color:#B3B8C9; font-weight:900; letter-spacing:2px; line-height:.4;">…</div>' +
+        '<div style="height:64px; border-radius:10px; background:'+c.tileBg+'; display:grid; place-items:center; margin:2px 0 14px;"><span style="font-size:17px; font-weight:900; letter-spacing:.08em; color:'+c.tileFg+';">'+c.name+'</span></div>' +
+        '<div style="font-size:15.5px; font-weight:700; text-align:center; margin-bottom:16px;">'+c.name+'</div>' +
+        '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">' +
+          '<div style="text-align:center;"><div style="font-size:11.5px; color:#8A90A6; margin-bottom:4px; white-space:nowrap;">廣告點</div><div style="font-size:19px; font-weight:900; font-variant-numeric:tabular-nums;">'+c.total+'</div></div>' +
+          '<div style="text-align:center;"><div style="font-size:11.5px; color:#8A90A6; margin-bottom:4px; white-space:nowrap;">上檔中</div><div style="font-size:19px; font-weight:900; color:#2BC6B4; font-variant-numeric:tabular-nums;">'+c.active+'</div></div>' +
+          '<div style="text-align:center;"><div style="font-size:11.5px; color:#8A90A6; margin-bottom:4px; white-space:nowrap;">已下檔</div><div style="font-size:19px; font-weight:900; color:#8A90A6; font-variant-numeric:tabular-nums;">'+c.inactive+'</div></div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+    return '' +
+    '<main style="display:flex; gap:48px; padding:48px 48px 64px; flex:1; align-items:flex-start;">' +
+      '<aside style="width:230px; flex:none; position:sticky; top:116px; display:flex; flex-direction:column; gap:18px;">' +
+        '<div><h1 style="margin:0; font-size:27px; font-weight:900; letter-spacing:.01em;">客戶總覽</h1><p style="margin:8px 0 0; font-size:13.5px; line-height:1.7; color:#6B7188;">管理所有客戶與各自的互動廣告點</p></div>' +
+        '<button class="am-toast" data-msg="示範原型:此動作尚未串接" style="align-self:flex-start; background:'+PRIMARY+'; color:#fff; border:none; border-radius:10px; padding:13px 30px; font-size:15px; font-weight:700; font-family:inherit; cursor:pointer; box-shadow:0 6px 16px rgba(51,85,232,.28);">新增客戶</button>' +
+        '<div style="margin-top:26px; display:flex; flex-direction:column; gap:10px;">' +
+          '<div style="display:flex; justify-content:space-between; font-size:13.5px; color:#6B7188;"><span>客戶數</span><b style="color:#1B1F2E; font-variant-numeric:tabular-nums;">'+clients.length+'</b></div>' +
+          '<div style="display:flex; justify-content:space-between; font-size:13.5px; color:#6B7188;"><span>上檔中廣告點</span><b style="color:#2BC6B4; font-variant-numeric:tabular-nums;">'+totalActive+'</b></div>' +
+          '<div style="display:flex; justify-content:space-between; font-size:13.5px; color:#6B7188;"><span>已下檔</span><b style="color:#8A90A6; font-variant-numeric:tabular-nums;">'+totalInactive+'</b></div>' +
+        '</div>' +
+        '<div style="margin-top:40px; position:relative; height:120px;">' +
+          '<div style="position:absolute; left:8px; bottom:0; width:96px; height:60px; border-radius:12px; background:#2BC6B4; opacity:.85;"></div>' +
+          '<div style="position:absolute; left:56px; bottom:26px; width:64px; height:64px; border-radius:50%; background:'+PRIMARY+'; opacity:.9;"></div>' +
+          '<div style="position:absolute; left:120px; bottom:8px; width:34px; height:34px; border-radius:8px; background:#F0506E; opacity:.75; transform:rotate(18deg);"></div>' +
+        '</div>' +
+      '</aside>' +
+      '<section style="flex:1; display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:22px;">'+cardsHTML+'</section>' +
+    '</main>';
+  }
+
+  function clientHTML(){
+    var client = clients[state.clientIdx];
+    var spots = computeSpots(state.clientIdx);
+    var body;
+    if(state.mapMode){
+      var pinsHTML = spots.map(function(s,i){
+        var color = s.dotColor==='#C7CBDA' ? '#8A90A6' : PRIMARY;
+        return '<div class="am-spot-open" data-idx="'+i+'" style="position:absolute; left:'+s.mx+'; top:'+s.my+'; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer;">' +
+          '<div style="background:#fff; border-radius:8px; padding:6px 12px; font-size:12.5px; font-weight:700; box-shadow:0 3px 10px rgba(27,31,46,.14); white-space:nowrap;">'+s.name+'</div>' +
+          '<div style="width:14px; height:14px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:'+color+';"></div>' +
+        '</div>';
+      }).join('');
+      body = '<div style="position:relative; background:repeating-linear-gradient(-45deg,#EDEFF8 0 14px,#F6F7FC 14px 28px); border:1px dashed #C7CBDA; border-radius:16px; height:520px; overflow:hidden;">' +
+        '<div style="position:absolute; top:16px; left:20px; font-family:ui-monospace,Menlo,monospace; font-size:12px; color:#8A90A6;">// 台灣地圖底圖(待接圖資)</div>' +
+        pinsHTML +
+      '</div>';
+    } else {
+      var cardsHTML = spots.map(function(s,i){
+        return '<article class="am-hovercard am-spot-open" data-idx="'+i+'" style="background:#fff; border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(27,31,46,.05); cursor:pointer; transition:transform .15s, box-shadow .15s;">' +
+          '<div style="display:flex; align-items:center; gap:9px; margin-bottom:4px;">' +
+            '<i style="width:9px; height:9px; border-radius:50%; background:'+s.dotColor+'; flex:none;"></i>' +
+            '<div style="font-size:15.5px; font-weight:700; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'+s.name+'</div>' +
+            '<div style="color:#B3B8C9; font-weight:900; letter-spacing:2px; line-height:.4;">…</div>' +
+          '</div>' +
+          '<div style="display:inline-block; font-size:11.5px; font-weight:700; color:'+s.tagFg+'; background:'+s.tagBg+'; border-radius:6px; padding:3px 9px; margin:4px 0 16px;">'+s.type+'</div>' +
+          '<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">' +
+            '<div style="text-align:center;"><svg width="16" height="16" viewBox="0 0 16 16" style="margin-bottom:3px;"><circle cx="8" cy="5" r="3" fill="#1B1F2E"></circle><path d="M2.5 14a5.5 5.5 0 0 1 11 0Z" fill="#1B1F2E"></path></svg><div style="font-size:16.5px; font-weight:900; font-variant-numeric:tabular-nums;">'+s.users+'</div><div style="font-size:11px; color:#8A90A6;">互動人數</div></div>' +
+            '<div style="text-align:center;"><svg width="16" height="16" viewBox="0 0 16 16" style="margin-bottom:3px;"><path d="M1.5 5.5c0-1 .8-1.5 1.5-1.5h10c.7 0 1.5.5 1.5 1.5v1a1.8 1.8 0 0 0 0 3v1c0 1-.8 1.5-1.5 1.5H3c-.7 0-1.5-.5-1.5-1.5v-1a1.8 1.8 0 0 0 0-3Z" fill="#1B1F2E"></path><line x1="9.6" y1="4" x2="9.6" y2="12" stroke="#fff" stroke-width="1" stroke-dasharray="1.6 1.4"></line></svg><div style="font-size:16.5px; font-weight:900; font-variant-numeric:tabular-nums;">'+s.couponsLabel+'</div><div style="font-size:11px; color:#8A90A6;">優惠券</div></div>' +
+            '<div style="text-align:center;"><svg width="16" height="16" viewBox="0 0 16 16" style="margin-bottom:3px;"><path d="M1.5 11 6 6.5l3 3 5.5-5.5" fill="none" stroke="#1B1F2E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M10.5 4H14.5V8" fill="none" stroke="#1B1F2E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg><div style="font-size:16.5px; font-weight:900; color:'+s.trendColor+'; font-variant-numeric:tabular-nums;">'+s.trend+'</div><div style="font-size:11px; color:#8A90A6;">週趨勢</div></div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+      body = '<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:22px;">' +
+        cardsHTML +
+        '<button class="am-toast" data-msg="示範原型:此動作尚未串接" style="border:1.5px dashed #C7CBDA; border-radius:14px; background:transparent; min-height:190px; display:grid; place-items:center; cursor:pointer; font-family:inherit;">' +
+          '<span style="display:flex; flex-direction:column; align-items:center; gap:8px; color:#8A90A6; font-size:13.5px; font-weight:700;"><span style="font-size:30px; font-weight:400; line-height:1;">+</span>新增廣告點</span>' +
+        '</button>' +
+      '</div>';
+    }
+    return '' +
+    '<main style="display:flex; gap:48px; padding:48px 48px 64px; flex:1; align-items:flex-start;">' +
+      '<aside style="width:230px; flex:none; position:sticky; top:116px; display:flex; flex-direction:column; gap:16px;">' +
+        '<div id="backToDashboard" style="display:flex; align-items:center; gap:10px; cursor:pointer;">' +
+          '<svg width="18" height="14" viewBox="0 0 18 14"><path d="M7 1 1.5 7 7 13 M2 7h15" fill="none" stroke="#1B1F2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+          '<h1 style="margin:0; font-size:25px; font-weight:900;">'+client.name+'</h1>' +
+        '</div>' +
+        '<a href="#" class="am-toast" data-msg="示範原型:此動作尚未串接" style="font-size:14px; font-weight:700; color:'+PRIMARY+';">編輯客戶資料</a>' +
+        '<div style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; font-size:13.5px; color:#6B7188;"><span>廣告點數</span><b style="color:#1B1F2E; font-size:16px; font-variant-numeric:tabular-nums;">'+client.total+'</b></div>' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; font-size:13.5px; color:#6B7188;"><span style="display:flex; align-items:center; gap:7px;"><i style="width:8px; height:8px; border-radius:50%; background:#2BC6B4;"></i>上檔中</span><b style="color:#1B1F2E; font-size:16px; font-variant-numeric:tabular-nums;">'+client.active+'</b></div>' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; font-size:13.5px; color:#6B7188;"><span style="display:flex; align-items:center; gap:7px;"><i style="width:8px; height:8px; border-radius:50%; background:#C7CBDA;"></i>已下檔</span><b style="color:#1B1F2E; font-size:16px; font-variant-numeric:tabular-nums;">'+client.inactive+'</b></div>' +
+        '</div>' +
+        '<button class="am-toast" data-msg="示範原型:此動作尚未串接" style="align-self:flex-start; margin-top:10px; background:'+PRIMARY+'; color:#fff; border:none; border-radius:10px; padding:13px 28px; font-size:15px; font-weight:700; font-family:inherit; cursor:pointer; box-shadow:0 6px 16px rgba(51,85,232,.28);">新增廣告點</button>' +
+      '</aside>' +
+      '<section style="flex:1;">' +
+        '<div style="display:flex; justify-content:flex-end; margin-bottom:18px;">' +
+          '<button id="toggleMapBtn" style="display:flex; align-items:center; gap:8px; background:'+(state.mapMode?PRIMARY:'#fff')+'; color:'+(state.mapMode?'#fff':'#1B1F2E')+'; border:1px solid rgba(27,31,46,.12); border-radius:999px; padding:9px 18px; font-size:13.5px; font-weight:700; font-family:inherit; cursor:pointer;">' +
+            '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M1 3.5 5 1.8l4 1.7 4-1.7v8.7L9 12.2 5 10.5l-4 1.7Z M5 1.8v8.7 M9 3.5v8.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"></path></svg>' +
+            (state.mapMode?'卡片檢視':'地圖檢視') +
+          '</button>' +
+        '</div>' +
+        body +
+      '</section>' +
+    '</main>';
+  }
+
+  function spotHTML(){
+    var client = clients[state.clientIdx];
+    var spots = computeSpots(state.clientIdx);
+    var spot = spots[state.spotIdx];
+    var series = chartSeries(state.clientIdx, state.spotIdx, state.period);
+    var path = buildPath(series);
+    var lastVal = series[series.length-1];
+    var gridLines = [0,5,10,15,20,25].map(function(v){
+      var y = 258 - (v/path.max)*234;
+      return v<=path.max ? { y:y.toFixed(1), ty:(y+4).toFixed(1), label:String(v) } : null;
+    }).filter(Boolean);
+    var xLabelTexts = state.period==='day' ? ['00:00','04:00','08:00','12:00','16:00','20:00','24:00']
+      : state.period==='week' ? ['一','二','三','四','五','六','日']
+      : ['1月','3月','5月','7月','9月','11月'];
+    var xLabels = xLabelTexts.map(function(t,i){ return { label:t, x:(46+(i/(xLabelTexts.length-1))*696).toFixed(0) }; });
+
+    var gridLinesHTML = gridLines.map(function(g){
+      return '<line x1="46" x2="742" y1="'+g.y+'" y2="'+g.y+'" stroke="#E3E6F1" stroke-width="1" stroke-dasharray="2 5"></line><text x="34" y="'+g.ty+'" text-anchor="end" font-size="12" fill="#8A90A6" font-family="Noto Sans TC">'+g.label+'</text>';
+    }).join('');
+    var xLabelsHTML = xLabels.map(function(xl){
+      return '<text x="'+xl.x+'" y="292" text-anchor="middle" font-size="12" fill="#8A90A6" font-family="Noto Sans TC">'+xl.label+'</text>';
+    }).join('');
+    var periodTabsHTML = [['day','日'],['week','週'],['month','月']].map(function(p){
+      var active = state.period===p[0];
+      return '<button class="am-period" data-period="'+p[0]+'" style="border:none; border-radius:999px; padding:7px 20px; font-size:13.5px; font-weight:700; font-family:inherit; cursor:pointer; background:'+(active?'#fff':'transparent')+'; color:'+(active?'#1B1F2E':'#8A90A6')+'; box-shadow:'+(active?'0 2px 6px rgba(27,31,46,.12)':'none')+';">'+p[1]+'</button>';
+    }).join('');
+
+    var statusColor = spot.dotColor==='#C7CBDA' ? '#8A90A6' : spot.dotColor;
+    var spotNow = 8 + Math.round(rnd(state.spotIdx+40)*20);
+
+    return '' +
+    '<main style="display:flex; gap:44px; padding:48px 48px 64px; flex:1; align-items:flex-start;">' +
+      '<aside style="width:250px; flex:none; position:sticky; top:116px; display:flex; flex-direction:column; gap:22px;">' +
+        '<div id="backToClient" style="display:flex; align-items:center; gap:10px; cursor:pointer;">' +
+          '<svg width="18" height="14" viewBox="0 0 18 14"><path d="M7 1 1.5 7 7 13 M2 7h15" fill="none" stroke="#1B1F2E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+          '<h1 style="margin:0; font-size:23px; font-weight:900;">'+client.name+'</h1>' +
+        '</div>' +
+        '<div style="background:#fff; border-radius:14px; padding:20px; box-shadow:0 2px 10px rgba(27,31,46,.05); display:flex; flex-direction:column; gap:14px;">' +
+          '<div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:12.5px; color:#8A90A6;">狀態</span><span style="display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:700; color:'+statusColor+';"><i style="width:9px; height:9px; border-radius:50%; background:'+statusColor+'; animation:pulseDot 2s infinite;"></i>'+spot.status+'</span></div>' +
+          '<div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:12.5px; color:#8A90A6;">檔期</span><span style="font-size:13.5px; font-weight:700; font-variant-numeric:tabular-nums;">2026/07/01–07/14</span></div>' +
+          '<div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:12.5px; color:#8A90A6;">場域</span><span style="display:inline-block; font-size:11.5px; font-weight:700; color:'+spot.tagFg+'; background:'+spot.tagBg+'; border-radius:6px; padding:3px 9px;">'+spot.type+'</span></div>' +
+          '<div style="border-top:1px solid #EEF0F7; padding-top:16px; display:flex; gap:14px; align-items:center;">' +
+            '<canvas id="qrCanvas" width="88" height="88" style="width:88px; height:88px; border-radius:8px; flex:none;"></canvas>' +
+            '<div style="display:flex; flex-direction:column; gap:8px;"><span style="font-size:12.5px; color:#6B7188; line-height:1.6;">消費者掃碼進入互動遊戲</span><a href="#" class="am-toast" data-msg="QR Code 已下載(示範)" style="font-size:13.5px; font-weight:700;">下載 QR Code</a></div>' +
+          '</div>' +
+          '<div style="border-top:1px solid #EEF0F7; padding-top:14px; display:flex; flex-direction:column; gap:5px;"><span style="font-size:11.5px; color:#8A90A6;">建立於 2026/06/18</span><span style="font-size:11.5px; color:#8A90A6;">最後更新 2026/07/08</span></div>' +
+        '</div>' +
+        '<div style="display:flex; flex-direction:column; gap:4px;">' +
+          '<div id="toggleFavBtn" class="am-action-item" style="display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; cursor:pointer; font-size:14.5px; font-weight:700; color:'+(state.fav?REDC:PRIMARY)+';">' +
+            '<svg width="17" height="16" viewBox="0 0 17 16"><path d="M8.5 14.2 2.6 8.6a3.6 3.6 0 0 1 5-5.1l.9.9.9-.9a3.6 3.6 0 0 1 5 5.1Z" fill="'+(state.fav?REDC:'none')+'" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>' +
+            (state.fav?'已收藏':'收藏') +
+          '</div>' +
+          '<div class="am-toast am-action-item" data-msg="已建立廣告點複本(示範)" style="display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; cursor:pointer; font-size:14.5px; font-weight:700; color:'+PRIMARY+';">' +
+            '<svg width="16" height="16" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M11 3.5V3a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg>' +
+            '複製廣告點' +
+          '</div>' +
+          '<div class="am-toast am-action-item" data-msg="分享連結已複製(示範)" style="display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; cursor:pointer; font-size:14.5px; font-weight:700; color:'+PRIMARY+';">' +
+            '<svg width="16" height="17" viewBox="0 0 16 17"><path d="M8 1.5v9 M4.5 4.5 8 1.5l3.5 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M3 8v5.5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>' +
+            '分享報表' +
+          '</div>' +
+          '<div class="am-toast am-action-item danger" data-msg="示範原型:刪除需二次確認" style="display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; cursor:pointer; font-size:14.5px; font-weight:700; color:#F0506E;">' +
+            '<svg width="15" height="16" viewBox="0 0 15 16"><path d="M1.5 4h12 M5 4V2.5A1.5 1.5 0 0 1 6.5 1h2A1.5 1.5 0 0 1 10 2.5V4 M3 4l.7 9.2A1.5 1.5 0 0 0 5.2 14.5h4.6a1.5 1.5 0 0 0 1.5-1.3L12 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>' +
+            '刪除廣告點' +
+          '</div>' +
+        '</div>' +
+      '</aside>' +
+      '<section style="flex:1; background:#fff; border-radius:16px; box-shadow:0 4px 20px rgba(27,31,46,.06); padding:34px 38px 30px;">' +
+        '<div style="display:flex; align-items:flex-start; gap:24px; flex-wrap:wrap;">' +
+          '<div style="flex:1; min-width:220px;"><h2 style="margin:0; font-size:24px; font-weight:900;">'+spot.name+'</h2><a href="#" class="am-toast" data-msg="示範原型:此動作尚未串接" style="display:inline-block; margin-top:8px; font-size:14px; font-weight:700;">廣告點設定</a></div>' +
+          '<div style="display:flex; gap:40px; flex-wrap:wrap;">' +
+            '<div style="text-align:right;"><div style="font-size:12.5px; color:#8A90A6; margin-bottom:6px;">即時互動</div><div style="font-size:27px; font-weight:900; font-variant-numeric:tabular-nums;">'+spotNow+'</div></div>' +
+            '<div style="text-align:right;"><div style="font-size:12.5px; color:#8A90A6; margin-bottom:6px;">累積人數</div><div style="font-size:27px; font-weight:900; font-variant-numeric:tabular-nums;">'+spot.users+'</div></div>' +
+            '<div style="text-align:right;"><div style="font-size:12.5px; color:#8A90A6; margin-bottom:6px;">優惠券(已領/總量)</div><div style="font-size:27px; font-weight:900; font-variant-numeric:tabular-nums;">'+spot.couponsLabel+'</div></div>' +
+            '<div style="text-align:right;"><div style="font-size:12.5px; color:#8A90A6; margin-bottom:6px;">趨勢</div><div style="font-size:27px; font-weight:900; color:'+spot.trendColor+'; font-variant-numeric:tabular-nums;">'+spot.trend+'</div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex; justify-content:flex-end; margin:26px 0 10px;"><div style="display:flex; background:#F4F5FB; border-radius:999px; padding:4px;">'+periodTabsHTML+'</div></div>' +
+        '<svg viewBox="0 0 760 300" style="width:100%; display:block;">' +
+          '<defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+PRIMARY+'" stop-opacity="0.28"></stop><stop offset="100%" stop-color="'+PRIMARY+'" stop-opacity="0.02"></stop></linearGradient></defs>' +
+          gridLinesHTML +
+          '<path d="'+path.area+'" fill="url(#areaFill)"></path>' +
+          '<path d="'+path.line+'" fill="none" stroke="'+PRIMARY+'" stroke-width="2.5" stroke-linecap="round"></path>' +
+          '<circle cx="'+path.lastX.toFixed(1)+'" cy="'+path.lastY.toFixed(1)+'" r="6" fill="#fff" stroke="'+PRIMARY+'" stroke-width="2.5"></circle>' +
+          '<text x="'+path.lastX.toFixed(1)+'" y="'+(path.lastY-16).toFixed(1)+'" text-anchor="middle" font-size="17" font-weight="900" fill="'+PRIMARY+'" font-family="Noto Sans TC">'+lastVal+'</text>' +
+          xLabelsHTML +
+        '</svg>' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; border-top:1px solid #EEF0F7; padding-top:14px;">' +
+          '<span style="font-size:12.5px; color:#8A90A6;">資料每 5 分鐘更新・最後更新 14:32</span>' +
+          '<div style="display:flex; align-items:center; gap:14px;">' +
+            '<button id="prevSpotBtn" style="width:32px; height:32px; border-radius:50%; border:1px solid #E3E6F1; background:#fff; cursor:pointer; color:#1B1F2E; font-size:14px; display:grid; place-items:center;">‹</button>' +
+            '<span style="font-size:13px; color:#6B7188; font-variant-numeric:tabular-nums;">'+(state.spotIdx+1)+' / '+spots.length+'</span>' +
+            '<button id="nextSpotBtn" style="width:32px; height:32px; border-radius:50%; border:1px solid #E3E6F1; background:#fff; cursor:pointer; color:#1B1F2E; font-size:14px; display:grid; place-items:center;">›</button>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+    '</main>';
+  }
+
+  function scheduleHTML(){
+    var month = months[state.monthIdx];
+    var blockPalette = {};
+    clients.forEach(function(c){ blockPalette[c.name] = { bg:c.tileBg, fg:c.tileFg }; });
+
+    var rows = ganttSpots.filter(function(r){ return state.typeFilter==='全部' || r.type===state.typeFilter; }).map(function(r, ri){
+      var seed = ri*53 + state.monthIdx*7 + 11;
+      var items = [];
+      var w = 0;
+      while(w<5){
+        var len = Math.min(5-w, 1+Math.floor(rnd(seed+w)*3));
+        var cliPick = rnd(seed+w+50);
+        var empty = cliPick < 0.3;
+        var cli = clients[Math.floor(rnd(seed+w+90)*clients.length)].name;
+        if(empty){
+          for(var j=0;j<len;j++){
+            items.push({ isPlus:true, gridCol:(w+j+2)+' / span 1' });
+          }
+        } else {
+          var pal = blockPalette[cli];
+          items.push({ isPlus:false, gridCol:(w+2)+' / span '+len, client:cli, bg:pal.bg, fg:pal.fg });
+        }
+        w += len;
+      }
+      var ts = typeStyles[r.type];
+      return { name:r.name, type:r.type, tagFg:ts.fg, tagBg:ts.bg, items:items };
+    }).filter(function(r){ return state.clientFilter==='全部' || r.items.some(function(it){ return it.client===state.clientFilter; }); });
+
+    var weekHeads = ['第 1 週','第 2 週','第 3 週','第 4 週','第 5 週'].map(function(label,i){
+      return { label:label, range: i<4 ? (String(i*7+1).padStart(2,'0')+'–'+String(i*7+7).padStart(2,'0')) : '29–月底' };
+    });
+
+    var typeFilterHTML = ['全部','捷運','百貨','商圈','候車亭'].map(function(label){
+      var active = state.typeFilter===label;
+      return '<button class="am-typefilter" data-label="'+label+'" style="border:none; border-radius:999px; padding:7px 16px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; white-space:nowrap; background:'+(active?PRIMARY:'transparent')+'; color:'+(active?'#fff':'#6B7188')+';">'+label+'</button>';
+    }).join('');
+
+    var clientOptions = ['全部'].concat(clients.map(function(c){return c.name;}));
+    var clientOptHTML = clientOptions.map(function(co){
+      return '<option value="'+co+'"'+(co===state.clientFilter?' selected':'')+'>'+co+'</option>';
+    }).join('');
+
+    var festivalHTML = month.festival
+      ? '<div style="grid-column:'+(month.festival.start+2)+' / span '+month.festival.len+'; background:#FDF3E3; border:1px dashed #E8B75A; color:#9A6B14; border-radius:8px; display:flex; align-items:center; justify-content:center; gap:7px; font-size:12px; font-weight:700; padding:5px 10px;"><span style="width:7px; height:7px; border-radius:50%; background:#E8B75A;"></span>'+month.festival.label+'</div>'
+      : '';
+
+    var weekHeadsHTML = weekHeads.map(function(w){
+      return '<div style="text-align:center;"><div style="font-size:12.5px; font-weight:900;">'+w.label+'</div><div style="font-size:11px; color:#8A90A6; font-variant-numeric:tabular-nums;">'+w.range+'</div></div>';
+    }).join('');
+
+    var rowsHTML = rows.map(function(row){
+      var itemsHTML = row.items.map(function(it){
+        if(it.isPlus){
+          return '<button class="am-toast am-plusbtn" data-msg="示範原型:新增檔期尚未串接" style="grid-column:'+it.gridCol+'; border:1.5px dashed #DDE0EC; border-radius:9px; background:transparent; color:#B3B8C9; font-size:15px; cursor:pointer; min-height:36px; font-family:inherit;">+</button>';
+        }
+        return '<div style="grid-column:'+it.gridCol+'; background:'+it.bg+'; color:'+it.fg+'; border-radius:9px; padding:9px 12px; font-size:12.5px; font-weight:700; display:flex; align-items:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:default;">'+it.client+'</div>';
+      }).join('');
+      return '<div style="display:grid; grid-template-columns:220px repeat(5,1fr); gap:6px; align-items:stretch; padding:5px 0;">' +
+        '<div style="display:flex; align-items:center; gap:10px; min-width:0;"><span style="display:inline-block; flex:none; font-size:11px; font-weight:700; color:'+row.tagFg+'; background:'+row.tagBg+'; border-radius:6px; padding:2px 8px;">'+row.type+'</span><span style="font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'+row.name+'</span></div>' +
+        itemsHTML +
+      '</div>';
+    }).join('');
+
+    return '' +
+    '<main style="padding:44px 48px 64px; flex:1;">' +
+      '<div style="display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:24px;">' +
+        '<div><h1 style="margin:0; font-size:27px; font-weight:900;">檔期日曆</h1><p style="margin:8px 0 0; font-size:13.5px; color:#6B7188;">以廣告點為列、週為欄的檔期總覽</p></div>' +
+        '<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">' +
+          '<div style="display:flex; background:#fff; border-radius:999px; padding:4px; box-shadow:0 1px 4px rgba(27,31,46,.06);">'+typeFilterHTML+'</div>' +
+          '<select id="clientFilterSel" style="border:none; border-radius:999px; padding:9px 16px; font-size:13px; font-weight:700; font-family:inherit; cursor:pointer; background:#fff; color:#1B1F2E; box-shadow:0 1px 4px rgba(27,31,46,.06);">'+clientOptHTML+'</select>' +
+          '<div style="display:flex; align-items:center; gap:10px; background:#fff; border-radius:999px; padding:4px 6px; box-shadow:0 1px 4px rgba(27,31,46,.06);">' +
+            '<button id="prevMonthBtn" style="width:30px; height:30px; border-radius:50%; border:none; background:transparent; cursor:pointer; font-size:15px; color:#1B1F2E;">‹</button>' +
+            '<span style="font-size:14px; font-weight:900; font-variant-numeric:tabular-nums; min-width:74px; text-align:center;">'+month.label+'</span>' +
+            '<button id="nextMonthBtn" style="width:30px; height:30px; border-radius:50%; border:none; background:transparent; cursor:pointer; font-size:15px; color:#1B1F2E;">›</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="background:#fff; border-radius:16px; box-shadow:0 2px 12px rgba(27,31,46,.05); padding:24px 26px 28px; overflow-x:auto;">' +
+        '<div style="min-width:860px;">' +
+          '<div style="display:grid; grid-template-columns:220px repeat(5,1fr); gap:6px; margin-bottom:6px; min-height:30px;"><div style="display:flex; align-items:center; font-size:11.5px; color:#8A90A6;">節慶檔期熱區</div>'+festivalHTML+'</div>' +
+          '<div style="display:grid; grid-template-columns:220px repeat(5,1fr); gap:6px; border-bottom:1px solid #EEF0F7; padding-bottom:10px; margin-bottom:10px;"><div style="font-size:12.5px; font-weight:700; color:#6B7188; display:flex; align-items:end;">廣告點</div>'+weekHeadsHTML+'</div>' +
+          rowsHTML +
+        '</div>' +
+      '</div>' +
+    '</main>';
+  }
+
+  function couponsHTML(){
+    var stStyles = { '進行中':{fg:'#0E8A7B',bg:'#E4F7F4'}, '排程中':{fg:'#9A6B14',bg:'#FDF3E3'}, '已結束':{fg:'#6B7188',bg:'#EEF0F7'} };
+    var blockPalette = {};
+    clients.forEach(function(c){ blockPalette[c.name] = { bg:c.tileBg, fg:c.tileFg }; });
+
+    var rowsHTML = coupons.map(function(cp,i){
+      var rate = Math.round((cp.redeemed/cp.issued)*100);
+      var st = stStyles[cp.status];
+      var barColor = cp.status==='已結束' ? '#B3B8C9' : TEAL;
+      var selectedClass = i===state.couponIdx ? ' selected' : '';
+      return '<div class="am-coupon-row'+selectedClass+'" data-idx="'+i+'" style="display:grid; grid-template-columns:minmax(180px,1.4fr) minmax(150px,1.2fr) 150px 1fr 90px; gap:14px; align-items:center; padding:15px 24px; border-bottom:1px solid #F4F5FB; cursor:pointer;">' +
+        '<div style="min-width:0;"><div style="font-size:14px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'+cp.name+'</div><div style="font-size:12px; color:#8A90A6;">'+cp.client+'</div></div>' +
+        '<div style="font-size:13px; color:#6B7188; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">'+cp.spot+'</div>' +
+        '<div style="font-size:13.5px; font-weight:700; font-variant-numeric:tabular-nums;">'+cp.issued.toLocaleString()+' / '+cp.redeemed.toLocaleString()+'</div>' +
+        '<div style="display:flex; align-items:center; gap:10px;"><div style="flex:1; height:6px; border-radius:3px; background:#EEF0F7; overflow:hidden;"><div style="height:100%; border-radius:3px; background:'+barColor+'; width:'+rate+'%;"></div></div><span style="font-size:12.5px; font-weight:700; color:#6B7188; font-variant-numeric:tabular-nums; width:42px;">'+rate+'%</span></div>' +
+        '<span style="justify-self:start; font-size:12px; font-weight:700; color:'+st.fg+'; background:'+st.bg+'; border-radius:6px; padding:4px 10px; white-space:nowrap;">'+cp.status+'</span>' +
+      '</div>';
+    }).join('');
+
+    var sel = coupons[state.couponIdx];
+    var selPal = blockPalette[sel.client] || { bg:'#EEF0F7', fg:'#6B7188' };
+    var storesHTML = sel.stores.map(function(s){
+      return '<span style="font-size:12px; font-weight:700; color:#1B1F2E; background:#F4F5FB; border-radius:999px; padding:5px 12px;">'+s+'</span>';
+    }).join('');
+
+    return '' +
+    '<main style="padding:44px 48px 64px; flex:1; display:flex; gap:32px; align-items:flex-start;">' +
+      '<section style="flex:1; min-width:0;">' +
+        '<h1 style="margin:0 0 8px; font-size:27px; font-weight:900;">優惠券與核銷</h1>' +
+        '<p style="margin:0 0 24px; font-size:13.5px; color:#6B7188;">追蹤 LINE 優惠券從發送到門市核銷的成效</p>' +
+        '<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:18px; margin-bottom:26px;">' +
+          '<div style="background:#fff; border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(27,31,46,.05);"><div style="font-size:12.5px; color:#8A90A6; margin-bottom:8px; white-space:nowrap;">總發出</div><div style="font-size:26px; font-weight:900; font-variant-numeric:tabular-nums;">12,480</div></div>' +
+          '<div style="background:#fff; border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(27,31,46,.05);"><div style="font-size:12.5px; color:#8A90A6; margin-bottom:8px; white-space:nowrap;">已核銷</div><div style="font-size:26px; font-weight:900; font-variant-numeric:tabular-nums;">7,861</div></div>' +
+          '<div style="background:#fff; border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(27,31,46,.05);"><div style="font-size:12.5px; color:#8A90A6; margin-bottom:8px; white-space:nowrap;">核銷率</div><div style="font-size:26px; font-weight:900; color:#2BC6B4; font-variant-numeric:tabular-nums;">63.0%</div></div>' +
+          '<div style="background:#fff; border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(27,31,46,.05);"><div style="font-size:12.5px; color:#8A90A6; margin-bottom:8px; white-space:nowrap;">平均核銷時間</div><div style="font-size:26px; font-weight:900; font-variant-numeric:tabular-nums;">2.4 天</div></div>' +
+        '</div>' +
+        '<div style="background:#fff; border-radius:16px; box-shadow:0 2px 12px rgba(27,31,46,.05); overflow-x:auto;"><div style="min-width:680px;">' +
+          '<div style="display:grid; grid-template-columns:minmax(180px,1.4fr) minmax(150px,1.2fr) 150px 1fr 90px; gap:14px; padding:14px 24px; border-bottom:1px solid #EEF0F7; font-size:12px; font-weight:700; color:#8A90A6;"><span>券名</span><span>綁定廣告點</span><span>發出 / 核銷</span><span>核銷率</span><span>狀態</span></div>' +
+          rowsHTML +
+        '</div></div>' +
+      '</section>' +
+      '<aside style="width:300px; flex:none; position:sticky; top:116px; background:#fff; border-radius:16px; box-shadow:0 2px 12px rgba(27,31,46,.05); padding:24px;">' +
+        '<div style="font-size:15px; font-weight:900; margin-bottom:4px;">券面預覽</div>' +
+        '<div style="font-size:12px; color:#8A90A6; margin-bottom:18px;">消費者在 LINE 中收到的樣式</div>' +
+        '<div style="background:#7B93BC; border-radius:22px; padding:12px 10px 16px; margin-bottom:20px;">' +
+          '<div style="display:flex; align-items:center; gap:8px; padding:2px 8px 10px;"><span style="color:#fff; font-size:12px; font-weight:700;">‹</span><span style="color:#fff; font-size:12.5px; font-weight:700;">'+sel.client+'</span></div>' +
+          '<div style="background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 3px 10px rgba(27,31,46,.15);">' +
+            '<div style="height:92px; background:repeating-linear-gradient(-45deg,'+selPal.bg+' 0 12px,#FFFFFF 12px 24px); display:grid; place-items:center;"><span style="font-family:ui-monospace,Menlo,monospace; font-size:10.5px; color:rgba(0,0,0,.45); background:rgba(255,255,255,.7); border-radius:4px; padding:2px 8px;">券面主視覺</span></div>' +
+            '<div style="padding:12px 14px 14px;"><div style="font-size:13.5px; font-weight:900; line-height:1.5;">'+sel.name+'</div><div style="font-size:11px; color:#8A90A6; margin:5px 0 10px;">有效期限 '+sel.valid+'</div><div style="background:#06C755; color:#fff; text-align:center; border-radius:8px; padding:8px 0; font-size:12.5px; font-weight:700;">儲存優惠券</div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex; flex-direction:column; gap:14px;">' +
+          '<div><div style="font-size:12px; font-weight:700; color:#8A90A6; margin-bottom:6px;">有效期限</div><div style="border:1px solid #E3E6F1; border-radius:10px; padding:10px 14px; font-size:13.5px; font-weight:700; font-variant-numeric:tabular-nums;">'+sel.valid+'</div></div>' +
+          '<div><div style="font-size:12px; font-weight:700; color:#8A90A6; margin-bottom:8px;">可用門市</div><div style="display:flex; flex-wrap:wrap; gap:8px;">'+storesHTML+'</div></div>' +
+          '<button class="am-toast" data-msg="示範原型:此動作尚未串接" style="margin-top:6px; background:'+PRIMARY+'; color:#fff; border:none; border-radius:10px; padding:12px 0; font-size:14px; font-weight:700; font-family:inherit; cursor:pointer;">編輯此券</button>' +
+        '</div>' +
+      '</aside>' +
+    '</main>';
+  }
+
+  function mainHTML(){
+    if(state.view==='client') return clientHTML();
+    if(state.view==='spot') return spotHTML();
+    if(state.view==='schedule') return scheduleHTML();
+    if(state.view==='coupons') return couponsHTML();
+    return dashboardHTML();
+  }
+
+  function bindAll(){
+    var logo = document.getElementById('logoHome');
+    if(logo) logo.addEventListener('click', function(){ state.view='dashboard'; renderAll(); });
+    document.querySelectorAll('.am-navtab').forEach(function(el){
+      el.addEventListener('click', function(){
+        var label = el.getAttribute('data-label');
+        if(label==='總覽'){ state.view='dashboard'; renderAll(); }
+        else if(label==='檔期'){ state.view='schedule'; renderAll(); }
+        else if(label==='核銷'){ state.view='coupons'; renderAll(); }
+        else { toast('「'+label+'」將於第三批建置'); }
+      });
+    });
+    document.querySelectorAll('.am-toast').forEach(function(el){
+      el.addEventListener('click', function(e){ e.preventDefault(); toast(el.getAttribute('data-msg')); });
+    });
+
+    if(state.view==='dashboard'){
+      document.querySelectorAll('.am-client-card').forEach(function(el){
+        el.addEventListener('click', function(){ state.clientIdx=+el.getAttribute('data-idx'); state.view='client'; state.mapMode=false; renderAll(); });
+      });
+    } else if(state.view==='client'){
+      var back=document.getElementById('backToDashboard'); if(back) back.addEventListener('click', function(){ state.view='dashboard'; renderAll(); });
+      var tm=document.getElementById('toggleMapBtn'); if(tm) tm.addEventListener('click', function(){ state.mapMode=!state.mapMode; renderAll(); });
+      document.querySelectorAll('.am-spot-open').forEach(function(el){
+        el.addEventListener('click', function(){ state.spotIdx=+el.getAttribute('data-idx'); state.view='spot'; state.fav=false; renderAll(); });
+      });
+    } else if(state.view==='spot'){
+      var bc=document.getElementById('backToClient'); if(bc) bc.addEventListener('click', function(){ state.view='client'; renderAll(); });
+      document.querySelectorAll('.am-period').forEach(function(el){
+        el.addEventListener('click', function(){ state.period=el.getAttribute('data-period'); renderAll(); });
+      });
+      var fav=document.getElementById('toggleFavBtn'); if(fav) fav.addEventListener('click', function(){ state.fav=!state.fav; renderAll(); });
+      var prev=document.getElementById('prevSpotBtn'); if(prev) prev.addEventListener('click', function(){ var n=computeSpots(state.clientIdx).length; state.spotIdx=(state.spotIdx+n-1)%n; renderAll(); });
+      var next=document.getElementById('nextSpotBtn'); if(next) next.addEventListener('click', function(){ var n=computeSpots(state.clientIdx).length; state.spotIdx=(state.spotIdx+1)%n; renderAll(); });
+    } else if(state.view==='schedule'){
+      document.querySelectorAll('.am-typefilter').forEach(function(el){
+        el.addEventListener('click', function(){ state.typeFilter=el.getAttribute('data-label'); renderAll(); });
+      });
+      var cf=document.getElementById('clientFilterSel'); if(cf) cf.addEventListener('change', function(){ state.clientFilter=cf.value; renderAll(); });
+      var pm=document.getElementById('prevMonthBtn'); if(pm) pm.addEventListener('click', function(){ state.monthIdx=(state.monthIdx+months.length-1)%months.length; renderAll(); });
+      var nm=document.getElementById('nextMonthBtn'); if(nm) nm.addEventListener('click', function(){ state.monthIdx=(state.monthIdx+1)%months.length; renderAll(); });
+    } else if(state.view==='coupons'){
+      document.querySelectorAll('.am-coupon-row').forEach(function(el){
+        el.addEventListener('click', function(){ state.couponIdx=+el.getAttribute('data-idx'); renderAll(); });
+      });
+    }
+  }
+
+  function renderAll(){
+    document.getElementById('headerRoot').innerHTML = headerHTML();
+    document.getElementById('mainRoot').innerHTML = mainHTML();
+    bindAll();
+    if(state.view==='spot'){
+      drawQR(document.getElementById('qrCanvas'));
+    }
+  }
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
