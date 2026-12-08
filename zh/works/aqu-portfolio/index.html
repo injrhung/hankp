@@ -41,6 +41,30 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
 
 .feed-toggle{margin-left:auto;width:44px;height:24px;border-radius:12px;cursor:pointer;position:relative;transition:background .25s;flex:none;}
 .feed-toggle i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .25s;display:block;}
+
+/* ---- narrow screens ---- */
+.aqu-ds-grid>div,.aqu-persona>div,.aqu-persona-cols>div{min-width:0}
+@media (max-width:900px){
+  .aqu-demo{flex-direction:column!important;min-height:0!important}
+  .aqu-demo-side{width:auto!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;padding:16px 14px!important}
+  .aqu-demo-side>div:first-child{flex-basis:100%;padding:0 12px 10px!important}
+  .aqu-demo-side .aqu-nav-item{padding:9px 12px}
+  .aqu-demo-side .aqu-nav-item span{margin-left:4px!important}
+  .aqu-demo-side>div:last-child{flex-basis:100%;margin-top:10px!important;box-sizing:border-box}
+  .aqu-demo-main{padding:20px 16px!important}
+  .aqu-demo-bar,.aqu-demo-bar-right{flex-wrap:wrap}
+  .aqu-metrics{grid-template-columns:repeat(2,1fr)!important}
+  .aqu-chart-row,.aqu-feed-row{grid-template-columns:1fr!important}
+  .aqu-chart-row>div:first-child>div:first-child,.metric-card>div:first-child{flex-wrap:wrap}
+}
+@media (max-width:640px){
+  .aqu-hero-cta{flex-wrap:wrap;justify-content:center}
+  .aqu-persona{grid-template-columns:1fr!important;padding:24px!important;gap:28px!important}
+  .aqu-persona-cols,.aqu-ds-grid{grid-template-columns:1fr!important}
+  .aqu-ia-grid{grid-template-columns:repeat(2,1fr)!important;padding-top:18px!important}
+  .aqu-ia-bar,.aqu-ia-grid>div>div:first-child{display:none!important}
+  .aqu-status-row{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -64,7 +88,7 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
     <div style="font-size:13px;letter-spacing:4px;color:#5FA8C9;font-weight:500;">2017–2018 · 美商大地光纖 · 硬體裝置 ＋ WEB 監控後台</div>
     <div style="font-size:84px;font-weight:700;letter-spacing:2px;color:#FFFFFF;line-height:1;">AQU<span style="color:#2AC3B8;">+</span></div>
     <div style="font-size:26px;color:#DCE9F2;font-weight:500;letter-spacing:1px;line-height:1.6;">智慧海水魚缸監控系統<br><span style="font-size:17px;color:#8FB3C9;font-weight:400;">讓每一缸海水，都在你的掌握之中——即時水質、影像與警報，一個後台搞定。</span></div>
-    <div style="display:flex;gap:16px;margin-top:8px;">
+    <div class="aqu-hero-cta" style="display:flex;gap:16px;margin-top:8px;">
       <button id="btnGoDemo" class="aqu-btn-primary">體驗介面 Demo</button>
       <button id="btnGoProcess" class="aqu-btn-secondary">設計流程</button>
     </div>
@@ -100,13 +124,13 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
     <!-- 02 Persona -->
     <div style="display:flex;flex-direction:column;gap:28px;">
       <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">02</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">Persona</h2></div>
-      <div style="background:#FFFFFF;border-radius:16px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:36px;display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:start;">
+      <div class="aqu-persona" style="background:#FFFFFF;border-radius:16px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:36px;display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:start;">
         <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;">
           <div style="width:110px;height:110px;border-radius:50%;background:repeating-linear-gradient(45deg,#E3EDF3,#E3EDF3 6px,#D3E2EB 6px,#D3E2EB 12px);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:11px;color:#7A94A8;">人物照片</div>
           <div><div style="font-size:20px;font-weight:700;color:#0B2340;">阿凱・32 歲</div><div style="font-size:13px;color:#54677A;margin-top:4px;">軟體工程師｜海水缸資歷 3 年</div></div>
           <div style="font-size:13px;color:#2AC3B8;background:rgba(42,195,184,.1);border-radius:20px;padding:6px 14px;">「我不怕花錢養缸，我怕的是回家看到白化。」</div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+        <div class="aqu-persona-cols" style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
           <div style="display:flex;flex-direction:column;gap:10px;">
             <div style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:1px;">目標 GOALS</div>
             <div style="font-size:14px;color:#37475A;line-height:2;">・隨時掌握水質數據與缸內即時影像<br>・異常第一時間收到警報並知道嚴重程度<br>・餵食與紀錄自動化，減少日常瑣事</div>
@@ -129,8 +153,8 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
       <div style="background:#FFFFFF;border-radius:16px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:40px 28px;display:flex;flex-direction:column;align-items:center;gap:0;">
         <div style="background:#0B2340;color:#FFFFFF;font-size:15px;font-weight:700;border-radius:10px;padding:12px 28px;letter-spacing:1px;">AQU+ Web 監控後台</div>
         <div style="width:2px;height:22px;background:#C7D6E2;"></div>
-        <div style="width:82%;height:2px;background:#C7D6E2;"></div>
-        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;width:100%;padding-top:0;">
+        <div class="aqu-ia-bar" style="width:82%;height:2px;background:#C7D6E2;"></div>
+        <div class="aqu-ia-grid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;width:100%;padding-top:0;">
           <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:rgba(42,195,184,.12);color:#0E7A72;border:1px solid rgba(42,195,184,.4);font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">總覽</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">即時卡片<br>趨勢摘要<br>警報摘要</div></div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">水質數據</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">歷史趨勢<br>匯出報表<br>閾值設定</div></div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:10px;"><div style="width:2px;height:18px;background:#C7D6E2;"></div><div style="background:#F0F5F8;color:#37475A;border:1px solid #DCE6EE;font-size:13px;font-weight:700;border-radius:8px;padding:8px 10px;width:100%;text-align:center;box-sizing:border-box;">影像監控</div><div style="font-size:11.5px;color:#7A94A8;line-height:1.9;text-align:center;">即時串流<br>縮時回放<br>快照相簿</div></div>
@@ -178,7 +202,7 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
     <!-- 05 設計系統 -->
     <div style="display:flex;flex-direction:column;gap:28px;">
       <div style="display:flex;align-items:baseline;gap:14px;"><span style="font-size:14px;font-weight:700;color:#2AC3B8;letter-spacing:2px;">05</span><h2 style="margin:0;font-size:30px;color:#0B2340;font-weight:700;">設計系統</h2></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="aqu-ds-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
         <div style="background:#FFFFFF;border-radius:14px;box-shadow:0 1px 4px rgba(11,35,64,.06);padding:28px;display:flex;flex-direction:column;gap:18px;">
           <div style="font-size:14px;font-weight:700;color:#0B2340;letter-spacing:1px;">色彩 COLOR</div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
@@ -186,7 +210,7 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
             <div style="display:flex;flex-direction:column;gap:6px;"><div style="width:88px;height:56px;border-radius:8px;background:#2AC3B8;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;color:#54677A;">#2AC3B8<br>強調・青綠水藍</div></div>
             <div style="display:flex;flex-direction:column;gap:6px;"><div style="width:88px;height:56px;border-radius:8px;background:#F4F6F8;border:1px solid #E2EAF0;"></div><div style="font-family:ui-monospace,monospace;font-size:11px;color:#54677A;">#F4F6F8<br>底色・霧灰白</div></div>
           </div>
-          <div style="display:flex;gap:12px;">
+          <div class="aqu-status-row" style="display:flex;gap:12px;">
             <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#37475A;"><span style="width:14px;height:14px;border-radius:50%;background:#34C77B;"></span>正常 #34C77B</div>
             <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#37475A;"><span style="width:14px;height:14px;border-radius:50%;background:#F5B940;"></span>注意 #F5B940</div>
             <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#37475A;"><span style="width:14px;height:14px;border-radius:50%;background:#E45B5B;"></span>危險 #E45B5B</div>
@@ -233,9 +257,9 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
       <p style="margin:0;font-size:14px;color:#8FB3C9;line-height:1.8;max-width:560px;">數據即時模擬跳動；當數值超標，卡片會轉為黃／紅並自動新增警報。也可以按「模擬異常」立即體驗警報流程。</p>
     </div>
 
-    <div style="background:#0B2340;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid #16385C;display:flex;min-height:640px;">
+    <div class="aqu-demo" style="background:#0B2340;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid #16385C;display:flex;min-height:640px;">
       <!-- 側邊欄 -->
-      <div style="width:216px;flex:none;background:#0B2340;display:flex;flex-direction:column;padding:24px 14px;gap:4px;">
+      <div class="aqu-demo-side" style="width:216px;flex:none;background:#0B2340;display:flex;flex-direction:column;padding:24px 14px;gap:4px;">
         <div style="font-size:24px;font-weight:700;color:#FFFFFF;padding:0 12px 22px;">AQU<span style="color:#2AC3B8;">+</span></div>
         <div class="aqu-nav-item active" data-nav="overview"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"></rect><rect x="13" y="3" width="8" height="8" rx="2"></rect><rect x="3" y="13" width="8" height="8" rx="2"></rect><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg>總覽</div>
         <div class="aqu-nav-item" data-nav="water"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"></path></svg>水質數據</div>
@@ -250,18 +274,18 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
       </div>
 
       <!-- 主區 -->
-      <div style="flex:1;background:#F1F4F7;display:flex;flex-direction:column;padding:26px 28px;gap:20px;min-width:0;">
-        <div style="display:flex;align-items:center;gap:14px;">
+      <div class="aqu-demo-main" style="flex:1;background:#F1F4F7;display:flex;flex-direction:column;padding:26px 28px;gap:20px;min-width:0;">
+        <div class="aqu-demo-bar" style="display:flex;align-items:center;gap:14px;">
           <div id="pageTitle" style="font-size:20px;font-weight:700;color:#0B2340;">總覽</div>
           <div style="font-size:12.5px;color:#7A94A8;">主缸 90cm・軟體珊瑚缸</div>
-          <div style="margin-left:auto;display:flex;align-items:center;gap:14px;">
+          <div class="aqu-demo-bar-right" style="margin-left:auto;display:flex;align-items:center;gap:14px;">
             <button id="btnAnomaly" class="aqu-anomaly-btn">⚡ 模擬異常</button>
             <div style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:#54677A;"><span style="width:8px;height:8px;border-radius:50%;background:#34C77B;animation:aquPulse 2s infinite;"></span>即時更新 <span id="lastUpdateTime">--:--:--</span></div>
           </div>
         </div>
 
         <!-- 四張即時卡片 -->
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+        <div class="aqu-metrics" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
           <div class="metric-card" id="metric-temp" style="border:1.5px solid #fff;border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:background .4s,border-color .4s;">
             <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:13.5px;font-weight:700;color:#37475A;">水溫</span><span class="metric-pill" style="margin-left:auto;font-size:11.5px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap;">正常</span></div>
             <div style="font-family:'Roboto',sans-serif;font-size:32px;font-weight:500;color:#0B2340;line-height:1;"><span class="metric-value">25.5</span><span style="font-size:15px;color:#7A94A8;font-weight:400;"> °C</span></div>
@@ -285,7 +309,7 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
         </div>
 
         <!-- 趨勢圖 + 影像 -->
-        <div style="display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:stretch;">
+        <div class="aqu-chart-row" style="display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:stretch;">
           <div style="background:#FFFFFF;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 3px rgba(11,35,64,.05);min-width:0;">
             <div style="display:flex;align-items:center;gap:12px;">
               <div style="font-size:15px;font-weight:700;color:#0B2340;">水溫趨勢</div>
@@ -316,7 +340,7 @@ a:hover{color:#5FDCD2;text-decoration:underline;}
         </div>
 
         <!-- 餵食排程 + 警報 -->
-        <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start;">
+        <div class="aqu-feed-row" style="display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start;">
           <div style="background:#FFFFFF;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 3px rgba(11,35,64,.05);">
             <div style="font-size:15px;font-weight:700;color:#0B2340;padding-bottom:8px;">餵食排程</div>
             <div id="feedList"></div>
