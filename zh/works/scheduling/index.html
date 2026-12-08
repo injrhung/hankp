@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生產排程 · 洪胤哲</title>
+<meta name="description" content="案例研究：把排程規則畫成介面——讓排程人員看得到參數、把鋼胚拖進經過驗證的形狀，並在定案前比較兩個方案。">
+<link rel="alternate" hreflang="en" href="../../../works/scheduling/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/case.css">
+<style>
+/* Page-only styles. Variables come from assets/case.css. */
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,'Noto Sans TC',monospace}
+body{font-family:'Noto Sans TC',system-ui,sans-serif}
+.top-r{display:flex;align-items:center;gap:10px}
+.top-r .lang{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+h1,h2,h3,p,li,dd,figcaption{text-wrap:pretty}
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ---------- who was in the room: two above, me in the middle, two below ---------- */
+.room{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.room li{grid-column:span 3;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px}
+.room li.me{grid-column:2 / span 4;position:relative;border:2px solid var(--accent);text-align:center}
+.room li.me::before,.room li.me::after{content:"";position:absolute;left:50%;width:2px;height:18px;margin-left:-1px;background:var(--accent)}
+.room li.me::before{bottom:100%;margin-bottom:2px}
+.room li.me::after{top:100%;margin-top:2px}
+.room h3{margin:0;font-size:15px;line-height:1.4}
+.room .me h3{font:700 26px/1.1 'Barlow Condensed','Noto Sans TC',sans-serif;letter-spacing:.02em;color:var(--accent-ink)}
+.room p{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--muted)}
+
+/* ---------- key decisions ---------- */
+.decisions{list-style:none;margin:0;padding:0;max-width:720px;display:grid;gap:26px;counter-reset:d}
+.decisions li{counter-increment:d;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}
+.decisions li::before{content:counter(d);grid-row:1 / span 3;font:700 30px/1 'Barlow Condensed','Noto Sans TC',sans-serif;color:var(--accent-ink)}
+.decisions h3{margin:0;font-size:17px;line-height:1.4}
+.decisions .ctx{margin:6px 0 0;font:600 10.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.decisions p{margin:8px 0 0;font-size:16px;line-height:1.85}
+
+/* ---------- screens ---------- */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}
+.shots figure.full{grid-column:1 / -1}
+.shots img{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff}
+.shots a{display:block;border-radius:12px}
+.shots-note{margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+@media (max-width:600px){
+  .room{gap:14px}
+  .room li,.room li.me{grid-column:1 / -1}
+  .room li.me::before,.room li.me::after{height:14px}
+  .decisions p{font-size:15.5px}
+  .shots{grid-template-columns:1fr;gap:24px}
+}
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="brand">
+        <span class="nm">洪胤哲</span>
+        <span class="rl">UI/UX 設計師</span>
+      </a>
+      <div class="top-r">
+        <a href="../../../works/scheduling/index.html" lang="en" hreflang="en" class="lang">EN</a>
+        <a href="../../index.html#work" class="back">← 全部作品</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <div class="eyebrow"><span>案例研究</span><span class="pill live">W7 已上線</span><span class="pill">提案</span></div>
+        <h1>生產排程</h1>
+        <p class="lede">把排程規則畫成介面——讓排程人員看得到參數、把鋼胚拖進經過驗證的形狀，並在定案前比較兩個方案。</p>
+        <dl class="meta">
+          <div><dt>角色</dt><dd>主要介面設計師</dd></div>
+          <div><dt>公司</dt><dd>中冠資訊（中鋼集團）</dd></div>
+          <div><dt>年份</dt><dd>2022–2024</dd></div>
+          <div><dt>狀態</dt><dd>W7 已上線；ProSchedule 與軋鋼排程為提案（未開發）</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">01</span><h2>背景</h2></div>
+        <div class="prose">
+          <p>鋼鐵排程決定鋼胚進軋機的先後順序。規則存在排程人員的腦中，也存在工廠多年累積的經驗裡；既有的工具只呈現長長的表格，拖曳調整很不方便，關鍵參數也看不到。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">02</span><h2>有誰參與</h2></div>
+        <div>
+          <ul class="room">
+            <li>
+              <h3>排程人員</h3>
+              <p>每天使用、負責做決定的人——需要在拖曳時看到參數，並且能信任排出來的結果</p>
+            </li>
+            <li>
+              <h3>高階主管</h3>
+              <p>提案的對象——決定是否重新開發，並向鋼鐵集團提案</p>
+            </li>
+            <li class="me">
+              <h3>我</h3>
+              <p>把規則轉成版面、互動與視覺系統</p>
+            </li>
+            <li>
+              <h3>我的主管</h3>
+              <p>工廠知識與過去的開發經驗——排程規則與最初構想的來源</p>
+            </li>
+            <li>
+              <h3>客戶／廠方</h3>
+              <p>標準排程模板（「棺材型」）</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">03</span><h2>關鍵決策</h2></div>
+        <div>
+          <ol class="decisions">
+            <li>
+              <h3>在做決定的地方顯示參數。</h3>
+              <p class="ctx">軋鋼動態排程 · 提案 · 2022</p>
+              <p>以前排程人員拖曳鋼胚時，看不到背後的參數。我加了一欄圖表，與已排程清單逐列對齊，可在軋延規格與軋延溫度之間切換——每塊鋼胚的數值就在被移動的那一列旁邊。待排程清單分成虛胚與實胚，機台狀態燈號放在最上方。</p>
+            </li>
+            <li>
+              <h3>把規則變成形狀。</h3>
+              <p class="ctx">ProSchedule · 提案 · 2023</p>
+              <p>標準模板來自我的主管與客戶：暖輥材（建議 4–10 塊）、主體材（11–31 塊）、收尾材（20–30 塊）。我把它畫成三個槽位，排程人員把鋼胚拖進去填滿；旁邊是可排序、可篩選的未排程鋼胚表，目標寬度與目標厚度以顏色標示。</p>
+            </li>
+            <li>
+              <h3>比較兩個方案，而不是只相信一個。</h3>
+              <p class="ctx">ProSchedule · 提案</p>
+              <p>兩個 cycle 並排：總塊數、主體材與薄板塊數、30 天內交期的塊數、熱胚／冷胚比例、熱冷胚切換次數、鋼種組成——讓排程人員挑出比較好的方案。</p>
+            </li>
+            <li>
+              <h3>給已上線的系統一套視覺語言。</h3>
+              <p class="ctx">W7 · 已上線</p>
+              <p>為中鋼集團內某個部門既有的排程系統，設計封面與視覺設計系統。</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">04</span><h2>畫面</h2></div>
+        <div>
+          <div class="shots">
+            <figure class="full">
+              <a href="../../../assets/shots/scheduling/b-rolling-main.jpg" aria-label="開啟原尺寸圖片：軋鋼排程">
+                <img src="../../../assets/shots/scheduling/b-rolling-main.jpg" alt="軋鋼排程畫面：中間是已排程鋼胚清單，旁邊是待排程的虛胚與實胚清單，最上方是一排機台狀態燈號" loading="lazy" width="1600" height="900">
+              </a>
+              <figcaption>軋鋼排程（提案）：已排程清單、待排程的虛胚與實胚，機台狀態在最上方。資料已模糊處理。</figcaption>
+            </figure>
+            <figure>
+              <a href="../../../assets/shots/scheduling/b-rolling-spec.jpg" aria-label="開啟原尺寸圖片：軋延規格圖表">
+                <img src="../../../assets/shots/scheduling/b-rolling-spec.jpg" alt="已排程清單加上一欄圖表，顯示軋延規格，每一列已排程鋼胚對應一條長條" loading="lazy" width="1600" height="900">
+              </a>
+              <figcaption>圖表切換：軋延規格與每塊已排程鋼胚對齊。</figcaption>
+            </figure>
+            <figure>
+              <a href="../../../assets/shots/scheduling/b-rolling-temp.jpg" aria-label="開啟原尺寸圖片：軋延溫度圖表">
+                <img src="../../../assets/shots/scheduling/b-rolling-temp.jpg" alt="同一份已排程清單，圖表欄切換成軋延溫度" loading="lazy" width="1600" height="900">
+              </a>
+              <figcaption>同一個畫面切換成軋延溫度。</figcaption>
+            </figure>
+            <figure class="full">
+              <a href="../../../assets/shots/scheduling/b-proschedule-unscheduled.jpg" aria-label="開啟原尺寸圖片：ProSchedule 未排程鋼胚與模板">
+                <img src="../../../assets/shots/scheduling/b-proschedule-unscheduled.jpg" alt="ProSchedule 畫面：左邊是未排程鋼胚表，右邊是模板的三個槽位——暖輥材、主體材、收尾材" loading="lazy" width="1600" height="717">
+              </a>
+              <figcaption>ProSchedule（提案）：左邊是未排程鋼胚；右邊是標準模板——暖輥材、主體材、收尾材。</figcaption>
+            </figure>
+            <figure class="full">
+              <a href="../../../assets/shots/scheduling/b-proschedule-compare.jpg" aria-label="開啟原尺寸圖片：比較兩個 cycle">
+                <img src="../../../assets/shots/scheduling/b-proschedule-compare.jpg" alt="ProSchedule 比較畫面：兩個排程 cycle 並排，各自列出彙總數字" loading="lazy" width="1600" height="811">
+              </a>
+              <figcaption>定案前，兩個 cycle 並排比較。</figcaption>
+            </figure>
+            <!-- TODO: W7 cover image -->
+            <!-- ⚠️ pending: W7 cover or design-system image (needs a de-identified version)
+            <figure class="full">
+              <img src="../../../assets/shots/scheduling/w7-cover.jpg" alt="" loading="lazy" width="1600" height="900">
+              <figcaption>W7: cover and visual design system.</figcaption>
+            </figure>
+            -->
+          </div>
+          <p class="shots-note">訂單與批次資料已模糊處理。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>成果</h2></div>
+        <div>
+          <div class="outs">
+            <div class="out">
+              <span class="tag live">已上線</span>
+              <h3>W7</h3>
+              <p>W7 已上線，使用我設計的封面與視覺設計系統。</p>
+            </div>
+            <div class="out">
+              <span class="tag">僅提案</span>
+              <h3>ProSchedule · 軋鋼排程</h3>
+              <p>ProSchedule 與軋鋼排程停在提案階段，沒有開發。軋鋼模組曾向高階主管簡報，由他們決定是否重新開發。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>如果重來一次</h2></div>
+        <div class="prose">
+          <p>如果重來一次，我會在簡報之前先找排程人員測試這些提案——兩份提案都停在提案階段，沒有真正的排程人員用過。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <div><small>返回</small><a href="../../index.html#work">← 全部精選作品</a></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span>© 洪胤哲</span><a href="mailto:injrhung@gmail.com">injrhung@gmail.com</a></div>
+  </footer>
+
+</body>
+</html>
