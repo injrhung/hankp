@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EzoNZ 碳管理平台 · 洪胤哲</title>
+<meta name="description" content="案例研究：EzoNZ——讓企業真的填得完的碳盤查填報。五步驟填報流程，在填任何欄位之前先看到整段流程。">
+<link rel="alternate" hreflang="en" href="../../../works/ezonz/index.html">
+<link rel="alternate" hreflang="zh-Hant" href="index.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/case.css">
+<link rel="stylesheet" href="../../../assets/roles-mock.css">
+<style>
+/* Page-only styles. Variables come from assets/case.css. */
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,'Noto Sans TC',monospace}
+body{font-family:'Noto Sans TC',system-ui,sans-serif}
+.top-r{display:flex;align-items:center;gap:10px}
+.top-r .lang{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+h1,h2,h3,p,li,dd,figcaption{text-wrap:pretty}
+.nb{display:inline-block}
+.rm-app,.rm-go{font-family:'Noto Sans TC',system-ui,sans-serif}
+.out b,.rm-av,.rm-plants b,.rm-kpis b{font-family:'Barlow Condensed','Noto Sans TC',sans-serif}
+[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.meta.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---------- how I worked ---------- */
+.ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ways li{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px}
+.ways h3{margin:0;font-size:16px;line-height:1.4}
+.ways p{margin:8px 0 0;font-size:14.5px;line-height:1.75;color:var(--muted)}
+
+/* ---------- five-step flows ---------- */
+.flows{display:grid;gap:22px;margin-top:28px}
+.flow small{display:block;margin-bottom:10px;font:600 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.flow.now small{color:var(--accent-ink)}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:s}
+.flow li{counter-increment:s;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 10px;font-size:14px;line-height:1.45}
+.flow li::before{content:counter(s);display:block;margin-bottom:6px;font:700 20px/1 'Barlow Condensed','Noto Sans TC',sans-serif;color:var(--muted)}
+.flow.now li{border-color:var(--accent)}
+.flow.now li::before{color:var(--accent-ink)}
+
+/* ---------- screens ---------- */
+.shots{display:grid;gap:28px;margin-top:32px}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#222}
+.shots a{display:block;border-radius:12px}
+.shots-note{margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+
+@media (max-width:600px){
+  .meta.three{grid-template-columns:1fr}
+  .meta.three div:nth-child(3){border-top:1px solid var(--line)}
+  .ways{grid-template-columns:1fr}
+  .flow ol{grid-template-columns:1fr}
+  .flow li{display:flex;gap:10px;align-items:baseline}
+  .flow li::before{margin:0}
+}
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="../../index.html" class="brand">
+        <span class="nm">洪胤哲</span>
+        <span class="rl">UI/UX 設計師</span>
+      </a>
+      <div class="top-r">
+        <a href="../../../works/ezonz/index.html" lang="en" hreflang="en" class="lang">EN</a>
+        <a href="../../index.html#work" class="back">← 全部作品</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <div class="eyebrow"><span>案例研究</span><span class="pill live">已上線</span></div>
+        <h1>EzoNZ——<span class="nb">讓企業真的填得完的</span><span class="nb">碳盤查填報</span></h1>
+        <dl class="meta three">
+          <div><dt>公司</dt><dd>中冠資訊（中鋼集團）· <span class="nb">2022–2025</span> · <span class="nb">已上線</span></dd></div>
+          <div><dt>角色</dt><dd>設計工程師——負責平台的 UI/UX，並擔任客戶企業的碳盤查輔導。完成 ISO 14064-1 主導查證員訓練。</dd></div>
+          <div><dt>使用者</dt><dd>約 50 家企業，包含一個擁有 4 座海外廠的化工集團。</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">01</span><h2>問題</h2></div>
+        <div class="prose">
+          <p>企業開始依 ISO 14064-1 盤查溫室氣體排放，而且大多是第一次做。我到現場輔導時，問題很少出在系統本身。卡住他們的是：該填報哪些資料、屬於哪個範疇、從哪裡開始——一張有幾十個欄位的填報表，讓人完全看不到全貌。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">02</span><h2>我怎麼做</h2></div>
+        <div>
+          <ul class="ways">
+            <li>
+              <h3>先做研究。</h3>
+              <p>產品規格確定後，我做了一輪 UX 研究：利害關係人、使用者故事、痛點、人物誌與功能地圖。</p>
+            </li>
+            <li>
+              <h3>把輔導當成研究。</h3>
+              <p>2024 年我為客戶企業執行了 13 次實地教育訓練與輔導，所以看得到大家在填真實資料時卡在哪裡。我也為客戶企業講授一堂 3 小時的 ISO 14064-1 課程。</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">03</span><h2>關鍵決策——<span class="nb">填任何欄位之前，</span><span class="nb">先看到整段流程</span></h2></div>
+        <div>
+          <div class="prose">
+            <p>我設計了五步驟填報流程。第一個畫面把五個步驟排在同一條線上，從設定到結果，讓企業在輸入任何數字之前，先看到完整的架構。這個流程搭配範疇一、二、三的課程一起教，畫面與觀念互相對應。</p>
+            <p>兩個版本都上線過；平台後來改用第二版：</p>
+          </div>
+          <div class="flows">
+            <div class="flow">
+              <small>第一版</small>
+              <ol aria-label="第一版的步驟">
+                <li>基本設定</li>
+                <li>盤查管理</li>
+                <li>範疇一</li>
+                <li>範疇二</li>
+                <li>填報結果</li>
+              </ol>
+            </div>
+            <div class="flow now">
+              <small>第二版</small>
+              <ol aria-label="第二版的步驟">
+                <li>盤查開始</li>
+                <li>範疇一與二</li>
+                <li>範疇三</li>
+                <li>數據設定</li>
+                <li>填報結果</li>
+              </ol>
+            </div>
+          </div>
+          <div class="prose" style="margin-top:24px">
+            <p>第二版把範疇一與範疇二合併成一個步驟，並簡化流程，降低第一次填報的企業的學習負擔。</p>
+          </div>
+          <div class="shots">
+            <figure>
+              <a href="../../../assets/shots/ezonz/five-steps-v1.png" aria-label="開啟原尺寸圖片：五步驟填報流程第一版">
+                <img src="../../../assets/shots/ezonz/five-steps-v1.png" alt="填報畫面第一版：五個步驟排在同一條線上——基本設定、盤查管理、範疇一、範疇二、填報結果——各步驟下方列出子項目" loading="lazy" width="654" height="327">
+              </a>
+              <figcaption>第一版：基本設定 → 盤查管理 → 範疇一 → 範疇二 → 填報結果。</figcaption>
+            </figure>
+            <figure>
+              <a href="../../../assets/shots/ezonz/five-steps-v2.png" aria-label="開啟原尺寸圖片：五步驟填報流程第二版">
+                <img src="../../../assets/shots/ezonz/five-steps-v2.png" alt="填報畫面第二版：五個步驟排在同一條線上——盤查開始、範疇一與二、範疇三、數據設定、填報結果——各步驟下方列出子項目" loading="lazy" width="654" height="327">
+              </a>
+              <figcaption>第二版：盤查開始 → 範疇一與二 → 範疇三 → 數據設定 → 填報結果。</figcaption>
+            </figure>
+          </div>
+          <p class="shots-note">帳號頭像已模糊處理。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">04</span><h2>下一版的範圍決策</h2></div>
+        <div class="prose">
+          <p>我和團隊一起消化客戶回饋，定出下一版的範圍：範疇三填報；依盤查頻率輸入資料，或從 Excel 匯入；複製去年的排放源清單，同時清空數字；在 IPCC AR4 與 AR6 排放係數之間切換；以狀態檢核取代簽核流程；淺色模式與較大的字級；依角色設定欄位層級的權限；以及預留與 ERP 串接的介面。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>成果</h2></div>
+        <div>
+          <div class="outs">
+            <div class="out">
+              <b>約 50 家企業</b>
+              <p>約 50 家企業使用，包含一個營運 4 座海外廠的化工集團。</p>
+            </div>
+            <div class="out">
+              <b>設計 ↔ 輔導</b>
+              <p>設計與輔導互相回饋：客戶在現場卡住的地方，成為下一版的範圍。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>相關——能源管理提案</h2></div>
+        <div class="prose">
+          <p>為一家半導體封測（OSAT）公司做的提案，沒有開發。依角色分開入口，因為每個角色關注的東西不同：執行長看全廠狀況與事故發生的位置；能源團隊專注在減碳；設備廠商選擇自己負責維護的區域。</p>
+        </div>
+          <figure class="rm" aria-label="提案中角色入口畫面的示意圖：三個入口，分別給執行長、能源團隊與設備廠商">
+            <div class="rm-frame">
+              <div class="rm-bar">
+                <span class="rm-app"><i aria-hidden="true"></i>能源管理系統</span>
+                <span class="rm-flag">提案 · 未開發</span>
+              </div>
+              <div class="rm-body">
+                <p class="rm-q">選擇你的視角</p>
+                <div class="rm-cards">
+                  <div class="rm-card ceo">
+                    <div class="rm-who"><span class="rm-av" aria-hidden="true">CEO</span><div><small>執行長</small><b>全廠狀況</b></div></div>
+                    <p class="rm-goal">哪一座廠有重大事故？發生在哪裡？</p>
+                    <div class="rm-pv">
+                      <ul class="rm-plants">
+                        <li><b>A 廠</b><span>正常</span></li>
+                        <li class="bad"><b>B 廠</b><span>重大</span></li>
+                        <li class="warn"><b>C 廠</b><span>1 則警示</span></li>
+                      </ul>
+                      <div class="rm-inc">
+                        <small>重大事故 · B 廠</small>
+                        <p>2 號棟 3 樓 · 冰水主機 2<br>用電超過上限 <em>· 未排除</em></p>
+                      </div>
+                      <p class="rm-sub">本月各廠用電占比</p>
+                      <ol class="rm-rank">
+                        <li><span>B 廠</span><i style="width:100%"></i><em>41%</em></li>
+                        <li><span>A 廠</span><i style="width:83%"></i><em>34%</em></li>
+                        <li><span>C 廠</span><i style="width:61%"></i><em>25%</em></li>
+                      </ol>
+                    </div>
+                    <span class="rm-go" aria-hidden="true">開啟全廠總覽 →</span>
+                  </div>
+                  <div class="rm-card energy">
+                    <div class="rm-who"><span class="rm-av" aria-hidden="true">能源</span><div><small>能源團隊</small><b>節能與碳排趨勢</b></div></div>
+                    <p class="rm-goal">今年的用電與排放有沒有降下來？</p>
+                    <div class="rm-pv">
+                      <div class="rm-kpis">
+                        <div><small>今年累計節能</small><b>−6.4%</b></div>
+                        <div><small>CO₂e 與去年相比</small><b>−4.8%</b></div>
+                      </div>
+                      <svg class="rm-chart" viewBox="0 0 204 80" role="img" aria-label="每月用電量與目標線的對照，累計節能量逐月上升（示意）">
+                        <rect class="bar over" x="11.3" y="22" width="9" height="44" rx="1"/>
+                        <rect class="bar over" x="26.9" y="19" width="9" height="47" rx="1"/>
+                        <rect class="bar" x="42.5" y="27" width="9" height="39" rx="1"/>
+                        <rect class="bar over" x="58.1" y="23" width="9" height="43" rx="1"/>
+                        <rect class="bar" x="73.7" y="29" width="9" height="37" rx="1"/>
+                        <rect class="bar" x="89.3" y="31" width="9" height="35" rx="1"/>
+                        <rect class="bar over" x="104.9" y="20" width="9" height="46" rx="1"/>
+                        <rect class="bar" x="120.5" y="30" width="9" height="36" rx="1"/>
+                        <rect class="bar" x="136.1" y="32" width="9" height="34" rx="1"/>
+                        <rect class="bar over" x="151.7" y="24" width="9" height="42" rx="1"/>
+                        <rect class="bar" x="167.3" y="26" width="9" height="40" rx="1"/>
+                        <rect class="bar" x="182.9" y="30" width="9" height="36" rx="1"/>
+                        <line class="tgt" x1="8" y1="25" x2="195.2" y2="25"/>
+                        <polyline class="save" points="15.8,60 31.4,59 47,56 62.6,54 78.2,50 93.8,46 109.4,45 125,41 140.6,37 156.2,34 171.8,30 187.4,26"/>
+                        <g aria-hidden="true"><text x="15.8" y="76" text-anchor="middle">1</text><text x="31.4" y="76" text-anchor="middle">2</text><text x="47" y="76" text-anchor="middle">3</text><text x="62.6" y="76" text-anchor="middle">4</text><text x="78.2" y="76" text-anchor="middle">5</text><text x="93.8" y="76" text-anchor="middle">6</text><text x="109.4" y="76" text-anchor="middle">7</text><text x="125" y="76" text-anchor="middle">8</text><text x="140.6" y="76" text-anchor="middle">9</text><text x="156.2" y="76" text-anchor="middle">10</text><text x="171.8" y="76" text-anchor="middle">11</text><text x="187.4" y="76" text-anchor="middle">12</text></g>
+                      </svg>
+                      <div class="rm-leg" aria-hidden="true"><span><i></i>每月用電</span><span><i class="o"></i>超過目標</span><span><i class="t"></i>目標</span><span><i class="s"></i>累計節能</span></div>
+                    </div>
+                    <span class="rm-go" aria-hidden="true">開啟趨勢 →</span>
+                  </div>
+                  <div class="rm-card vendor">
+                    <div class="rm-who"><span class="rm-av" aria-hidden="true">廠商</span><div><small>設備廠商</small><b>我的維護區域</b></div></div>
+                    <p class="rm-goal">選擇你負責的區域，再進去維護。</p>
+                    <div class="rm-pv">
+                      <div class="rm-sel"><span>廠區</span>A 廠 ▾</div>
+                      <ul class="rm-areas">
+                        <li class="on">冰水主機房<em>2 件待處理</em></li>
+                        <li class="on">2 樓空調箱<em>1 件待處理</em></li>
+                        <li>壓縮空氣</li>
+                        <li class="off">無塵室（未指派）</li>
+                      </ul>
+                    </div>
+                    <span class="rm-go" aria-hidden="true">開始維護 →</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>提案——未開發。依提案的版面為這份作品集重新繪製；廠名與數字皆為虛構。</figcaption>
+          </figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">07</span><h2>如果重來一次</h2></div>
+        <div class="prose">
+          <p>把「該填報什麼」的引導直接做進系統裡，而不是靠輔導課程來說明。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="end">
+    <div class="wrap">
+      <div><small>返回</small><a href="../../index.html#work">← 全部精選作品</a></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap"><span>© 洪胤哲</span><a href="mailto:injrhung@gmail.com">injrhung@gmail.com</a></div>
+  </footer>
+
+</body>
+</html>
