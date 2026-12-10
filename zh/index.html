@@ -175,7 +175,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
 <section class="s1" id="s1">
   <p class="kicker"><b>作品集</b> · UI/UX 設計師</p>
   <h1>洪胤哲</h1>
-  <p class="line">專案沉在深處，我潛下去，把它帶上水面。</p>
+  <p class="line"><span>專案沉在深處，</span><span>我潛下去，把它帶上水面。</span></p>
   <p class="lede">工業設計師出身，後來成為設計工程師。在中鋼集團旗下工作 3 年，為工程師和廠長設計製造業系統；現在為台灣國家代表隊設計並開發網頁系統。</p>
   <div class="cta">
     <button type="button" class="go-work" id="heroWork">精選作品 · 06 <span aria-hidden="true">↓</span></button>
@@ -714,6 +714,10 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
 .s1 h1{letter-spacing:.02em;margin-left:0;line-height:1.05}
 .hero h2,.case h2,.s3head h2,.read h2{line-height:1.25;text-wrap:balance}
 .kicker,.eyebrow,.s3head .k,.case .k{letter-spacing:.14em}
+.case p{text-wrap:pretty}                                 /* no last line of one or two characters */
+.case .k span{display:inline-block;white-space:pre}        /* the kicker breaks between its parts, not inside one */
+.s1 .line span{display:inline-block}                      /* the line breaks between its clauses, not inside one */
+@media (max-width:900px){.hero h2{font-size:clamp(26px,8.6vw,36px)}}   /* the ten-character first line stays on one line down to 320px */
 </style>
 <script>
 (function(){
@@ -943,7 +947,7 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
   var NAMES=boardEls.map(function(el){return el.querySelector('.bname').textContent});
   function fillCase(i){
     var c=CASES[i], m=$('cM'), n=$('cN');
-    $('cK').textContent=c.k;$('cH').textContent=c.h;$('cL1').textContent=c.l1;$('cT').textContent=c.t;$('cL2').textContent=c.l2;$('cW').textContent=c.w;
+    var k=$('cK'), ks=c.k.split(' · '); k.textContent=''; ks.forEach(function(x,j){var e=document.createElement('span'); e.textContent=x+(j<ks.length-1?' · ':''); k.appendChild(e)});$('cH').textContent=c.h;$('cL1').textContent=c.l1;$('cT').textContent=c.t;$('cL2').textContent=c.l2;$('cW').textContent=c.w;
     n.textContent=c.n||''; n.hidden=!c.n;
     m.textContent=c.m+(c.go?' · ':'');
     if(c.go){
