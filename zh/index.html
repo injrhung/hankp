@@ -267,7 +267,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
     <div class="board" style="--d:5.4s;--dl:-3s"><div class="bob"><div class="face"><div class="bt"><span class="bn">CM</span><span class="bname">碳管理平台</span></div><div class="shot pic" role="img" aria-label="碳管理平台登入畫面" style="background-image:url(../assets/shots/ezonz.jpg)"></div></div></div></div>
     <div class="board" style="--d:7s;--dl:-2s"><div class="bob"><div class="face"><div class="bt"><span class="bn">PS</span><span class="bname">生產排程</span></div><div class="shot pic" role="img" aria-label="軋鋼動態排程提案：已排程清單旁的軋延溫度圖，資料已模糊" style="background-image:url(../assets/shots/scheduling/b-rolling-temp.jpg)"></div></div></div></div>
     <div class="board" style="--d:5.8s;--dl:-4s"><div class="bob"><div class="face"><div class="bt"><span class="bn">MM</span><span class="bname">MoveMatrix</span></div><div class="shot pic" role="img" aria-label="MoveMatrix 登入畫面（深色模式）" style="background-image:url(../assets/shots/movematrix-dark.jpg)"></div></div></div></div>
-    <div class="board" style="--d:6.6s;--dl:-.5s"><div class="bob"><div class="face"><div class="bt"><span class="bn">EP</span><span class="bname">TISS 運動科學活動平台</span></div><div class="shot pic" role="img" aria-label="TISS 運動科學活動平台首頁" style="background-image:url(../assets/shots/event.jpg)"></div></div></div></div>
+    <div class="board" style="--d:6.6s;--dl:-.5s"><div class="bob"><div class="face"><div class="bt"><span class="bn">EP</span><span class="bname">運動科學活動平台</span></div><div class="shot pic" role="img" aria-label="運動科學活動平台首頁" style="background-image:url(../assets/shots/event.jpg)"></div></div></div></div>
     <div class="board" style="--d:7.4s;--dl:-2.6s"><div class="bob"><div class="face"><div class="bt"><span class="bn">FP</span><span class="bname">青少年足球履歷平台</span></div><div class="shot txt" role="img" aria-label="青少年足球履歷平台"><b>Youth Football Profile Platform</b><em>PLAYER PROFILES · MATCH DATA</em></div></div></div></div>
   </div>
 </section>
@@ -334,7 +334,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
           <span class="n">01</span>
           <h3>從訪談到上線</h3>
           <p>我直接和使用者對話，自己設計、自己寫前端，一路做到正式上線。</p>
-          <div class="ev"><span>實例</span><a href="works/movematrix/index.html">MoveMatrix</a> · <a href="works/events/index.html">TISS 運動科學活動平台</a> · <a href="works/football/index.html">青少年足球履歷平台</a> <em>（開發中）</em></div>
+          <div class="ev"><span>實例</span><a href="works/movematrix/index.html">MoveMatrix</a> · <a href="works/events/index.html">運動科學活動平台</a> · <a href="works/football/index.html">青少年足球履歷平台</a> <em>（開發中）</em></div>
         </div>
         <div class="cap">
           <span class="n">02</span>
@@ -387,6 +387,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
           <p>JavaScript、Node.js（進行中）、雲端部署：Linux、Docker、CI/CD、Nginx（進行中）。下一步是企業專題。</p>
         </div>
         <div class="cap lab">
+          <div class="shots" role="group" aria-roledescription="carousel" aria-label="星際檔案館畫面"><img class="on" src="../assets/shots/stellar/galaxy.jpg" alt="星際檔案館的銀河總覽：螺旋星帶上三個發光的星系" loading="lazy"><img src="../assets/shots/stellar/starchart.jpg" alt="星際檔案館的星圖圖譜：行星以節點連到所屬星系" loading="lazy"><div class="dots"><button type="button" aria-label="顯示銀河總覽" aria-current="true"></button><button type="button" aria-label="顯示星圖圖譜" aria-current="false"></button></div></div>
           <span class="n">Side Project</span>
           <h3>星際檔案館 Stellar Archive</h3>
           <p>以宇宙航行為世界觀的 AI skill 與 prompt 瀏覽平台：每個 prompt 是一顆行星，歸屬不同星系。「探索家」可以瀏覽、篩選、收藏；「造物者」負責管理內容。</p>
@@ -563,19 +564,27 @@ body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to botto
 .after .ev a{border-bottom:1px solid rgba(207,241,238,.35)}
 .after .ev a:hover{color:#fff;border-color:#fff}
 .after .ev em{font-style:normal;color:rgba(207,241,238,.55)}
-.after .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.after .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
 .after .ai h3{margin:0;font:300 clamp(30px,3.6vw,48px)/1.12 var(--serif);color:#fff}
 .after .ai p{margin:18px 0 0;font-size:15.5px;line-height:1.85;color:rgba(207,241,238,.78)}
 .after .ai-body p:first-child{margin-top:0}
 .after .ai .tools{font-size:13px;line-height:1.8;padding-top:14px;border-top:1px solid rgba(207,241,238,.14)}
 .after .ai .tools b{display:block;margin-bottom:6px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--buoy)}
-.after .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.after .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
 .after .learn .cap h3{font-size:16px;line-height:1.45}
 .after .stack-list{font:500 12px/1.7 var(--mono);color:rgba(207,241,238,.6)}
 .after .status{display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--buoy)}
 .after .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--buoy)}
 .after .lab{background:linear-gradient(160deg,#15122B,#0B0A14);border-color:rgba(237,233,247,.12)}
 .after .lab .n{color:#FFB547}
+.after .shots{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#05050a;margin:-4px 0 4px}
+.after .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.after .shots img.on{opacity:1}
+.after .shots .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2}
+.after .shots .dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.after .shots .dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s,transform .3s}
+.after .shots .dots button[aria-current="true"]::before{background:#FFB547;transform:scale(1.2)}
+.after .shots .dots button:focus-visible{outline:2px solid var(--buoy);outline-offset:1px;border-radius:50%}
 .after .earlier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .after .card{position:relative;display:flex;flex-direction:column;border:1px solid rgba(207,241,238,.14);border-radius:16px;background:rgba(207,241,238,.04);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .after a.card:hover{transform:translateY(-6px);border-color:rgba(207,241,238,.4)}
@@ -697,7 +706,7 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
       <li><button type="button" class="row-go" data-i="1" aria-label="開啟專案：碳管理平台（EzoNZ）"><span>CM</span><b>碳管理平台（EzoNZ）</b><i aria-hidden="true">→</i></button></li>
       <li><button type="button" class="row-go" data-i="2" aria-label="開啟專案：生產排程"><span>PS</span><b>生產排程</b><i aria-hidden="true">→</i></button></li>
       <li><button type="button" class="row-go" data-i="3" aria-label="開啟專案：MoveMatrix 霹靂舞招式管理系統"><span>MM</span><b>MoveMatrix 霹靂舞招式管理系統</b><i aria-hidden="true">→</i></button></li>
-      <li><button type="button" class="row-go" data-i="4" aria-label="開啟專案：TISS 運動科學活動平台"><span>EP</span><b>TISS 運動科學活動平台</b><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" class="row-go" data-i="4" aria-label="開啟專案：運動科學活動平台"><span>EP</span><b>運動科學活動平台</b><i aria-hidden="true">→</i></button></li>
       <li><button type="button" class="row-go" data-i="5" aria-label="開啟專案：青少年足球履歷平台"><span>FP</span><b>青少年足球履歷平台</b><i aria-hidden="true">→</i></button></li>
     </ol>
     <div class="read-sec">
@@ -765,7 +774,7 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
      n:'我負責 UI/UX 與前端，後端由同事負責。',
      l2:PAR,w:'在高壓情境下做使用者研究；角色不同，要看的東西也不同',
      m:'研究 · 設計 · 程式',go:'閱讀案例 →',href:'works/movematrix/index.html'},
-    {k:'EP / 已上線 · 2025– · 國家運動科學中心',h:'TISS 運動科學活動平台',
+    {k:'EP / 已上線 · 2025– · 國家運動科學中心',h:'運動科學活動平台',
      l1:WORK,t:'從需求到上線，一個人設計和開發。',
      l2:PAR,w:'快速原型 → 正式產品',
      m:'設計 · 程式',go:'閱讀案例 →',href:'works/events/index.html'},
@@ -1134,6 +1143,21 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
     else if(hs==='#work'){root.style.scrollBehavior='auto'; window.scrollTo(0,trackMax()*.62); applyScroll()}
   }
   if(reduce.matches) setMode(true); else start();
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.after .shots').forEach(function(box){
+    var imgs=box.querySelectorAll('img'),btns=box.querySelectorAll('.dots button'),i=0,t=null;
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){i=(n+imgs.length)%imgs.length;imgs.forEach(function(m,k){m.classList.toggle('on',k===i)});btns.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')})}
+    function play(){if(!still&&!t)t=setInterval(function(){go(i+1)},4500)}
+    function stop(){clearInterval(t);t=null}
+    btns.forEach(function(b,k){b.addEventListener('click',function(){stop();go(k)})});
+    box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',play);
+    box.addEventListener('focusin',stop);
+    play();
+  });
 })();
 </script>
 </body>

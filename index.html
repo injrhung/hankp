@@ -267,7 +267,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
     <div class="board" style="--d:5.4s;--dl:-3s"><div class="bob"><div class="face"><div class="bt"><span class="bn">CM</span><span class="bname">Carbon management</span></div><div class="shot pic" role="img" aria-label="Login screen of the carbon management platform" style="background-image:url(assets/shots/ezonz.jpg)"></div></div></div></div>
     <div class="board" style="--d:7s;--dl:-2s"><div class="bob"><div class="face"><div class="bt"><span class="bn">PS</span><span class="bname">Production scheduling</span></div><div class="shot pic" role="img" aria-label="Rolling-mill scheduling proposal: the scheduled list with a rolling-temperature chart beside it, data blurred" style="background-image:url(assets/shots/scheduling/b-rolling-temp.jpg)"></div></div></div></div>
     <div class="board" style="--d:5.8s;--dl:-4s"><div class="bob"><div class="face"><div class="bt"><span class="bn">MM</span><span class="bname">MoveMatrix</span></div><div class="shot pic" role="img" aria-label="MoveMatrix login screen" style="background-image:url(assets/shots/movematrix-dark.jpg)"></div></div></div></div>
-    <div class="board" style="--d:6.6s;--dl:-.5s"><div class="bob"><div class="face"><div class="bt"><span class="bn">EP</span><span class="bname">TISS Sports Science Events Platform</span></div><div class="shot pic" role="img" aria-label="TISS Sports Science Events Platform home page" style="background-image:url(assets/shots/event.jpg)"></div></div></div></div>
+    <div class="board" style="--d:6.6s;--dl:-.5s"><div class="bob"><div class="face"><div class="bt"><span class="bn">EP</span><span class="bname">Sports Science Events Platform</span></div><div class="shot pic" role="img" aria-label="Sports Science Events Platform home page" style="background-image:url(assets/shots/event.jpg)"></div></div></div></div>
     <div class="board" style="--d:7.4s;--dl:-2.6s"><div class="bob"><div class="face"><div class="bt"><span class="bn">FP</span><span class="bname">Youth Football Profile Platform</span></div><div class="shot txt" role="img" aria-label="Youth Football Profile Platform"><b>Youth Football Profile Platform</b><em>PLAYER PROFILES · MATCH DATA</em></div></div></div></div>
   </div>
 </section>
@@ -334,7 +334,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
           <span class="n">01</span>
           <h3>Builder</h3>
           <p>From interviews to production. I talk to the people who'll use it, design it, and write the front end until it's live.</p>
-          <div class="ev"><span>PROOF</span><a href="works/movematrix/index.html">MoveMatrix</a> · <a href="works/events/index.html">TISS Sports Science Events Platform</a> · <a href="works/football/index.html">Youth Football Profile Platform</a> <em>(in development)</em></div>
+          <div class="ev"><span>PROOF</span><a href="works/movematrix/index.html">MoveMatrix</a> · <a href="works/events/index.html">Sports Science Events Platform</a> · <a href="works/football/index.html">Youth Football Profile Platform</a> <em>(in development)</em></div>
         </div>
         <div class="cap">
           <span class="n">02</span>
@@ -387,6 +387,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
           <p>JavaScript, Node.js (in progress), cloud deployment with Linux, Docker, CI/CD and Nginx (in progress). Enterprise capstone starting next.</p>
         </div>
         <div class="cap lab">
+          <div class="shots" role="group" aria-roledescription="carousel" aria-label="Stellar Archive screenshots"><img class="on" src="assets/shots/stellar/galaxy.jpg" alt="Stellar Archive galaxy view: three glowing galaxies on a spiral of stars" loading="lazy"><img src="assets/shots/stellar/starchart.jpg" alt="Stellar Archive star chart: planets linked to their galaxies in a node graph" loading="lazy"><div class="dots"><button type="button" aria-label="Show galaxy view" aria-current="true"></button><button type="button" aria-label="Show star chart" aria-current="false"></button></div></div>
           <span class="n">SIDE PROJECT</span>
           <h3>Stellar Archive</h3>
           <p>A space-voyage world for browsing AI skills and prompts: each prompt is a planet, grouped into galaxies. Explorers browse, filter and save; creators manage content.</p>
@@ -563,19 +564,27 @@ body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to botto
 .after .ev a{border-bottom:1px solid rgba(207,241,238,.35)}
 .after .ev a:hover{color:#fff;border-color:#fff}
 .after .ev em{font-style:normal;color:rgba(207,241,238,.55)}
-.after .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.after .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
 .after .ai h3{margin:0;font:300 clamp(30px,3.6vw,48px)/1.12 var(--serif);color:#fff}
 .after .ai p{margin:18px 0 0;font-size:15.5px;line-height:1.85;color:rgba(207,241,238,.78)}
 .after .ai-body p:first-child{margin-top:0}
 .after .ai .tools{font-size:13px;line-height:1.8;padding-top:14px;border-top:1px solid rgba(207,241,238,.14)}
 .after .ai .tools b{display:block;margin-bottom:6px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--buoy)}
-.after .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px}
+.after .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
 .after .learn .cap h3{font-size:16px;line-height:1.45}
 .after .stack-list{font:500 12px/1.7 var(--mono);color:rgba(207,241,238,.6)}
 .after .status{display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--buoy)}
 .after .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--buoy)}
 .after .lab{background:linear-gradient(160deg,#15122B,#0B0A14);border-color:rgba(237,233,247,.12)}
 .after .lab .n{color:#FFB547}
+.after .shots{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#05050a;margin:-4px 0 4px}
+.after .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.after .shots img.on{opacity:1}
+.after .shots .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;z-index:2}
+.after .shots .dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.after .shots .dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:background .3s,transform .3s}
+.after .shots .dots button[aria-current="true"]::before{background:#FFB547;transform:scale(1.2)}
+.after .shots .dots button:focus-visible{outline:2px solid var(--buoy);outline-offset:1px;border-radius:50%}
 .after .earlier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .after .card{position:relative;display:flex;flex-direction:column;border:1px solid rgba(207,241,238,.14);border-radius:16px;background:rgba(207,241,238,.04);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .after a.card:hover{transform:translateY(-6px);border-color:rgba(207,241,238,.4)}
@@ -697,7 +706,7 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
       <li><button type="button" class="row-go" data-i="1" aria-label="Open project: Carbon management platform (EzoNZ)"><span>CM</span><b>Carbon management platform (EzoNZ)</b><i aria-hidden="true">→</i></button></li>
       <li><button type="button" class="row-go" data-i="2" aria-label="Open project: Production scheduling"><span>PS</span><b>Production scheduling</b><i aria-hidden="true">→</i></button></li>
       <li><button type="button" class="row-go" data-i="3" aria-label="Open project: MoveMatrix"><span>MM</span><b>MoveMatrix</b><i aria-hidden="true">→</i></button></li>
-      <li><button type="button" class="row-go" data-i="4" aria-label="Open project: TISS Sports Science Events Platform"><span>EP</span><b>TISS Sports Science Events Platform</b><i aria-hidden="true">→</i></button></li>
+      <li><button type="button" class="row-go" data-i="4" aria-label="Open project: Sports Science Events Platform"><span>EP</span><b>Sports Science Events Platform</b><i aria-hidden="true">→</i></button></li>
       <li><button type="button" class="row-go" data-i="5" aria-label="Open project: Youth Football Profile Platform"><span>FP</span><b>Youth Football Profile Platform</b><i aria-hidden="true">→</i></button></li>
     </ol>
     <div class="read-sec">
@@ -755,7 +764,7 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
      n:'UI/UX and front end; back end by a colleague.',
      l2:PAR,w:'Research with users under pressure; different roles, different views',
      m:'Research · Design · Code',go:'Read case study →',href:'works/movematrix/index.html'},
-    {k:'EP / LIVE · 2025– · NATIONAL SPORTS SCIENCE CENTER',h:'TISS Sports Science Events Platform',
+    {k:'EP / LIVE · 2025– · NATIONAL SPORTS SCIENCE CENTER',h:'Sports Science Events Platform',
      l1:WORK,t:'Designed and built solo, from requirements to production.',
      l2:PAR,w:'Rapid prototype → shipped product',
      m:'Design · Code',go:'Read case study →',href:'works/events/index.html'},
@@ -1123,6 +1132,21 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
     else if(hs==='#work'){root.style.scrollBehavior='auto'; window.scrollTo(0,trackMax()*.62); applyScroll()}
   }
   if(reduce.matches) setMode(true); else start();
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.after .shots').forEach(function(box){
+    var imgs=box.querySelectorAll('img'),btns=box.querySelectorAll('.dots button'),i=0,t=null;
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function go(n){i=(n+imgs.length)%imgs.length;imgs.forEach(function(m,k){m.classList.toggle('on',k===i)});btns.forEach(function(b,k){b.setAttribute('aria-current',k===i?'true':'false')})}
+    function play(){if(!still&&!t)t=setInterval(function(){go(i+1)},4500)}
+    function stop(){clearInterval(t);t=null}
+    btns.forEach(function(b,k){b.addEventListener('click',function(){stop();go(k)})});
+    box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',play);
+    box.addEventListener('focusin',stop);
+    play();
+  });
 })();
 </script>
 </body>
