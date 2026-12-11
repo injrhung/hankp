@@ -242,9 +242,9 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
 @keyframes bob{from{transform:translate3d(0,-6px,0) rotate(-.4deg)}to{transform:translate3d(0,6px,0) rotate(.5deg)}}
 .face{aspect-ratio:340/228;background:var(--paper);color:var(--ink);border-radius:.75em;padding:.4em;display:flex;flex-direction:column;gap:.4em;
   box-shadow:0 .5em 1.5em rgba(4,20,31,.38)}   /* thin paper edge, soft even shadow: the boards lie flat */
-.bt{display:flex;align-items:baseline;gap:.6em;padding:.35em .45em .1em}
+.bt{display:flex;align-items:baseline;gap:.5em;padding:.35em .4em .1em}
 .bn{font:500 .78em/1 var(--mono);color:var(--buoy)}
-.bname{font:700 1.3em/1.15 var(--serif);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* long names take two lines instead of being cut */
+.bname{font:700 1.2em/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}   /* every name stays on one line */
 .shot{flex:1;background:#E0DED7;border-radius:.45em;padding:.9em;display:grid;grid-template-columns:24% 1fr;grid-template-rows:1fr 1fr;gap:.6em;position:relative}
 .shot i{background:#C9C7C0;border-radius:.3em}
 .shot i:first-child{grid-row:1/3}
