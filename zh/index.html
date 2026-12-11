@@ -240,12 +240,12 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
 .board{position:absolute;left:0;top:0;width:var(--bw);font-size:calc(var(--bw)/21.25);opacity:0;will-change:transform,opacity,filter;transform-style:preserve-3d}
 .bob{animation:bob var(--d,6s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
 @keyframes bob{from{transform:translate3d(0,-6px,0) rotate(-.4deg)}to{transform:translate3d(0,6px,0) rotate(.5deg)}}
-.face{aspect-ratio:340/228;background:var(--paper);color:var(--ink);border-radius:.95em;padding:1em;display:flex;flex-direction:column;gap:.65em;
-  box-shadow:var(--sx,-.45em) .56em 0 rgba(4,20,31,.55)}
-.bt{display:flex;align-items:baseline;gap:.6em}
+.face{aspect-ratio:340/228;background:var(--paper);color:var(--ink);border-radius:.75em;padding:.4em;display:flex;flex-direction:column;gap:.4em;
+  box-shadow:0 .5em 1.5em rgba(4,20,31,.38)}   /* thin paper edge, soft even shadow: the boards lie flat */
+.bt{display:flex;align-items:baseline;gap:.6em;padding:.35em .45em .1em}
 .bn{font:500 .78em/1 var(--mono);color:var(--buoy)}
 .bname{font:700 1.3em/1.15 var(--serif);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* long names take two lines instead of being cut */
-.shot{flex:1;background:#E0DED7;border-radius:.6em;padding:.9em;display:grid;grid-template-columns:24% 1fr;grid-template-rows:1fr 1fr;gap:.6em;position:relative}
+.shot{flex:1;background:#E0DED7;border-radius:.45em;padding:.9em;display:grid;grid-template-columns:24% 1fr;grid-template-rows:1fr 1fr;gap:.6em;position:relative}
 .shot i{background:#C9C7C0;border-radius:.3em}
 .shot i:first-child{grid-row:1/3}
 .shot.pic{display:block;padding:0;background:#E0DED7 50% 50%/cover no-repeat}
@@ -264,11 +264,11 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
   </div>
   <div class="boards" id="boards">
     <div class="board" style="--d:6.2s;--dl:-1s"><span class="flag">目前焦點</span><div class="bob"><div class="face"><div class="bt"><span class="bn">01</span><span class="bname">製造業戰情看板</span></div><div class="shot pic" role="img" aria-label="EzoV 數據可視化平台登入畫面" style="background-image:url(../assets/shots/ezov.jpg)"></div></div></div></div>
-    <div class="board" style="--d:5.4s;--dl:-3s;--sx:.45em"><div class="bob"><div class="face"><div class="bt"><span class="bn">02</span><span class="bname">碳管理平台</span></div><div class="shot pic" role="img" aria-label="碳管理平台登入畫面" style="background-image:url(../assets/shots/ezonz.jpg)"></div></div></div></div>
+    <div class="board" style="--d:5.4s;--dl:-3s"><div class="bob"><div class="face"><div class="bt"><span class="bn">02</span><span class="bname">碳管理平台</span></div><div class="shot pic" role="img" aria-label="碳管理平台登入畫面" style="background-image:url(../assets/shots/ezonz.jpg)"></div></div></div></div>
     <div class="board" style="--d:7s;--dl:-2s"><div class="bob"><div class="face"><div class="bt"><span class="bn">03</span><span class="bname">生產排程</span></div><div class="shot pic" role="img" aria-label="軋鋼動態排程提案：已排程清單旁的軋延溫度圖，資料已模糊" style="background-image:url(../assets/shots/scheduling/b-rolling-temp.jpg)"></div></div></div></div>
-    <div class="board" style="--d:5.8s;--dl:-4s;--sx:.45em"><div class="bob"><div class="face"><div class="bt"><span class="bn">04</span><span class="bname">MoveMatrix</span></div><div class="shot pic" role="img" aria-label="MoveMatrix 登入畫面（深色模式）" style="background-image:url(../assets/shots/movematrix-dark.jpg)"></div></div></div></div>
+    <div class="board" style="--d:5.8s;--dl:-4s"><div class="bob"><div class="face"><div class="bt"><span class="bn">04</span><span class="bname">MoveMatrix</span></div><div class="shot pic" role="img" aria-label="MoveMatrix 登入畫面（深色模式）" style="background-image:url(../assets/shots/movematrix-dark.jpg)"></div></div></div></div>
     <div class="board" style="--d:6.6s;--dl:-.5s"><div class="bob"><div class="face"><div class="bt"><span class="bn">05</span><span class="bname">TISS 運動科學活動平台</span></div><div class="shot pic" role="img" aria-label="TISS 運動科學活動平台首頁" style="background-image:url(../assets/shots/event.jpg)"></div></div></div></div>
-    <div class="board" style="--d:7.4s;--dl:-2.6s;--sx:.45em"><div class="bob"><div class="face"><div class="bt"><span class="bn">06</span><span class="bname">青少年足球履歷平台</span></div><div class="shot txt" role="img" aria-label="青少年足球履歷平台"><b>Youth Football Profile Platform</b><em>PLAYER PROFILES · MATCH DATA</em></div></div></div></div>
+    <div class="board" style="--d:7.4s;--dl:-2.6s"><div class="bob"><div class="face"><div class="bt"><span class="bn">06</span><span class="bname">青少年足球履歷平台</span></div><div class="shot txt" role="img" aria-label="青少年足球履歷平台"><b>Youth Football Profile Platform</b><em>PLAYER PROFILES · MATCH DATA</em></div></div></div></div>
   </div>
 </section>
 
@@ -795,14 +795,14 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
   var mix=function(a,b,t){return a+(b-a)*t};
 
   /* boards: centre x/y as fraction of viewport, scale, depth, 3D turn, resting blur + opacity, rise speed, entry delay */
-  /* 3 × 2 grid (2 × 3 on phones): positions are worked out from the viewport in gridAt(); here only a light tilt per board and the entry order */
+  /* 3 × 2 grid (2 × 3 on phones): positions are worked out from the viewport in gridAt(); here no tilt (the boards are flat), only the entry order */
   var B=[
-    {z:0,rx:4,ry:-5,rz:0,bl:0,op:1,k:1,d:0},
-    {z:0,rx:4,ry:0, rz:0,bl:0,op:1,k:1,d:.08},
-    {z:0,rx:4,ry:5, rz:0,bl:0,op:1,k:1,d:.16},
-    {z:0,rx:4,ry:-5,rz:0,bl:0,op:1,k:1,d:.24},
-    {z:0,rx:4,ry:0, rz:0,bl:0,op:1,k:1,d:.32},
-    {z:0,rx:4,ry:5, rz:0,bl:0,op:1,k:1,d:.40}
+    {z:0,rx:0,ry:0,rz:0,bl:0,op:1,k:1,d:0},
+    {z:0,rx:0,ry:0,rz:0,bl:0,op:1,k:1,d:.08},
+    {z:0,rx:0,ry:0,rz:0,bl:0,op:1,k:1,d:.16},
+    {z:0,rx:0,ry:0,rz:0,bl:0,op:1,k:1,d:.24},
+    {z:0,rx:0,ry:0,rz:0,bl:0,op:1,k:1,d:.32},
+    {z:0,rx:0,ry:0,rz:0,bl:0,op:1,k:1,d:.40}
   ];
   var s3head=document.querySelector('.s3head');
   function gridAt(bw){
@@ -875,7 +875,7 @@ body.is-read .toggle button[aria-pressed="true"]{background:var(--ink);color:var
       var riseY=(1-local)*H*(.55+.5*b.k) - hold*46*b.k;       // comes up from the deep, then keeps drifting
       var blur=b.bl+(1-local)*9, op=b.op*clamp(local*1.6,0,1);
       x=mix(x,fx*W,f); y=mix(y,fy*H,f); s=mix(s,fs,f); z=mix(z,40,f);
-      ry=mix(ry,narrow?6:17,f); rz=mix(rz,-1,f); rx=mix(rx,3,f);
+      ry=mix(ry,0,f); rz=mix(rz,0,f); rx=mix(rx,0,f);   // the chosen board stays flat too
       riseY=riseY*(1-f)-df*70*b.k;
       blur=blur*(1-f)+df*7; op=mix(op,1,f)*(1-df*(narrow?1:.72));
       if(hover===i&&df>.3){blur*=.3;op=Math.min(1,op+.4)}       // the others wake up under the pointer
