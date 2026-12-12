@@ -378,7 +378,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
     <div class="wrap">
       <div class="sec-head">
         <h2>歷年作品</h2>
-        <small>2017 – 現在</small>
+        <button type="button" class="sort" id="sortToggle" data-order="old" data-old="2017 → 現在" data-new="現在 → 2017" data-label-old="時間排列：由舊到新。切換成由新到舊" data-label-new="時間排列：由新到舊。切換成由舊到新" aria-label="時間排列：由舊到新。切換成由新到舊"><span>2017 → 現在</span><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10V2M1.5 4l2-2 2 2M8.5 2v8M6.5 8l2 2 2-2"/></svg></button>
       </div>
       <div class="earlier">
         <a href="works/aqu-portfolio/index.html" target="_blank" class="card">
@@ -480,6 +480,21 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
       </div>
     </div>
   </section>
+  <script>
+  (function(){
+    var btn=document.getElementById('sortToggle'); if(!btn) return;
+    var grid=document.querySelector('#earlier .earlier'), learn=document.querySelector('#earlier .learn'), txt=btn.querySelector('span');
+    btn.addEventListener('click',function(){
+      var newest=btn.getAttribute('data-order')!=='new';
+      var cards=[].slice.call(grid.children).reverse();
+      for(var i=0;i<cards.length;i++) grid.appendChild(cards[i]);
+      if(newest) grid.parentNode.insertBefore(learn,grid); else grid.parentNode.insertBefore(grid,learn);
+      btn.setAttribute('data-order',newest?'new':'old');
+      txt.textContent=btn.getAttribute(newest?'data-new':'data-old');
+      btn.setAttribute('aria-label',btn.getAttribute(newest?'data-label-new':'data-label-old'));
+    });
+  })();
+  </script>
   <section id="experience" data-label="經歷">
     <div class="wrap">
       <div class="sec-head">
@@ -587,6 +602,11 @@ body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to botto
 .after .school-logo img{display:block;height:22px;width:auto}
 .after .earlier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .after .earlier + .learn{margin-top:18px}
+.after .learn + .earlier{margin-top:18px}
+.after .sort{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 14px;border:1px solid rgba(207,241,238,.28);border-radius:999px;background:none;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.16em;color:rgba(207,241,238,.8);transition:color .25s,border-color .25s}
+.after .sort:hover{color:#fff;border-color:#fff}
+.after .sort:focus-visible{outline:2px solid var(--buoy);outline-offset:3px}
+.after .sort svg{flex:none}
 .after .card{position:relative;display:flex;flex-direction:column;border:1px solid rgba(207,241,238,.14);border-radius:16px;background:rgba(207,241,238,.04);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
 .after a.card:hover{transform:translateY(-6px);border-color:rgba(207,241,238,.4)}
 .after .card:focus-visible{outline:2px solid var(--buoy);outline-offset:3px}
