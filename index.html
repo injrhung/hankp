@@ -364,12 +364,14 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
         <small>SINCE 2025</small>
       </div>
       <div class="ai">
-        <h3>The thinking is mine.</h3>
+        <div class="ai-lead">
+          <h3>The thinking is mine.</h3>
+          <p class="tools"><b>TOOLS</b>Claude Code · Lovable · Gemini · ChatGPT · Figma · Adobe Creative Cloud</p>
+        </div>
         <div class="ai-body">
           <p>I map the constraints, find the stakeholders, interview them, and pitch the concept to the people who asked for it. Then I work with AI to build it out — and review everything it produces against my own standards for detail and interface direction.</p>
           <p>I test by using the screens myself, to feel how each interaction responds, and have AI run automated tests to check the features. Some of what it produces is always wrong; my job is to catch it and set the direction again. Personal data never goes into an AI tool.</p>
           <p>After a few projects, I rebuild my workflow so AI speeds up the routine work — saving time I put back into the parts that matter most.</p>
-          <p class="tools"><b>TOOLS</b>Claude Code · Lovable · Gemini · ChatGPT · Figma · Adobe Creative Cloud</p>
         </div>
       </div>
     </div>
@@ -491,7 +493,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
                 <div class="ev"><a href="https://injrhung.github.io/stellarskill/" target="_blank" rel="noopener">Live site ↗</a> · <a href="https://github.com/injrhung/stellarskill" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
               </div>
             </div>
-            <div class="foot"><span>Side project</span><button type="button" class="xbtn" aria-expanded="false" aria-controls="xp-stellar" data-more="More" data-less="Less"><span>More</span><i aria-hidden="true">+</i></button></div>
+            <div class="foot"><span>2026 · Side project</span><button type="button" class="xbtn" aria-expanded="false" aria-controls="xp-stellar" data-more="More" data-less="Less"><span>More</span><i aria-hidden="true">+</i></button></div>
           </div>
         </div>
       </div>
@@ -603,11 +605,12 @@ body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to botto
 .after .ev a{border-bottom:1px solid rgba(207,241,238,.35)}
 .after .ev a:hover{color:#fff;border-color:#fff}
 .after .ev em{font-style:normal;color:rgba(207,241,238,.55)}
-.after .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.after .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:stretch}
+.after .ai-lead{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .after .ai h3{margin:0;font:300 clamp(30px,3.6vw,48px)/1.12 var(--serif);color:#fff}
 .after .ai p{margin:18px 0 0;font-size:15.5px;line-height:1.85;color:rgba(207,241,238,.78)}
 .after .ai-body p:first-child{margin-top:0}
-.after .ai .tools{font-size:13px;line-height:1.8;padding-top:14px;border-top:1px solid rgba(207,241,238,.14)}
+.after .ai .tools{margin:0;font-size:13px;line-height:1.8;padding-top:14px;border-top:1px solid rgba(207,241,238,.14)}
 .after .ai .tools b{display:block;margin-bottom:6px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--buoy)}
 .after .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
 .after .learn .cap h3{font-size:16px;line-height:1.45}
@@ -699,6 +702,8 @@ body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to botto
 @media (max-width:960px){
   .after .earlier{grid-template-columns:repeat(2,minmax(0,1fr))}
   .after .ai{grid-template-columns:1fr;gap:28px}
+  .after .ai-lead{display:contents}
+  .after .ai .tools{order:3}
 }
 @media (max-width:700px){
   .after .bring,.after .learn{grid-template-columns:1fr}

@@ -364,12 +364,14 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
         <small>2025 年起</small>
       </div>
       <div class="ai">
-        <h3>構想由我負責。</h3>
+        <div class="ai-lead">
+          <h3>構想由我負責。</h3>
+          <p class="tools"><b>工具</b>Claude Code · Lovable · Gemini · ChatGPT · Figma · Adobe Creative Cloud</p>
+        </div>
         <div class="ai-body">
           <p>我先釐清限制、找出利害關係人並訪談，再向需求方提案；接著和 AI 協作把作品做完整，每個產出都用我對細節和介面方向的標準把關。</p>
           <p>我會親自操作畫面、感受手感，再請 AI 跑測試確認功能。AI 的產出一定有錯，我的工作就是把錯抓出來、重新給方向。個資絕不交給 AI。</p>
           <p>每做完幾個專案，我就重新調整工作流程，讓 AI 加快例行工作，把省下的時間留給最重要的部分。</p>
-          <p class="tools"><b>工具</b>Claude Code · Lovable · Gemini · ChatGPT · Figma · Adobe Creative Cloud</p>
         </div>
       </div>
     </div>
@@ -491,7 +493,7 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
                 <div class="ev"><a href="https://injrhung.github.io/stellarskill/" target="_blank" rel="noopener">線上網站 ↗</a> · <a href="https://github.com/injrhung/stellarskill" target="_blank" rel="noopener">GitHub 原始碼 ↗</a></div>
               </div>
             </div>
-            <div class="foot"><span>Side Project</span><button type="button" class="xbtn" aria-expanded="false" aria-controls="xp-stellar" data-more="更多" data-less="收合"><span>更多</span><i aria-hidden="true">+</i></button></div>
+            <div class="foot"><span>2026 · Side Project</span><button type="button" class="xbtn" aria-expanded="false" aria-controls="xp-stellar" data-more="更多" data-less="收合"><span>更多</span><i aria-hidden="true">+</i></button></div>
           </div>
         </div>
       </div>
@@ -603,11 +605,12 @@ body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to botto
 .after .ev a{border-bottom:1px solid rgba(207,241,238,.35)}
 .after .ev a:hover{color:#fff;border-color:#fff}
 .after .ev em{font-style:normal;color:rgba(207,241,238,.55)}
-.after .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.after .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:stretch}
+.after .ai-lead{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .after .ai h3{margin:0;font:300 clamp(30px,3.6vw,48px)/1.12 var(--serif);color:#fff}
 .after .ai p{margin:18px 0 0;font-size:15.5px;line-height:1.85;color:rgba(207,241,238,.78)}
 .after .ai-body p:first-child{margin-top:0}
-.after .ai .tools{font-size:13px;line-height:1.8;padding-top:14px;border-top:1px solid rgba(207,241,238,.14)}
+.after .ai .tools{margin:0;font-size:13px;line-height:1.8;padding-top:14px;border-top:1px solid rgba(207,241,238,.14)}
 .after .ai .tools b{display:block;margin-bottom:6px;font:500 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--buoy)}
 .after .learn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
 .after .learn .cap h3{font-size:16px;line-height:1.45}
@@ -699,6 +702,8 @@ body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to botto
 @media (max-width:960px){
   .after .earlier{grid-template-columns:repeat(2,minmax(0,1fr))}
   .after .ai{grid-template-columns:1fr;gap:28px}
+  .after .ai-lead{display:contents}
+  .after .ai .tools{order:3}
 }
 @media (max-width:700px){
   .after .bring,.after .learn{grid-template-columns:1fr}
