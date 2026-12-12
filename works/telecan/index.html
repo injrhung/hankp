@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../assets/gate.js"></script>
-<title>TeleCAN — Smart Public Bin and Clearance Platform · YinChe Hung</title>
-<meta name="description" content="TeleCAN — a 2019 team project: a smart public bin that checks recycling with image recognition, a web console for managers and a mobile app for cleaning staff. Top 20 in the TRANS-ACTION competition.">
+<title>TeleCAN — Smart Trash-Monitoring Platform · YinChe Hung</title>
+<meta name="description" content="TeleCAN — a 2019 team project: a smart trash-monitoring platform that checks recycling with image recognition, a web console for managers and a mobile app for cleaning staff. Top 20 in the TRANS-ACTION competition.">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="zh-Hant" href="../../zh/works/telecan/index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,6 @@
 /* Page-only styles. Variables come from assets/case.css. */
 .top-r{display:flex;align-items:center;gap:10px}
 .top-r .lang{font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
-.meta.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* ---------- figures: pages from the 2019 portfolio, each opens full size ---------- */
 .shot{margin:28px 0 0}
@@ -26,12 +25,6 @@
 .cover{margin:36px 0 0}
 .cover img{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
 .shots-note{margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
-
-@media (max-width:860px){
-  .meta.three{grid-template-columns:1fr}
-  .meta.three div{border-right:0;border-top:1px solid var(--line)}
-  .meta.three div:first-child{border-top:0}
-}
 </style>
 </head>
 <body>
@@ -53,11 +46,12 @@
     <div class="case-hero">
       <div class="wrap">
         <div class="eyebrow"><span>Earlier work</span><span class="pill">2019</span></div>
-        <h1>TeleCAN — a smart public bin and a clearance platform</h1>
-        <p class="lede">Recycle accurately and monitor entirely. The bin checks whether an item is recycled correctly; the platform tells cleaning staff which bins are full and which route to take.</p>
-        <dl class="meta three">
+        <h1>TeleCAN — a smart trash-monitoring platform</h1>
+        <p class="lede">Recycle accurately and monitor entirely. Bins report their fill level and check whether items are recycled correctly. The platform shows managers which areas need attention and gives cleaning staff today's route.</p>
+        <dl class="meta">
+          <div><dt>Recognition</dt><dd>Sponsor's Special Award, 2019 NCKU Dreams Come True (finalist)<br>Top 20, 2019 TRANS-ACTION competition<br>2020 Ministry of Education U-start grant, phase 1</dd></div>
+          <div><dt>My role</dt><dd>Industrial design, visual design, concept ideation and system architecture diagrams.</dd></div>
           <div><dt>Project</dt><dd>Startup-program team project, 2019. A team of three.</dd></div>
-          <div><dt>Competition</dt><dd>2019 TRANS-ACTION competition, top 20.</dd></div>
           <div><dt>Scope</dt><dd>Bin hardware, a web console for managers and a mobile app for cleaning staff.</dd></div>
         </dl>
         <figure class="cover">
@@ -68,25 +62,7 @@
 
     <section class="sec">
       <div class="wrap sec-grid">
-        <div><span class="k">01</span><h2>Concept</h2></div>
-        <div>
-          <div class="prose">
-            <p>A smart public bin plus a clearance platform. AI image recognition judges whether an item is recycled correctly; a correct scan earns an offer from nearby shops, so people are more willing to recycle and waste goes down.</p>
-            <p>For cleaning staff, the bin reports its fill level remotely. Data analysis computes the best clearance route, lightening the workload.</p>
-          </div>
-          <figure class="shot">
-            <a href="../../assets/shots/telecan/p33.jpg" aria-label="Open full-size image: concept">
-              <img src="../../assets/shots/telecan/p33.jpg" alt="TeleCAN logo and concept: two smart bins, one for other trash and one for recycling, a fill-level scale from 0 to 100 percent, and a map with a clearance route linking the bins" loading="lazy" width="2000" height="1414">
-            </a>
-            <figcaption>“Trash Data 90%” on the render illustrates the concept. It is not a measured result.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap sec-grid">
-        <div><span class="k">02</span><h2>From interviews to the design concept</h2></div>
+        <div><span class="k">01</span><h2>From interviews to the design concept</h2></div>
         <div>
           <div class="prose">
             <p>We started by observing public bins and the conditions around them: bins buried after events, and bins filled past their capacity. Then we interviewed street-sweeping crew leaders and members, clearance staff, a cleaning team captain, and Tainan residents. Three findings:</p>
@@ -109,20 +85,17 @@
 
     <section class="sec">
       <div class="wrap sec-grid">
-        <div><span class="k">03</span><h2>Device functions</h2></div>
+        <div><span class="k">02</span><h2>Concept</h2></div>
         <div>
           <div class="prose">
-            <ul>
-              <li><b>Solar panel</b> — stores energy.</li>
-              <li><b>Infrared sensor</b> — detects the trash level inside.</li>
-              <li><b>Infrared sensor + camera</b> — the sensor starts up the camera for image recognition.</li>
-              <li><b>Rotary axis</b> — for replacing the garbage bag.</li>
-            </ul>
+            <p>A smart public bin plus a clearance platform. AI image recognition judges whether an item is recycled correctly; a correct scan earns an offer from nearby shops, so people are more willing to recycle and waste goes down.</p>
+            <p>For cleaning staff, the bin reports its fill level remotely. Data analysis computes the best clearance route, lightening the workload.</p>
           </div>
           <figure class="shot">
-            <a href="../../assets/shots/telecan/p42.jpg" aria-label="Open full-size image: device functions">
-              <img src="../../assets/shots/telecan/p42.jpg" alt="Renders of the bin with its parts labelled: solar panel, infrared sensors, camera and rotary axis" loading="lazy" width="2000" height="1414">
+            <a href="../../assets/shots/telecan/p33.jpg" aria-label="Open full-size image: concept">
+              <img src="../../assets/shots/telecan/p33.jpg" alt="TeleCAN logo and concept: two smart bins, one for other trash and one for recycling, a fill-level scale from 0 to 100 percent, and a map with a clearance route linking the bins" loading="lazy" width="2000" height="1414">
             </a>
+            <figcaption>“Trash Data 90%” on the render illustrates the concept. It is not a measured result.</figcaption>
           </figure>
         </div>
       </div>
@@ -130,28 +103,7 @@
 
     <section class="sec">
       <div class="wrap sec-grid">
-        <div><span class="k">04</span><h2>Scenario</h2></div>
-        <div>
-          <div class="prose">
-            <p>The user holds an item up to the bin, and image recognition works out what it is.</p>
-            <ul>
-              <li><b>Sorted correctly</b> — scan the QR code on the display to earn points.</li>
-              <li><b>Sorted wrongly</b> — the bin makes a sound and shows a face to warn the user.</li>
-            </ul>
-            <p>Two aims run through the whole system: monitor entirely, recycle accurately.</p>
-          </div>
-          <figure class="shot">
-            <a href="../../assets/shots/telecan/p41.jpg" aria-label="Open full-size image: scenario">
-              <img src="../../assets/shots/telecan/p41.jpg" alt="Scenario flow: an item is held up to the bin and recognised; a correct item leads to a QR code for points, a wrong one to a warning sound and face on the display" loading="lazy" width="2000" height="1414">
-            </a>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec">
-      <div class="wrap sec-grid">
-        <div><span class="k">05</span><h2>Manager web console</h2></div>
+        <div><span class="k">03</span><h2>Manager web console</h2></div>
         <div>
           <div class="prose">
             <h3>Home</h3>
@@ -193,7 +145,7 @@
 
     <section class="sec">
       <div class="wrap sec-grid">
-        <div><span class="k">06</span><h2>Cleaning staff mobile app</h2></div>
+        <div><span class="k">04</span><h2>Cleaning staff mobile app</h2></div>
         <div>
           <div class="prose">
             <ul>
@@ -211,6 +163,53 @@
               <img src="../../assets/shots/telecan/p40.jpg" alt="App screens for all assigned bins and for today's clearance route, as a map and as a list" loading="lazy" width="2000" height="1414">
             </a>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">05</span><h2>Device and scenario</h2></div>
+        <div>
+          <div class="prose">
+            <h3>Device functions</h3>
+            <ul>
+              <li><b>Solar panel</b> — stores energy.</li>
+              <li><b>Infrared sensor</b> — detects the trash level inside.</li>
+              <li><b>Infrared sensor + camera</b> — the sensor starts up the camera for image recognition.</li>
+              <li><b>Rotary axis</b> — for replacing the garbage bag.</li>
+            </ul>
+          </div>
+          <figure class="shot">
+            <a href="../../assets/shots/telecan/p42.jpg" aria-label="Open full-size image: device functions">
+              <img src="../../assets/shots/telecan/p42.jpg" alt="Renders of the bin with its parts labelled: solar panel, infrared sensors, camera and rotary axis" loading="lazy" width="2000" height="1414">
+            </a>
+          </figure>
+          <div class="prose" style="margin-top:36px">
+            <h3>Scenario</h3>
+            <p>The user holds an item up to the bin, and image recognition works out what it is.</p>
+            <ul>
+              <li><b>Sorted correctly</b> — scan the QR code on the display to earn points.</li>
+              <li><b>Sorted wrongly</b> — the bin makes a sound and shows a face to warn the user.</li>
+            </ul>
+            <p>Two aims run through the whole system: monitor entirely, recycle accurately.</p>
+          </div>
+          <figure class="shot">
+            <a href="../../assets/shots/telecan/p41.jpg" aria-label="Open full-size image: scenario">
+              <img src="../../assets/shots/telecan/p41.jpg" alt="Scenario flow: an item is held up to the bin and recognised; a correct item leads to a QR code for points, a wrong one to a warning sound and face on the display" loading="lazy" width="2000" height="1414">
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap sec-grid">
+        <div><span class="k">06</span><h2>Result</h2></div>
+        <div>
+          <div class="prose">
+            <p>TeleCAN was a finalist in NCKU's Dreams Come True 2019 program, chosen from nearly a hundred campus teams, and won a Sponsor's Special Award at the final pitch. The same year it reached the top 20 of the TRANS-ACTION competition, and in 2020 it received phase-1 funding from the Ministry of Education's U-start program.</p>
+          </div>
           <p class="shots-note">Images are pages from my 2019 portfolio. Interface in Traditional Chinese.</p>
         </div>
       </div>
