@@ -463,13 +463,14 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
 
         <div class="card xp">
           <div class="thumb t-hex"><img src="../assets/logos/hexschool.svg" alt="六角學院 logo" width="92" height="22">
+            <ol aria-label="學程裡的課程"><li><span>01</span>JavaScript 直播班</li><li><span>02</span>Node.js 直播班</li><li><span>03</span>雲端架構部署直播班</li><li><span>04</span>企業專題班</li></ol>
           </div>
           <div class="body">
             <h3 class="title">六角學院</h3>
             <div class="more">
-              <p class="note">後端工程師學程，進行中。</p>
+              <p class="note">2026 後端工程師學程：JavaScript、Node.js、雲端架構部署三門直播班，加上企業專題班。</p>
               <div class="detail" id="xp-hex" hidden>
-                <p class="note">JavaScript、Node.js（進行中）、雲端部署：Linux、Docker、CI/CD、Nginx（進行中）。下一步是企業專題。</p>
+                <p class="note">Node.js 直播班進行中。雲端架構部署直播班學 Linux、Docker、CI/CD、Nginx，也在進行中。下一步是企業專題班。</p>
               </div>
             </div>
             <div class="foot"><span>2026 · 進行中</span><button type="button" class="xbtn" aria-expanded="false" aria-controls="xp-hex" data-more="更多" data-less="收合"><span>更多</span><i aria-hidden="true">+</i></button></div>
@@ -628,8 +629,11 @@ body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to botto
 .after .earlier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .after .card.xp{cursor:pointer}
 .after .card.xp:hover,.after .card.xp.open{border-color:rgba(207,241,238,.4)}
-.after .t-hex{background:#F4F7F5}
-.after .t-hex img{width:52%;height:auto}
+.after .thumb.t-hex{flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:16px 20px;background:#F4F7F5;color:#12302B}
+.after .t-hex img{width:auto;height:20px}
+.after .t-hex ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font:500 13px/1.3 var(--body)}
+.after .t-hex li{display:flex;align-items:baseline;gap:9px}
+.after .t-hex li span{font:500 10px/1 var(--mono);letter-spacing:.08em;opacity:.5}
 .after .t-stellar .shots{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;margin:0}
 .after .detail{display:flex;flex-direction:column;gap:8px}
 .after .detail[hidden]{display:none}
