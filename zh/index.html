@@ -460,22 +460,38 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
             <div class="foot"><span>2021 · 德國基爾</span></div>
           </div>
         </div>
-      </div>
-      <div class="learn">
-        <div class="cap">
-          <span class="school-logo"><img src="../assets/logos/hexschool.svg" alt="六角學院 logo" width="92" height="22"></span>
-          <span class="status">進行中</span>
-          <h3>六角學院 後端工程師學程（2026）</h3>
-          <p>JavaScript、Node.js（進行中）、雲端部署：Linux、Docker、CI/CD、Nginx（進行中）。下一步是企業專題。</p>
+
+        <div class="card xp">
+          <div class="thumb t-hex"><img src="../assets/logos/hexschool.svg" alt="六角學院 logo" width="92" height="22">
+          </div>
+          <div class="body">
+            <h3 class="title">六角學院</h3>
+            <div class="more">
+              <p class="note">後端工程師學程，進行中。</p>
+              <div class="detail" id="xp-hex" hidden>
+                <p class="note">JavaScript、Node.js（進行中）、雲端部署：Linux、Docker、CI/CD、Nginx（進行中）。下一步是企業專題。</p>
+              </div>
+            </div>
+            <div class="foot"><span>2026 · 進行中</span><button type="button" class="xbtn" aria-expanded="false" aria-controls="xp-hex" data-more="更多" data-less="收合"><span>更多</span><i aria-hidden="true">+</i></button></div>
+          </div>
         </div>
-        <div class="cap lab">
-          <div class="shots" role="group" aria-roledescription="carousel" aria-label="星際檔案館畫面"><img class="on" src="../assets/shots/stellar/galaxy.jpg" alt="星際檔案館的銀河總覽：螺旋星帶上三個發光的星系" loading="lazy"><img src="../assets/shots/stellar/starchart.jpg" alt="星際檔案館的星圖圖譜：行星以節點連到所屬星系" loading="lazy"><div class="dots"><button type="button" aria-label="顯示銀河總覽" aria-current="true"></button><button type="button" aria-label="顯示星圖圖譜" aria-current="false"></button></div></div>
-          <span class="n">Side Project</span>
-          <h3>星際檔案館 Stellar Archive</h3>
-          <p>以宇宙航行為世界觀的 AI skill 與 prompt 瀏覽平台：每個 prompt 是一顆行星，歸屬不同星系。「探索家」可以瀏覽、篩選、收藏；「造物者」負責管理內容。</p>
-          <p>團隊專案協作，我負責前端視覺，也參與部分後端開發。</p>
-          <div class="stack-list">React 19 · Vite · three.js · GSAP · canvas 自製力導向星圖<br>Node.js · Express · PostgreSQL · JWT · Docker</div>
-          <div class="ev"><a href="https://injrhung.github.io/stellarskill/" target="_blank" rel="noopener">線上網站 ↗</a> · <a href="https://github.com/injrhung/stellarskill" target="_blank" rel="noopener">GitHub 原始碼 ↗</a></div>
+
+        <div class="card xp">
+          <div class="thumb t-stellar"><div class="shots" role="group" aria-roledescription="carousel" aria-label="星際檔案館畫面"><img class="on" src="../assets/shots/stellar/galaxy.jpg" alt="星際檔案館的銀河總覽：螺旋星帶上三個發光的星系" loading="lazy"><img src="../assets/shots/stellar/starchart.jpg" alt="星際檔案館的星圖圖譜：行星以節點連到所屬星系" loading="lazy"><div class="dots"><button type="button" aria-label="顯示銀河總覽" aria-current="true"></button><button type="button" aria-label="顯示星圖圖譜" aria-current="false"></button></div></div>
+          </div>
+          <div class="body">
+            <h3 class="title">星際檔案館 Stellar Archive</h3>
+            <div class="more">
+              <p class="note">以宇宙航行為世界觀的 AI skill 與 prompt 瀏覽平台。</p>
+              <div class="detail" id="xp-stellar" hidden>
+                <p class="note">每個 prompt 是一顆行星，歸屬不同星系。「探索家」可以瀏覽、篩選、收藏；「造物者」負責管理內容。</p>
+                <p class="note">團隊專案協作，我負責前端視覺，也參與部分後端開發。</p>
+                <div class="stack-list">React 19 · Vite · three.js · GSAP · canvas 自製力導向星圖<br>Node.js · Express · PostgreSQL · JWT · Docker</div>
+                <div class="ev"><a href="https://injrhung.github.io/stellarskill/" target="_blank" rel="noopener">線上網站 ↗</a> · <a href="https://github.com/injrhung/stellarskill" target="_blank" rel="noopener">GitHub 原始碼 ↗</a></div>
+              </div>
+            </div>
+            <div class="foot"><span>Side Project</span><button type="button" class="xbtn" aria-expanded="false" aria-controls="xp-stellar" data-more="更多" data-less="收合"><span>更多</span><i aria-hidden="true">+</i></button></div>
+          </div>
         </div>
       </div>
     </div>
@@ -483,15 +499,24 @@ body.is-read .toggle a{color:var(--ink);border-left-color:rgba(11,27,36,.3)}
   <script>
   (function(){
     var btn=document.getElementById('sortToggle'); if(!btn) return;
-    var grid=document.querySelector('#earlier .earlier'), learn=document.querySelector('#earlier .learn'), txt=btn.querySelector('span');
+    var grid=document.querySelector('#earlier .earlier'), txt=btn.querySelector('span');
     btn.addEventListener('click',function(){
       var newest=btn.getAttribute('data-order')!=='new';
       var cards=[].slice.call(grid.children).reverse();
       for(var i=0;i<cards.length;i++) grid.appendChild(cards[i]);
-      if(newest) grid.parentNode.insertBefore(learn,grid); else grid.parentNode.insertBefore(grid,learn);
       btn.setAttribute('data-order',newest?'new':'old');
       txt.textContent=btn.getAttribute(newest?'data-new':'data-old');
       btn.setAttribute('aria-label',btn.getAttribute(newest?'data-label-new':'data-label-old'));
+    });
+    [].forEach.call(document.querySelectorAll('#earlier .card.xp'),function(card){
+      var b=card.querySelector('.xbtn'), d=document.getElementById(b.getAttribute('aria-controls'));
+      function flip(){
+        var open=d.hidden; d.hidden=!open; card.classList.toggle('open',open);
+        b.setAttribute('aria-expanded',open?'true':'false');
+        b.querySelector('span').textContent=b.getAttribute(open?'data-less':'data-more');
+        b.querySelector('i').textContent=open?'−':'+';
+      }
+      card.addEventListener('click',function(e){ if(e.target.closest('a,.dots,.detail')) return; flip(); });
     });
   })();
   </script>
@@ -601,8 +626,17 @@ body.is-read .topband{opacity:1;height:112px;background:linear-gradient(to botto
 .after .school-logo{display:inline-flex;align-self:flex-start;background:#F4F7F5;border-radius:8px;padding:7px 10px;margin-bottom:2px}
 .after .school-logo img{display:block;height:22px;width:auto}
 .after .earlier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.after .earlier + .learn{margin-top:18px}
-.after .learn + .earlier{margin-top:18px}
+.after .card.xp{cursor:pointer}
+.after .card.xp:hover,.after .card.xp.open{border-color:rgba(207,241,238,.4)}
+.after .t-hex{background:#F4F7F5}
+.after .t-hex img{width:52%;height:auto}
+.after .t-stellar .shots{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;margin:0}
+.after .detail{display:flex;flex-direction:column;gap:8px}
+.after .detail[hidden]{display:none}
+.after .detail .ev{margin-top:4px}
+.after .xbtn{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 11px;border:1px solid rgba(207,241,238,.28);border-radius:999px;background:none;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.08em;color:#fff}
+.after .xbtn i{font-style:normal;font-size:13px}
+.after .xbtn:focus-visible{outline:2px solid var(--buoy);outline-offset:3px}
 .after .sort{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 14px;border:1px solid rgba(207,241,238,.28);border-radius:999px;background:none;cursor:pointer;font:500 11px/1 var(--mono);letter-spacing:.16em;color:rgba(207,241,238,.8);transition:color .25s,border-color .25s}
 .after .sort:hover{color:#fff;border-color:#fff}
 .after .sort:focus-visible{outline:2px solid var(--buoy);outline-offset:3px}
